@@ -2,7 +2,7 @@
 
 Status: Accepted · Updated: 2026-12-24 · Code: `.github/workflows/main.yml`,
 `.github/workflows/release.yml`, `.github/actions/setup-xcode/action.yml`, `.github/actions/check-format/action.yml`, `.github/actions/check-boundaries`, `.github/dependabot.yml`, `Config.xcconfig`,
-`SiteApp.xcodeproj` (scheme `SiteApp`, build settings), `Sources/App/SiteApp.entitlements`,
+`.github/workflows/retry.yml`, `SiteApp.xcodeproj` (scheme `SiteApp`, build settings), `Sources/App/SiteApp.entitlements`,
 `SiteWidgets/SiteWidgetsExtension.entitlements`
 
 ## Summary
@@ -76,6 +76,20 @@ the workflows don't pass it.
 - **A new major version (28):** raise the default to `'28.0'` or higher, because the major version
   of the default decides which `Xcode_*` apps are considered, and change the runner label in both
   workflows. Rule 3 and the table above change with them.
+
+### Retries
+
+GitHub does not always have a Mac for a job
+([actions/runner-images#15291](https://github.com/actions/runner-images/issues/15291)). It cancels a
+job that has waited 15 minutes for one, a time that can't be changed, and the run fails. `Retry macOS`
+(`retry.yml`) runs after each run of the two workflows above. If every job that did not pass is a
+macOS job that was cancelled before its first step, it runs those jobs again, up to 3 times, and
+keeps the results of the others. It leaves alone a run with any other failure, and a run that
+somebody cancels.
+
+GitHub uses the `retry.yml` on `main`, whatever branch the run was for, and finds the two workflows
+by `name`, so renaming one is a change to `retry.yml` too. Its token can run jobs again and
+writes nothing else, and it doesn't check out the code of the run.
 
 ### How a release is made today
 
