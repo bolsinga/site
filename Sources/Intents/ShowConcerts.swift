@@ -57,6 +57,8 @@ struct ShowConcerts: AppIntent {
     "Shows concerts by an artist, at a venue, in a city or on a date.",
     categoryName: "Discover", resultValueName: "Concerts")
 
+  static let supportedModes: IntentModes = .background
+
   static var parameterSummary: some ParameterSummary {
     Summary("Show concerts") {
       \.$artist
@@ -97,6 +99,8 @@ struct ShowConcertsToday: AppIntent {
   static let title = LocalizedStringResource("Show Concerts Today")
 
   static let description = IntentDescription("Shows the concerts on this day of any year.")
+
+  static let supportedModes: IntentModes = .background
 
   @Dependency
   private var provider: VaultProvider
