@@ -33,6 +33,18 @@ extension CategoryEnum: AppEnum {
   ]
 }
 
+extension CategoryEnum: URLRepresentableEnum {
+  // CategoryEnumTests checks these against ArchiveCategory.url(rootURL:).
+  static var urlRepresentation: URLRepresentation {
+    URLRepresentation([
+      .today: "https://www.bolsinga.com/dates/today.html",
+      .shows: "https://www.bolsinga.com/dates/stats.html",
+      .venues: "https://www.bolsinga.com/venues/stats.html",
+      .artists: "https://www.bolsinga.com/bands/stats.html",
+    ])
+  }
+}
+
 extension CategoryEnum {
   var archiveCategory: ArchiveCategory {
     switch self {
