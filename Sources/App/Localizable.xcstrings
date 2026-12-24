@@ -608,6 +608,15 @@
     "Show Concerts" : {
 
     },
+    "Show concerts at ${venue}" : {
+
+    },
+    "Show concerts by ${artist}" : {
+
+    },
+    "Show concerts in ${city}" : {
+
+    },
     "Show Concerts Today" : {
 
     },

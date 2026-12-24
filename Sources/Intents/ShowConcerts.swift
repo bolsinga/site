@@ -60,11 +60,35 @@ struct ShowConcerts: AppIntent {
   static let supportedModes: IntentModes = .background
 
   static var parameterSummary: some ParameterSummary {
-    Summary("Show concerts") {
-      \.$artist
-      \.$venue
-      \.$city
-      \.$date
+    When(\.$artist, .hasAnyValue) {
+      Summary("Show concerts by \(\.$artist)") {
+        \.$venue
+        \.$city
+        \.$date
+      }
+    } otherwise: {
+      When(\.$venue, .hasAnyValue) {
+        Summary("Show concerts at \(\.$venue)") {
+          \.$artist
+          \.$city
+          \.$date
+        }
+      } otherwise: {
+        When(\.$city, .hasAnyValue) {
+          Summary("Show concerts in \(\.$city)") {
+            \.$artist
+            \.$venue
+            \.$date
+          }
+        } otherwise: {
+          Summary("Show concerts") {
+            \.$artist
+            \.$venue
+            \.$city
+            \.$date
+          }
+        }
+      }
     }
   }
 
