@@ -17,7 +17,7 @@ how a release is made by hand today, not what a release process should be.
 | | `push-and-prs-on-main` (`main.yml`) | `release-builds` (`release.yml`) |
 |---|---|---|
 | Trigger | a push to `main`, or a pull request into `main` | a GitHub release is `published` |
-| Runner | `xcode-27` | `xcode-27` |
+| Runner | `xcode-27` for `build`, `ubuntu-latest` for `format` and `boundaries` | the same |
 | Steps | identical | identical |
 
 The steps are identical, so a release gets the same checks a pull request does, on the release's
@@ -27,14 +27,17 @@ documented effect, and a release is built from the tag it was published on.
 
 ### Jobs
 
-Each workflow has three jobs. `build` is the steps below, on one runner. `format` is one step, the local action
-`.github/actions/check-format`, so both workflows share it. It runs the setup action, then
-`xcrun swift-format format --in-place --recursive Sources SiteKit/Sources SiteKit/Tests SiteKit/Package.swift Tests SiteWidgets`, and
+Each workflow has three jobs. `build` is the steps below, on one macOS runner. `format` and
+`boundaries` need no Xcode, so they run on `ubuntu-latest`. `format` runs in the `swift:6.4.4`
+container and is one step, the local action `.github/actions/check-format`, so both workflows
+share it. It prints the `swift format` version, marks the checkout as a safe directory for git,
+then runs
+`swift format format --in-place --recursive Sources SiteKit/Sources SiteKit/Tests SiteKit/Package.swift Tests SiteWidgets`, and
 fails if that changes any file (`git diff --exit-code`), printing the change and the command that
-fixes it. It then runs `xcrun swift-format lint --strict --recursive` over the same directories,
+fixes it. It then runs `swift format lint --strict --recursive` over the same directories,
 which fails on any warning. The directories are its `paths` input. `boundaries` is one step too, the local action
-`.github/actions/check-boundaries`, which runs `check.sh` (it takes a repository root, so it can be
-run by hand). It fails if a file of `SiteKit/Sources/SiteCore` imports `SwiftUI`, `UIKit`, `AppKit`,
+`.github/actions/check-boundaries`, which runs `check.sh` with bash, grep and awk (it takes a
+repository root, so it can be run by hand). It fails if a file of `SiteKit/Sources/SiteCore` imports `SwiftUI`, `UIKit`, `AppKit`,
 `WidgetKit` or `AppIntents`; if it uses `.shared`, `UserDefaults`, `.standard`, `Bundle.main` or
 `ProcessInfo.processInfo`, except `Bundle.main` in `Logger+Category.swift`, which names the log
 subsystem; or if it uses `FileManager.default` or `NotificationCenter.default` anywhere but as
@@ -66,7 +69,9 @@ The macOS test run passes `CODE_SIGNING_ALLOWED=NO`; the build steps don't.
 The floor is the `default` of `minimum-version` in `.github/actions/setup-xcode/action.yml`, and
 the workflows don't pass it.
 
-- **A newer point release (27.3):** nothing changes. The newest installed `Xcode_27.*.app` is used.
+- **A newer point release (27.3):** the build needs nothing. The newest installed `Xcode_27.*.app` is used.
+- **A new Swift version in Xcode:** change the `format` job's `container` in both workflows to the
+  `swift` image of that version, such as `swift:6.4.5` (rule 8).
 - **A higher floor in the same major version:** raise the default, such as to `'27.3'`.
 - **A new major version (28):** raise the default to `'28.0'` or higher, because the major version
   of the default decides which `Xcode_*` apps are considered, and change the runner label in both
@@ -133,10 +138,11 @@ build with that file signs with the developer's team.
    every step runs even when an earlier one fails, and a failed step fails the pull request.
 2. The `Tests` target and the tests of the `SiteKit` package MUST pass on macOS. It is the only platform
    the tests run on in CI.
-3. The workflows MUST build with Xcode 27.2 or newer on a runner labeled `xcode-27`, and fail
+3. The `build` jobs MUST build with Xcode 27.2 or newer on a runner labeled `xcode-27`, and fail
    when the newest installed Xcode of that major version is older than 27.2. The minimum is the
    `minimum-version` input of `.github/actions/setup-xcode`, in one place. A change to the runner
-   label is a change to both workflow files, and they MUST stay the same.
+   label is a change to both workflow files, and they MUST stay the same. The `format` and
+   `boundaries` jobs MUST NOT need Xcode, so they run on Linux.
 4. `main.yml` and `release.yml` MUST keep running the same steps, so a release is never built
    with different checks than the commit it was merged with.
 5. The app, the widget and the app group id MUST match across `project.pbxproj` and both
@@ -149,7 +155,9 @@ build with that file signs with the developer's team.
    that `swift-format format` would alter or that `swift-format lint --strict` reports, and a
    release is checked the same way. A finding that is deliberate is marked with
    `// swift-format-ignore: <Rule>` above the statement or declaration; `EndOfLineComment` can't
-   be marked, so such a comment goes on the line above. `CLAUDE.md`
+   be marked, so such a comment goes on the line above. The `format` job's `swift` container MUST
+   be the Swift version of the newest Xcode in use (`xcrun swift --version`), in both workflows,
+   so CI formats as `xcrun swift-format` does at the desk. `CLAUDE.md`
    still says to format before pushing, so the job doesn't fail a change that could have been
    formatted first.
 9. Code new on a platform MUST be guarded for the platforms that lack it, such as
@@ -182,6 +190,9 @@ build with that file signs with the developer's team.
   (such as `ReplaceForEachWithForLoop` and `AlwaysUseLowerCamelCase`). Those that were already in
   the code base are marked as ignored, so that lint can run in CI and a new finding fails at once,
   and each mark is a finding still to be judged.
+- **Format and boundaries on Linux.** macOS runners are scarce, and neither check builds
+  anything. swift-format is part of the Swift toolchain, so the official `swift` image has the
+  same version the Xcode toolchain does, and the boundary check is a shell script.
 - **Boundaries by search.** The model is in a package so it can be tested without the app, which
   only holds while it takes the system's services as parameters. A search of its sources is
   enough to notice a framework import or a singleton, and it runs in seconds, without a build.
