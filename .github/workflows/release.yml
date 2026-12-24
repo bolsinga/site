@@ -7,28 +7,25 @@ on:
 
 jobs:
   build:
-
     runs-on: xcode-27
-
-    strategy:
-      fail-fast: false
-      matrix:
-        destination:
-          - 'platform=macOS'
-          - 'generic/platform=iOS Simulator'
-          - 'generic/platform=tvOS Simulator'
 
     steps:
     - uses: actions/checkout@v7
     - uses: ./.github/actions/setup-xcode
-    - name: Build / Test
-      if: matrix.destination == 'platform=macOS'
+    - name: Build / Test macOS
       run: xcodebuild test -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
     - name: Test SiteKit
-      if: matrix.destination == 'platform=macOS'
+      if: ${{ !cancelled() }}
       run: swift test --package-path SiteKit
-    - name: Build iOS / macOS / tvOS
-      run: xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination '${{ matrix.destination }}'
+    - name: Build macOS
+      if: ${{ !cancelled() }}
+      run: xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS'
+    - name: Build iOS
+      if: ${{ !cancelled() }}
+      run: xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=iOS Simulator'
+    - name: Build tvOS
+      if: ${{ !cancelled() }}
+      run: xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=tvOS Simulator'
 
   format:
     runs-on: ubuntu-latest
