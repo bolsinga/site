@@ -5,6 +5,7 @@
 //  Created by Greg Bolsinga on 4/12/23.
 //
 
+import Algorithms
 import Foundation
 
 public struct Vault: Sendable {
@@ -74,12 +75,14 @@ public struct Vault: Sendable {
   /// - Parameters:
   ///   - dayOfLeapYear: The day-of-leap-year index (1...366) to query.
   ///   - recentCount: The number of recent shows to consider when there are no shows on that day.
-  /// - Returns: A collection of artist IDs, capped to the most recent `recentCount` entries.
+  /// - Returns: A collection of distinct artist IDs, capped to the most recent `recentCount`.
   public func artistIDs(on dayOfLeapYear: Int, orRecentCount recentCount: Int) -> any Collection<
     ArchivePath
   > {
-    concertIDs(on: dayOfLeapYear, orRecentCount: recentCount).flatMap { lookup.artists(showID: $0) }
-      .suffix(recentCount)
+    mostRecentDistinct(
+      concertIDs(on: dayOfLeapYear, orRecentCount: recentCount).flatMap {
+        lookup.artists(showID: $0)
+      }, count: recentCount)
   }
 
   /// Returns venue IDs for shows on a specific day or, if none, the most recent shows.
@@ -91,14 +94,19 @@ public struct Vault: Sendable {
   /// - Parameters:
   ///   - dayOfLeapYear: The day-of-leap-year index (1...366) to query.
   ///   - recentCount: The number of recent shows to consider when there are no shows on that day.
-  /// - Returns: A collection of venue IDs, capped to the most recent `recentCount` entries.
+  /// - Returns: A collection of distinct venue IDs, capped to the most recent `recentCount`.
   public func venueIDs(on dayOfLeapYear: Int, orRecentCount recentCount: Int) -> any Collection<
     ArchivePath
   > {
-    concertIDs(on: dayOfLeapYear, orRecentCount: recentCount).compactMap {
-      lookup.venues(showID: $0)
-    }
-    .suffix(recentCount)
+    mostRecentDistinct(
+      concertIDs(on: dayOfLeapYear, orRecentCount: recentCount).compactMap {
+        lookup.venues(showID: $0)
+      }, count: recentCount)
+  }
+
+  /// The last `count` distinct IDs, each where it last appears, in their original order.
+  private func mostRecentDistinct(_ ids: [ArchivePath], count: Int) -> [ArchivePath] {
+    Array(ids.reversed().uniqued().prefix(count).reversed())
   }
 
   public func concerts(on dayOfLeapYear: Int) throws -> [ShowDigest] {

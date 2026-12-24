@@ -66,7 +66,7 @@ which also supplies the URL, from what the digests ([RFC 006](006-precomputed-mu
 10. Every entity type has a query with these parts:
     - **By id.** The ids that exist, in the order asked.
     - **Suggested.** The artists, venues or concerts of today's date, or the five most recent
-      when there are none.
+      when there are none. Each artist or venue is suggested once, where it last appears.
     - **By string.** A localized, case and diacritic insensitive match on the name: the
       `Vault`'s own name search for artists and venues, and the venue or an artist for concerts.
     - **By property.** `EntityPropertyQuery` with comparators for the properties listed below,
