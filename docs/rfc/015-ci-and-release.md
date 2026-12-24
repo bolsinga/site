@@ -1,6 +1,6 @@
 # RFC 015: Continuous integration and release
 
-Status: Accepted · Updated: 2026-11-23 · Code: `.github/workflows/main.yml`,
+Status: Accepted · Updated: 2026-12-24 · Code: `.github/workflows/main.yml`,
 `.github/workflows/release.yml`, `.github/actions/setup-xcode/action.yml`, `.github/actions/check-format/action.yml`, `.github/actions/check-boundaries`, `.github/dependabot.yml`, `Config.xcconfig`,
 `SiteApp.xcodeproj` (scheme `SiteApp`, build settings), `Sources/App/SiteApp.entitlements`,
 `SiteWidgets/SiteWidgetsExtension.entitlements`
@@ -27,7 +27,7 @@ documented effect, and a release is built from the tag it was published on.
 
 ### Jobs
 
-Each workflow has three jobs. `build` is the matrix below. `format` is one step, the local action
+Each workflow has three jobs. `build` is the steps below, on one runner. `format` is one step, the local action
 `.github/actions/check-format`, so both workflows share it. It runs the setup action, then
 `xcrun swift-format format --in-place --recursive Sources SiteKit/Sources SiteKit/Tests SiteKit/Package.swift Tests SiteWidgets`, and
 fails if that changes any file (`git diff --exit-code`), printing the change and the command that
@@ -40,17 +40,21 @@ run by hand). It fails if a file of `SiteKit/Sources/SiteCore` imports `SwiftUI`
 subsystem; or if it uses `FileManager.default` or `NotificationCenter.default` anywhere but as
 the default value of a parameter.
 
-### Matrix
+### Build
 
-One job per destination, with `fail-fast: false`, so one platform failing doesn't cancel the others.
+One job runs every step in order on a single `xcode-27` runner. Each step after the first runs
+with `if: ${{ !cancelled() }}`, so a failing step doesn't skip the rest, and the job fails if any
+step failed.
 
-| Destination | Runs |
+| Step | Runs |
 |---|---|
-| `platform=macOS` | `xcodebuild test` of scheme `SiteApp`, `swift test` of the `SiteKit` package, then a build of scheme `SiteApp` |
-| `generic/platform=iOS Simulator` | a build of scheme `SiteApp` |
-| `generic/platform=tvOS Simulator` | a build of scheme `SiteApp` |
+| Build / Test macOS | `xcodebuild test` of scheme `SiteApp` for `platform=macOS` |
+| Test SiteKit | `swift test` of the `SiteKit` package |
+| Build macOS | a build of scheme `SiteApp` for `platform=macOS` |
+| Build iOS | a build of scheme `SiteApp` for `generic/platform=iOS Simulator` |
+| Build tvOS | a build of scheme `SiteApp` for `generic/platform=tvOS Simulator` |
 
-Before building, each job checks out with `actions/checkout@v7`, then runs the local action
+Before building, the job checks out with `actions/checkout@v7`, then runs the local action
 `.github/actions/setup-xcode`. It prints `sw_vers` and the installed Xcodes, selects the newest
 `/Applications/Xcode_27.*.app` with `xcode-select`, accepts the license, runs first launch,
 checks that the version is at least its `minimum-version` input (27.2), and prints the SDKs and
@@ -125,8 +129,8 @@ build with that file signs with the developer's team.
 ## Rules
 
 1. A change MUST build with scheme `SiteApp` for `platform=macOS`, `generic/platform=iOS
-   Simulator` and `generic/platform=tvOS Simulator`. Each is its own job, and a failed job fails
-   the pull request.
+   Simulator` and `generic/platform=tvOS Simulator`. Each is its own step of the one `build` job,
+   every step runs even when an earlier one fails, and a failed step fails the pull request.
 2. The `Tests` target and the tests of the `SiteKit` package MUST pass on macOS. It is the only platform
    the tests run on in CI.
 3. The workflows MUST build with Xcode 27.2 or newer on a runner labeled `xcode-27`, and fail
@@ -162,6 +166,9 @@ build with that file signs with the developer's team.
   tests are about data and logic, and one platform covers them. The package tests were tried on
   the iOS and tvOS simulators and passed, but booting a simulator and building each package for it
   took 5 to 15 minutes against seconds of tests, so they stay on macOS.
+- **One runner for all three.** macOS runners are scarce, and the builds need nothing from each
+  other, so one runner doing them in turn waits for one runner, not three. The steps run even after
+  a failure, so one run still reports every platform.
 - **Simulators and generic destinations.** They need no device or signing, so any runner can
   build them.
 - **Signing off for tests only.** The test run must not need a team, which CI doesn't have.

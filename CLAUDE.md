@@ -46,7 +46,7 @@ Design decisions and rules are in `docs/rfc/`, one file per area, named `NNN-nam
 - [`docs/rfc/012-maps-and-clustering.md`](docs/rfc/012-maps-and-clustering.md): what each map shows, how venues cluster, when a snapshot map is used, and how maps relate to the location filter.
 - [`docs/rfc/013-rankings-first-sets-and-library-order.md`](docs/rfc/013-rankings-first-sets-and-library-order.md): what rankings, first and most recent sets, and library order mean, and how they are shown.
 - [`docs/rfc/014-search-and-sharing.md`](docs/rfc/014-search-and-sharing.md): in-app search, how matching and emphasis work, and what sharing produces.
-- [`docs/rfc/015-ci-and-release.md`](docs/rfc/015-ci-and-release.md): the CI and release workflows, the build and test matrix, and how versions are set.
+- [`docs/rfc/015-ci-and-release.md`](docs/rfc/015-ci-and-release.md): the CI and release workflows, the build and test steps, and how versions are set.
 - [`docs/rfc/016-testing.md`](docs/rfc/016-testing.md): how the project is tested, the conventions in use, and what is not covered.
 - [`docs/rfc/017-site-tool.md`](docs/rfc/017-site-tool.md): the command-line tool in the app binary, its commands, and the diary data it reads.
 - [`docs/rfc/018-shows-file.md`](docs/rfc/018-shows-file.md): the shows file the app writes for web_generator, new IDs, the checks before every write, artists with no shows, and the move from web_generator's text files.
