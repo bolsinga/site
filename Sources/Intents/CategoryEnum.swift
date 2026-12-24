@@ -33,6 +33,18 @@ extension CategoryEnum: AppEnum {
   ]
 }
 
+extension CategoryEnum: URLRepresentableEnum {
+  static var urlRepresentation: URLRepresentation {
+    guard let root = URL.archiveRoot else { return URLRepresentation([:]) }
+    let urls = allCases.compactMap { category in
+      category.archiveCategory.url(rootURL: root).map {
+        (category, URLRepresentation.EnumSingleURLRepresentation(stringLiteral: $0.absoluteString))
+      }
+    }
+    return URLRepresentation(Dictionary(uniqueKeysWithValues: urls))
+  }
+}
+
 extension CategoryEnum {
   var archiveCategory: ArchiveCategory {
     switch self {

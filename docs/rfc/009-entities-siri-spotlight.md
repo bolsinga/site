@@ -1,6 +1,6 @@
 # RFC 009: App Intents entities, Siri and Spotlight
 
-Status: Accepted · Updated: 2026-11-22 · Code: `Sources/Intents`, `SiteKit/Sources/SiteCore/VaultLoader.swift`, `Sources/Intents/VaultProvider.swift`, `Sources/App/SiteAppApp.swift`,
+Status: Accepted · Updated: 2026-12-24 · Code: `Sources/Intents`, `SiteKit/Sources/SiteCore/VaultLoader.swift`, `Sources/Intents/VaultProvider.swift`, `Sources/App/SiteAppApp.swift`,
 `SiteKit/Sources/SiteCore/NSUserActivity+*.swift`, `SiteKit/Sources/SiteCore/RestorableActivity.swift`, `Sources/Intents/*+RestorableActivity.swift`, `SiteKit/Sources/SiteCore/SiteModel.swift`
 
 ## Summary
@@ -32,7 +32,10 @@ shortcuts do, and how Spotlight is kept in step with the archive.
 3. An entity MUST carry the item's website URL, and `Open…` intents MUST be
    `URLRepresentableIntent`s, so opening is a URL and nothing in `Sources/Intents` knows about the
    app's navigation. An item whose URL can't be made has no entity.
-4. `OpenCategory` returns an `OpenURLIntent` for the category's URL and opens the app.
+4. `CategoryEnum` MUST be a `URLRepresentableEnum` whose URLs are the categories' website URLs
+   ([RFC 004](004-archive-path-category-navigation.md)), so `OpenCategory` is a
+   `URLRepresentableIntent` like the others and reads no archive. The URLs are made from
+   `URL.archiveRoot` with `ArchiveCategory.url(rootURL:)`, so no host is written in `Sources/Intents`.
 5. Only `@Property` members are visible to the system. Values used to match a search, or to find
    a related entity (the venue and artist ids and names on a concert), are plain stored values.
 6. What links to other entities (a concert's venue and artists, an artist's or venue's concerts)
