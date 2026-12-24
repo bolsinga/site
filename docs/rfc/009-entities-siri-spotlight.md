@@ -34,9 +34,8 @@ shortcuts do, and how Spotlight is kept in step with the archive.
    app's navigation. An item whose URL can't be made has no entity.
 4. `CategoryEnum` MUST be a `URLRepresentableEnum` whose URLs are the categories' website URLs
    ([RFC 004](004-archive-path-category-navigation.md)), so `OpenCategory` is a
-   `URLRepresentableIntent` like the others and reads no archive. The URLs are string literals, the
-   form the App Intents documentation gives, and a test checks them against
-   `ArchiveCategory.url(rootURL:)` with `URL.archiveRoot`.
+   `URLRepresentableIntent` like the others and reads no archive. The URLs are made from
+   `URL.archiveRoot` with `ArchiveCategory.url(rootURL:)`, so no host is written in `Sources/Intents`.
 5. Only `@Property` members are visible to the system. Values used to match a search, or to find
    a related entity (the venue and artist ids and names on a concert), are plain stored values.
 6. What links to other entities (a concert's venue and artists, an artist's or venue's concerts)

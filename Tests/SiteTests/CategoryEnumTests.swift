@@ -17,6 +17,7 @@ struct CategoryEnumTests {
   func urlRepresentationIsTheCategoryURL(category: CategoryEnum) throws {
     let root = try #require(URL.archiveRoot)
     let expected = try #require(category.archiveCategory.url(rootURL: root))
-    #expect(try OpenURLIntent(urlRepresentable: category).url == expected)
+    let url = try OpenURLIntent(urlRepresentable: category).url
+    #expect(url.absoluteString == expected.absoluteString)
   }
 }
