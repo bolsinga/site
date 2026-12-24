@@ -94,8 +94,8 @@ venue and in a city, and for today's concerts. The phrases are in `AppShortcuts.
     works when the app was launched for an intent and has no scene.
 13. `ShowConcerts` and `ShowConcertsToday` answer: they return the concerts, a spoken count
     ("Found 3 concerts"), and a snippet of the first six, with "And N more". They MUST NOT open
-    the app. A search narrows by any mix of artist, venue, city and date, and a part left out does
-    not narrow (`ConcertSearch`).
+    the app, and say so with `supportedModes` of `.background`. A search narrows by any mix of
+    artist, venue, city and date, and a part left out does not narrow (`ConcertSearch`).
 14. "Today" is the day of the leap year, as in the app's Today screen.
 
 ## Spotlight
