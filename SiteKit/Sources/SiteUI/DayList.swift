@@ -32,15 +32,26 @@ struct DayList: View {
     Group {
       if concerts.isEmpty {
         let message = NoShowsMessage(dayOfLeapYear: dayOfLeapYear)
-        ContentUnavailableView(
-          message.title, systemImage: message.systemImage,
-          description: message.description.map(Text.init)
-        )
+        ContentUnavailableView {
+          Label(message.title, systemImage: message.systemImage)
+        } description: {
+          if let description = message.description {
+            Text(description)
+          }
+        } actions: {
+          if dayOfLeapYear.isToday {
+            TodaySiriTip()
+          }
+        }
       } else {
         ScrollView {
           VStack(spacing: 16) {
             if hasMapHeader {
               ShowsMapHeader(shows: concerts, title: String(localized: dayOfLeapYear.relativeTitle))
+            }
+            if dayOfLeapYear.isToday {
+              TodaySiriTip()
+                .padding(.horizontal)
             }
             StatsCard(
               stats: Stats(dayShows: concerts, rank: model.vault.dayRankDigest(on: dayOfLeapYear)),

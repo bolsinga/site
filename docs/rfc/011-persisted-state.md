@@ -30,6 +30,7 @@ archive or the network can't give back, apart from the person's own choices.
 | Key | Type | Default | Is |
 |---|---|---|---|
 | `nearby.distance` | `Double`, meters | `defaultNearbyDistanceThreshold`, 10 miles | how far counts as nearby ([RFC 008](008-nearby-location-filter.md)); read through `NearbyDistanceStorage`, which holds the key and the default |
+| `today.tip` | `Bool` | `true` | whether the Today screen shows the Siri tip for today's concerts, false once dismissed ([RFC 009](009-entities-siri-spotlight.md)); iOS only |
 
 ### Files
 
