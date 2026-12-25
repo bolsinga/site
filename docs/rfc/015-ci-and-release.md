@@ -7,7 +7,7 @@ Status: Accepted · Updated: 2026-12-25 · Code: `.github/workflows/main.yml`,
 
 ## Summary
 
-Two GitHub Actions workflows build the app, and one of them also runs the tests. Neither signs,
+Two GitHub Actions workflows build the app and its tests. Neither runs the tests, signs,
 archives, uploads or publishes anything. This RFC is what each workflow runs and when, how the
 project is versioned and signed, and what a change has to pass. It records what the files do, and
 how a release is made by hand today, not what a release process should be.
@@ -51,8 +51,8 @@ step failed.
 
 | Step | Runs |
 |---|---|
-| Build / Test macOS | `xcodebuild test` of scheme `SiteApp` for `platform=macOS` |
-| Test SiteKit | `swift test` of the `SiteKit` package |
+| Build Tests macOS | `xcodebuild build-for-testing` of scheme `SiteApp` for `platform=macOS` |
+| Build Tests SiteKit | `swift build --build-tests` of the `SiteKit` package |
 | Build macOS | a build of scheme `SiteApp` for `platform=macOS` |
 | Build iOS | a build of scheme `SiteApp` for `generic/platform=iOS Simulator` |
 | Build tvOS | a build of scheme `SiteApp` for `generic/platform=tvOS Simulator` |
@@ -62,7 +62,7 @@ Before building, the job checks out with `actions/checkout@v7`, then runs the lo
 `/Applications/Xcode_27.*.app` with `xcode-select`, accepts the license, runs first launch,
 checks that the version is at least its `minimum-version` input (27.3), and prints the SDKs and
 the scheme's destinations. All builds pass `-skipPackagePluginValidation`.
-The macOS test run passes `CODE_SIGNING_ALLOWED=NO`; the build steps don't.
+The macOS test build passes `CODE_SIGNING_ALLOWED=NO`; the other build steps don't.
 
 ### Changing the Xcode version
 
@@ -151,8 +151,9 @@ build with that file signs with the developer's team.
 1. A change MUST build with scheme `SiteApp` for `platform=macOS`, `generic/platform=iOS
    Simulator` and `generic/platform=tvOS Simulator`. Each is its own step of the one `build` job,
    every step runs even when an earlier one fails, and a failed step fails the pull request.
-2. The `Tests` target and the tests of the `SiteKit` package MUST pass on macOS. It is the only platform
-   the tests run on in CI.
+2. The `Tests` target and the tests of the `SiteKit` package MUST pass on macOS. The runners' macOS
+   is older than the 27.3 deployment target, so CI builds the tests but doesn't run them, and they
+   are run on a Mac before a change lands.
 3. The `build` jobs MUST build with Xcode 27.3 or newer on a runner labeled `xcode-27`, and fail
    when the newest installed Xcode of that major version is older than 27.3, whose SDK has the Siri tool API. The minimum is the
    `minimum-version` input of `.github/actions/setup-xcode`, in one place. A change to the runner

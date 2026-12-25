@@ -12,11 +12,12 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: ./.github/actions/setup-xcode
-    - name: Build / Test macOS
-      run: xcodebuild test -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
-    - name: Test SiteKit
+    # The runners' macOS is older than the deployment target, so the tests are built, not run.
+    - name: Build Tests macOS
+      run: xcodebuild build-for-testing -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
+    - name: Build Tests SiteKit
       if: ${{ !cancelled() }}
-      run: swift test --package-path SiteKit
+      run: swift build --build-tests --package-path SiteKit
     - name: Build macOS
       if: ${{ !cancelled() }}
       run: xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS'
