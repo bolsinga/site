@@ -1,6 +1,6 @@
 # RFC 014: Search and sharing
 
-Status: Accepted · Updated: 2026-11-23 · Code: `SiteKit/Sources/SiteUI` (`ArchiveCrossSearch*`,
+Status: Accepted · Updated: 2026-12-24 · Code: `SiteKit/Sources/SiteUI` (`ArchiveCrossSearch*`,
 `ArchiveSearchModifier`, `ArchiveScope`, `RankableSearchableSortList`, `ArchiveSharable*`,
 `ArchiveCategorySharable`, `ArchivePathLink`, `ArchiveTabView`), `SiteKit/Sources/SiteCore`
 (`String+AttributedMatching`), `SiteKit/Sources/SiteCore` (`VaultModel`, `NSUserActivity+Search`),
@@ -9,8 +9,9 @@ Status: Accepted · Updated: 2026-11-23 · Code: `SiteKit/Sources/SiteUI` (`Arch
 ## Summary
 
 The app searches artist and venue names, in the Search tab and in the Artists and Venues lists. It
-shares a page as its website URL. Both are in-app features. Siri and Spotlight finding an item is a
-different path ([RFC 009](009-entities-siri-spotlight.md)); it shares only the Vault's name filter.
+shares a page as its website URL. Both are in-app features, and Shortcuts passes items on with the
+same text. Siri and Spotlight finding an item is a different path
+([RFC 009](009-entities-siri-spotlight.md)); it shares only the Vault's name filter.
 
 ## What is searched
 
@@ -97,7 +98,10 @@ A shared page is its website URL: `Vault.url(for: ArchivePath)` ([RFC 004](004-a
    label otherwise.
 5. On macOS, sharing by Mail shows no subject. The `subject` is still given, and iOS
    shows it.
-6. `addSearchableContent(description:)` sets a Spotlight `contentDescription` on an
+6. Shortcuts passes an artist, venue or concert on as text with the same `ArchiveSharable` message
+   ([RFC 009](009-entities-siri-spotlight.md)), which is public for it, so the text can't drift from
+   what `ShareLink` sends.
+7. `addSearchableContent(description:)` sets a Spotlight `contentDescription` on an
    `NSUserActivity` (not on tvOS). It is part of the activities in [RFC 003](003-navigation-entry-points.md), not of sharing.
 
 ## Not yet

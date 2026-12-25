@@ -7,8 +7,10 @@
 
 import AppIntents
 import CoreSpotlight
+import CoreTransferable
 import Foundation
 import SiteCore
+import SiteUI
 
 struct VenueEntity: AppEntity {
   static var typeDisplayRepresentation: TypeDisplayRepresentation {
@@ -22,6 +24,8 @@ struct VenueEntity: AppEntity {
   static let defaultQuery = VenueEntityQuery()
 
   var id: EntityPath
+  /// The message in-app sharing sends, for passing the entity on as text.
+  let sharedText: String
   var address: String
 
   @Property var url: URL
@@ -55,6 +59,7 @@ struct VenueEntity: AppEntity {
 
   init(digest: VenueDigest, url: URL) {
     self.id = EntityPath(digest.id)
+    self.sharedText = digest.message
     let location = digest.location
     self.address = location.formatted(.oneLineNoURL)
 
@@ -71,6 +76,12 @@ struct VenueEntity: AppEntity {
 extension VenueEntity: URLRepresentableEntity {
   static var urlRepresentation: URLRepresentation {
     "\(\.$url)"
+  }
+}
+
+extension VenueEntity: Transferable {
+  static var transferRepresentation: some TransferRepresentation {
+    ProxyRepresentation { $0.sharedText }
   }
 }
 

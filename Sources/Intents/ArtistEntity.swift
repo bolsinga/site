@@ -7,8 +7,10 @@
 
 import AppIntents
 import CoreSpotlight
+import CoreTransferable
 import Foundation
 import SiteCore
+import SiteUI
 
 struct ArtistEntity: AppEntity {
   static var typeDisplayRepresentation: TypeDisplayRepresentation {
@@ -25,6 +27,8 @@ struct ArtistEntity: AppEntity {
   static let defaultQuery = ArtistEntityQuery()
 
   var id: EntityPath
+  /// The message in-app sharing sends, for passing the entity on as text.
+  let sharedText: String
 
   @Property var url: URL
   @Property var name: String
@@ -51,6 +55,7 @@ struct ArtistEntity: AppEntity {
 
   init(digest: ArtistDigest, url: URL) {
     self.id = EntityPath(digest.id)
+    self.sharedText = digest.message
     self.url = url
     self.name = digest.name
     self.showCount = digest.shows.count
@@ -62,6 +67,12 @@ struct ArtistEntity: AppEntity {
 extension ArtistEntity: URLRepresentableEntity {
   static var urlRepresentation: URLRepresentation {
     "\(\.$url)"
+  }
+}
+
+extension ArtistEntity: Transferable {
+  static var transferRepresentation: some TransferRepresentation {
+    ProxyRepresentation { $0.sharedText }
   }
 }
 

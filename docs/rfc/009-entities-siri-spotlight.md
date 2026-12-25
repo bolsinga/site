@@ -31,7 +31,11 @@ shortcuts do, and how Spotlight is kept in step with the archive.
    or reused. Settings and Search aren't offered.
 3. An entity MUST carry the item's website URL, and `Open…` intents MUST be
    `URLRepresentableIntent`s, so opening is a URL and nothing in `Sources/Intents` knows about the
-   app's navigation. An item whose URL can't be made has no entity.
+   app's navigation. An item whose URL can't be made has no entity. Artist, venue and concert
+   entities are `Transferable` as text only: the `ArchiveSharable` message in-app sharing sends
+   ([RFC 014](014-search-and-sharing.md)), kept on the entity when it is made, since the exporter
+   MUST be synchronous. The URL MUST NOT be a transfer representation as well: Shortcuts then hands
+   on a temporary file in place of the link, and `URLRepresentableEntity` already gives the URL.
 4. `CategoryEnum` MUST be a `URLRepresentableEnum` whose URLs are the categories' website URLs
    ([RFC 004](004-archive-path-category-navigation.md)), so `OpenCategory` is a
    `URLRepresentableIntent` like the others and reads no archive. The URLs are made from
