@@ -43,7 +43,7 @@ extension VenueEntityQuery: EntityStringQuery {
   func entities(matching string: String) async throws -> [VenueEntity] {
     Logger.venueQuery.log("Matching: \(string)")
 
-    return try await provider.vault().venueEntities(filteredBy: string)
+    return try await provider.vault().venueEntities(matchingName: string)
   }
 }
 

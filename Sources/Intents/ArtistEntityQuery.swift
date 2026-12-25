@@ -43,7 +43,7 @@ extension ArtistEntityQuery: EntityStringQuery {
   func entities(matching string: String) async throws -> [ArtistEntity] {
     Logger.artistQuery.log("Matching: \(string)")
 
-    return try await provider.vault().artistEntities(filteredBy: string)
+    return try await provider.vault().artistEntities(matchingName: string)
   }
 }
 

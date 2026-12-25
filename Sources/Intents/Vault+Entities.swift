@@ -55,15 +55,15 @@ extension Vault {
     artistIDs().compactMap { artistEntity(for: $0.0) }
   }
 
-  func artistEntities(filteredBy searchString: String) -> [ArtistEntity] {
-    artistIDs(filteredBy: searchString).compactMap { artistEntity(for: $0) }
+  func artistEntities(matchingName name: String) -> [ArtistEntity] {
+    artistIDs(matchingName: name).compactMap { artistEntity(for: $0) }
   }
 
   var venueEntities: [VenueEntity] {
     venueIDs().compactMap { venueEntity(for: $0.0) }
   }
 
-  func venueEntities(filteredBy searchString: String) -> [VenueEntity] {
-    venueIDs(filteredBy: searchString).compactMap { venueEntity(for: $0) }
+  func venueEntities(matchingName name: String) -> [VenueEntity] {
+    venueIDs(matchingName: name).compactMap { venueEntity(for: $0) }
   }
 }
