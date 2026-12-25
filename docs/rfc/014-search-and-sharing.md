@@ -1,10 +1,10 @@
 # RFC 014: Search and sharing
 
 Status: Accepted · Updated: 2026-12-24 · Code: `SiteKit/Sources/SiteUI` (`ArchiveCrossSearch*`,
-`ArchiveSearchModifier`, `ArchiveScope`, `RankableSearchableSortList`, `ArchiveSharable*`,
+`ArchiveSearchModifier`, `ArchiveScope`, `RankableSearchableSortList`, `ArchiveSharableToolbarContent`,
 `ArchiveCategorySharable`, `ArchivePathLink`, `ArchiveTabView`), `SiteKit/Sources/SiteCore`
 (`String+AttributedMatching`), `SiteKit/Sources/SiteCore` (`VaultModel`, `NSUserActivity+Search`),
-`SiteKit/Sources/SiteCore/MusicData` (`Nameable`, `Vault`, `TokenSearchError`)
+`SiteKit/Sources/SiteCore/MusicData` (`Nameable`, `Vault`, `TokenSearchError`, `ArchiveSharable`)
 
 ## Summary
 
@@ -99,8 +99,9 @@ A shared page is its website URL: `Vault.url(for: ArchivePath)` ([RFC 004](004-a
 5. On macOS, sharing by Mail shows no subject. The `subject` is still given, and iOS
    shows it.
 6. Shortcuts passes an artist, venue or concert on as text with the same `ArchiveSharable` message
-   ([RFC 009](009-entities-siri-spotlight.md)), which is public for it, so the text can't drift from
-   what `ShareLink` sends.
+   ([RFC 009](009-entities-siri-spotlight.md)), so the text can't drift from what `ShareLink` sends.
+   `ArchiveSharable` and the digests' messages are in SiteCore, so the entities don't need SiteUI;
+   `ArchiveCategorySharable` stays in SiteUI, as only its views share a category.
 7. `addSearchableContent(description:)` sets a Spotlight `contentDescription` on an
    `NSUserActivity` (not on tvOS). It is part of the activities in [RFC 003](003-navigation-entry-points.md), not of sharing.
 

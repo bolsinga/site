@@ -10,7 +10,6 @@ import CoreSpotlight
 import CoreTransferable
 import Foundation
 import SiteCore
-import SiteUI
 
 struct VenueEntity: AppEntity {
   static var typeDisplayRepresentation: TypeDisplayRepresentation {
