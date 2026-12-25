@@ -71,8 +71,12 @@ which also supplies the URL, from what the digests ([RFC 006](006-precomputed-mu
     - **By id.** The ids that exist, in the order asked.
     - **Suggested.** The artists, venues or concerts of today's date, or the five most recent
       when there are none. Each artist or venue is suggested once, where it last appears.
-    - **By string.** A localized, case and diacritic insensitive match on the name: the
-      `Vault`'s own name search for artists and venues, and the venue or an artist for concerts.
+    - **By string.** A localized, case and diacritic insensitive match on the name: for artists
+      and venues, `Vault.artistIDs(matchingName:)` and `venueIDs(matchingName:)`, and the venue
+      or an artist for concerts. This is how Siri resolves a spoken name, and when it returns more
+      than one, Siri asks which was meant, so it MUST return only the best kind of match (exact
+      names, else names starting with it, else names containing it), most shows first, and at
+      most `Vault.spokenMatchLimit` (5), as voice-only Siri reads every choice aloud.
     - **By property.** `EntityPropertyQuery` with comparators for the properties listed below,
       evaluated over every entity, and sorted before the limit is applied.
 11. A query that goes through every entity (by property, and a concert's by string, and the list

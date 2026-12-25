@@ -123,13 +123,9 @@ public struct Vault: Sendable {
     try lookup.compareIDs(lhs: lhs, rhs: rhs)
   }
 
-  public func artistIDs(filteredBy searchString: String) -> any Sequence<ArchivePath> {
-    guard !searchString.isEmpty else { return [] }
-
-    return lookup.artistMap.compactMap {
-      guard $0.value.filter(by: searchString) else { return nil }
-      return $0.key
-    }
+  /// The artists a spoken name most likely means, for Siri to ask between.
+  public func artistIDs(matchingName name: String, limit: Int = spokenMatchLimit) -> [ArchivePath] {
+    bestMatches(lookup.artistMap, name: name, limit: limit) { lookup.shows(artistID: $0).count }
   }
 
   package func artists(filteredBy searchString: String) throws -> [ArchiveItem] {
@@ -144,13 +140,38 @@ public struct Vault: Sendable {
     }).map { ArchiveItem(id: $0.0, name: $0.1.name) }
   }
 
-  public func venueIDs(filteredBy searchString: String) -> any Sequence<ArchivePath> {
-    guard !searchString.isEmpty else { return [] }
+  /// The venues a spoken name most likely means, for Siri to ask between.
+  public func venueIDs(matchingName name: String, limit: Int = spokenMatchLimit) -> [ArchivePath] {
+    bestMatches(lookup.venueMap, name: name, limit: limit) { lookup.shows(venueID: $0).count }
+  }
 
-    return lookup.venueMap.compactMap {
-      guard $0.value.filter(by: searchString) else { return nil }
-      return $0.key
+  /// Voice-only Siri reads every choice aloud, so it asks between at most this many.
+  public static let spokenMatchLimit = 5
+
+  /// Exact names if any, else names starting with `name`, else names containing it; most shows first.
+  private func bestMatches<T: Nameable>(
+    _ map: [ArchivePath: T], name: String, limit: Int, showCount: (ArchivePath) -> Int
+  ) -> [ArchivePath] {
+    guard !name.isEmpty else { return [] }
+    let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive]
+    let matches = map.compactMap { id, item -> (id: ArchivePath, item: T, tier: Int)? in
+      guard item.filter(by: name) else { return nil }
+      let tier =
+        item.name.compare(name, options: options) == .orderedSame
+        ? 0 : item.name.range(of: name, options: options.union(.anchored)) != nil ? 1 : 2
+      return (id, item, tier)
     }
+    guard let best = matches.map(\.tier).min() else { return [] }
+    return matches.filter { $0.tier == best }
+      .map { (id: $0.id, name: $0.item.name, shows: showCount($0.id)) }
+      .sorted {
+        if $0.shows != $1.shows { return $0.shows > $1.shows }
+        if $0.name != $1.name {
+          return $0.name.localizedStandardCompare($1.name) == .orderedAscending
+        }
+        return $0.id.formatted(.rawID) < $1.id.formatted(.rawID)
+      }
+      .prefix(limit).map(\.id)
   }
 
   package func venues(filteredBy searchString: String) throws -> [ArchiveItem] {
