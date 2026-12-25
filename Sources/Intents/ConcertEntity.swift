@@ -7,6 +7,7 @@
 
 import AppIntents
 import CoreSpotlight
+import CoreTransferable
 import Foundation
 import SiteCore
 
@@ -23,6 +24,8 @@ struct ConcertEntity: AppEntity {
   static let defaultQuery = ConcertEntityQuery()
 
   var id: EntityPath
+  /// The message in-app sharing sends, for passing the entity on as text.
+  let sharedText: String
   var title: String
   var subtitle: String
 
@@ -77,6 +80,7 @@ struct ConcertEntity: AppEntity {
   init(digest: ShowDigest, url: URL) {
     // The plain values first, as setting a property wrapper uses self.
     self.id = EntityPath(digest.id)
+    self.sharedText = digest.message
     self.title = digest.performers.map { $0.name }.formatted(.list(type: .and, width: .narrow))
     self.subtitle = "\(digest.venue) - \(digest.date.formatted())"
     self.venueID = digest.venueID
@@ -97,6 +101,12 @@ struct ConcertEntity: AppEntity {
 extension ConcertEntity: URLRepresentableEntity {
   static var urlRepresentation: URLRepresentation {
     "\(\.$url)"
+  }
+}
+
+extension ConcertEntity: Transferable {
+  static var transferRepresentation: some TransferRepresentation {
+    ProxyRepresentation { $0.sharedText }
   }
 }
 
