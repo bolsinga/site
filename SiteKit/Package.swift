@@ -5,9 +5,9 @@ let package = Package(
   name: "SiteKit",
   defaultLocalization: "en",
   platforms: [
-    .iOS(.v27),
-    .macOS(.v27),
-    .tvOS(.v27),
+    .iOS("27.3"),
+    .macOS("27.3"),
+    .tvOS("27.3"),
   ],
   products: [
     .library(

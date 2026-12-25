@@ -72,7 +72,8 @@ the workflows don't pass it.
 - **A newer point release (27.4):** the build needs nothing. The newest installed `Xcode_27.*.app` is used.
 - **A new Swift version in Xcode:** change the `format` job's `container` in both workflows to the
   `swift` image of that version, such as `swift:6.4.5` (rule 8).
-- **A higher floor in the same major version:** raise the default, such as to `'27.4'`.
+- **A higher floor in the same major version:** raise the default, such as to `'27.4'`. A higher deployment target needs an
+  Xcode with that SDK, so the floor is at least the deployment target.
 - **A new major version (28):** raise the default to `'28.0'` or higher, because the major version
   of the default decides which `Xcode_*` apps are considered, and change the runner label in both
   workflows. Rule 3 and the table above change with them.
@@ -133,7 +134,7 @@ of its own work ([RFC 016](016-testing.md)).
 | `MARKETING_VERSION` | `2.0.1` | `SiteApp` and `SiteWidgetsExtension`, Debug and Release |
 | `CURRENT_PROJECT_VERSION` | `23` | the same four configurations |
 | `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | `1.0`, `1` | `Tests` |
-| Deployment targets | `27.0` for macOS, iOS and tvOS | project level |
+| Deployment targets | `27.3` for macOS, iOS and tvOS, and in `SiteKit/Package.swift` | project level |
 | Bundle ids | `gdb.SiteApp`, `gdb.SiteApp.SiteWidgets`, `gdb.Tests` | per target |
 | App group | `group.gdb.SiteApp` | app and widget entitlements |
 | Associated domain | `applinks:www.bolsinga.com` | app entitlements only |
