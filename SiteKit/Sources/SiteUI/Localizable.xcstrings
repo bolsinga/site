@@ -224,6 +224,9 @@
     "Map" : {
 
     },
+    "Map Unavailable" : {
+
+    },
     "Month" : {
 
     },
@@ -345,6 +348,9 @@
 
     },
     "Stats" : {
+
+    },
+    "The map couldn't be loaded." : {
 
     },
     "This item isn't in the archive." : {

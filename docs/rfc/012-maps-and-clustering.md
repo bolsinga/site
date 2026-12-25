@@ -1,6 +1,6 @@
 # RFC 012: Maps and clustering
 
-Status: Accepted · Updated: 2026-11-23 · Code: `SiteKit/Sources/SiteUI` (`ClusterMap`, `SnapshotMap`,
+Status: Accepted · Updated: 2026-12-25 · Code: `SiteKit/Sources/SiteUI` (`ClusterMap`, `SnapshotMap`,
 `MKMapRect+Fit`, `ViewRepresentable`, `ShowsMapHeader`, `VenuesMap`, `VenuesSummary`, `VenuesMode`,
 `CategoryAnnotationView`, `OpenInMapsButton`), `SiteKit/Sources/SiteCore` (`MapItem+Geometry`)
 
@@ -102,17 +102,22 @@ what a tap on a cluster does.
     the shown one, and given up when the shown map changes, so paging shows a map at once.
 21. A header with no venues keeps its last map without dots (at 0.3 opacity) when `animatesChanges`
     is true, and shows nothing otherwise. Changes fade in only when `animatesChanges`.
+22. A snapshot that fails MUST NOT leave the last map in its place, since that map shows another
+    page's venues. It shows a `ContentUnavailableView`, "Map Unavailable", until a map is made. A
+    snapshot given up because the map changed isn't a failure. MapKit decides when a map can't be
+    made, so the app doesn't check the network: offline, MapKit may still draw from tiles it has,
+    and otherwise takes several seconds to fail, while the last map stays.
 
 ## Platforms
 
-22. `ViewRepresentable` hides `UIViewRepresentable` and `NSViewRepresentable`, with hosting views
+23. `ViewRepresentable` hides `UIViewRepresentable` and `NSViewRepresentable`, with hosting views
     for pin content, so `ClusterMap` is one type on all three.
-23. Live maps disable rotation and pitch, guarded `#if !os(tvOS)`. Reduce Motion
+24. Live maps disable rotation and pitch, guarded `#if !os(tvOS)`. Reduce Motion
     makes fits, zooms and fades instant.
-24. `MapHeaderStyle` lets a page run under a transparent toolbar when it has a map header, and
+25. `MapHeaderStyle` lets a page run under a transparent toolbar when it has a map header, and
     hides its title (`toolbar(removing: .title)`, not on tvOS), with an inline title on iOS.
     `DayList` applies it only when it has its own header, so Today's pager applies it once.
-25. `OpenInMapsButton` and the venue place lookup (`findPlace`) are not on tvOS; the button
+26. `OpenInMapsButton` and the venue place lookup (`findPlace`) are not on tvOS; the button
     does nothing there.
 
 ## Rationale
