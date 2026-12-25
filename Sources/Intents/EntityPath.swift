@@ -24,3 +24,20 @@ struct EntityPath: EntityIdentifierConvertible, Hashable, Sendable {
     (try? ArchivePath(raw: entityIdentifierString)).map(EntityPath.init)
   }
 }
+
+extension EntityPath: Codable {
+  func encode(to encoder: Encoder) throws {
+    var container = encoder.singleValueContainer()
+    try container.encode(entityIdentifierString)
+  }
+
+  init(from decoder: Decoder) throws {
+    let container = try decoder.singleValueContainer()
+    let string = try container.decode(String.self)
+    guard let path = Self.entityIdentifier(for: string) else {
+      throw DecodingError.dataCorruptedError(
+        in: container, debugDescription: "Not an entity identifier: \(string)")
+    }
+    self = path
+  }
+}

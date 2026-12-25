@@ -25,7 +25,8 @@ shortcuts do, and how Spotlight is kept in step with the archive.
 ### Rules
 
 1. An entity's id MUST be the item's `ArchivePath` in its `.rawID` form ([RFC 004](004-archive-path-category-navigation.md)), held in `EntityPath`, so an entity from
-   Siri or Spotlight and the page the app shows are the same thing. A city has no page, and is
+   Siri or Spotlight and the page the app shows are the same thing. `EntityPath` MUST be
+   `Codable` as that same string, since the system encodes entity ids. A city has no page, and is
    named by its city and state, because a city name alone isn't unique.
 2. `CategoryEnum`'s raw values are saved by the system in shortcuts, so they MUST NOT be renamed
    or reused. Settings and Search aren't offered.
