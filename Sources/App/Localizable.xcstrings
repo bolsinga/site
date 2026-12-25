@@ -252,9 +252,6 @@
     "Address Differs from Maps" : {
 
     },
-    "And %lld more" : {
-
-    },
     "Archive" : {
 
     },
@@ -381,6 +378,26 @@
     "Found %lld concerts." : {
 
     },
+    "Found %lld concerts. The first is %@ at %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Found %1$lld concerts. The first is %2$@ at %3$@."
+          }
+        }
+      }
+    },
+    "Found 1 concert: %@ at %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Found 1 concert: %1$@ at %2$@."
+          }
+        }
+      }
+    },
     "Found 1 concert." : {
 
     },
@@ -442,6 +459,9 @@
 
     },
     "New Pin" : {
+
+    },
+    "Next" : {
 
     },
     "No concerts found." : {
@@ -511,6 +531,19 @@
     "Other Website" : {
 
     },
+    "Page" : {
+
+    },
+    "Page %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Page %1$lld of %2$lld"
+          }
+        }
+      }
+    },
     "Page Title" : {
 
     },
@@ -555,6 +588,9 @@
 
     },
     "Preview" : {
+
+    },
+    "Previous" : {
 
     },
     "Redirects to %@" : {
@@ -617,6 +653,9 @@
     "Show concerts in ${city}" : {
 
     },
+    "Show Concerts Page" : {
+
+    },
     "Show Concerts Today" : {
 
     },
@@ -630,6 +669,9 @@
 
     },
     "Shows the concerts on this day of any year." : {
+
+    },
+    "Snippet" : {
 
     },
     "State" : {

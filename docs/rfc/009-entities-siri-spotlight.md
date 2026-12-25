@@ -105,8 +105,14 @@ doesn't exist on macOS, and tvOS doesn't show it.
 12. The app MUST call `updateAppShortcutParameters()` at launch, so phrases that name an artist, a
     venue or a city know the entities the archive has. It reads them through the provider, so it
     works when the app was launched for an intent and has no scene.
-13. `ShowConcerts` and `ShowConcertsToday` answer: they return the concerts, a spoken count
-    ("Found 3 concerts"), and a snippet of the first six, with "And N more". They MUST NOT open
+13. `ShowConcerts` and `ShowConcertsToday` answer: they return the concerts, a dialog, and an
+    interactive snippet (`ConcertsSnippetIntent`) of six at a time. The dialog shown with the
+    snippet is the count ("Found 3 concerts"); the spoken one also names the first concert and
+    its venue, since there may be no screen. Tapping a concert in the snippet runs `OpenConcert`.
+    Previous and Next run `ShowConcertsPage`, which sets the page for that snippet's id in memory,
+    and the system then runs the snippet intent again to draw it. The snippet intent MUST stay a
+    pure read, as the system may run it again at any time. The page isn't saved: the system keeps
+    the app running while a snippet shows, and a new snippet starts on the first page. The intents MUST NOT open
     the app, and say so with `supportedModes` of `.background`. A search narrows by any mix of
     artist, venue, city and date, and a part left out does not narrow (`ConcertSearch`). Its
     summary in Shortcuts leads with the first of artist, venue and city that is set ("Show
