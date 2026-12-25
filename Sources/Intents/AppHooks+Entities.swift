@@ -27,5 +27,6 @@ extension AppHooks {
       case .artist: vault.digest(artist: path)?.restorableActivity
       case .year(let annum): vault.digest(annum: annum)?.restorableActivity
       }
-    })
+    },
+    todayShortcut: ShowConcertsToday())
 }

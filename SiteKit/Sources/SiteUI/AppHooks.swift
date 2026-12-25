@@ -17,12 +17,17 @@ public final class AppHooks: Sendable {
   /// What a path restores, shares and links to.
   public let restorableActivity: @Sendable (Vault, ArchivePath) -> RestorableActivity?
 
+  /// The App Shortcut whose Siri tip the Today screen shows.
+  public let todayShortcut: (any AppIntent)?
+
   public init(
     entityIdentifier: @escaping @Sendable (ArchivePath) -> EntityIdentifier?,
-    restorableActivity: @escaping @Sendable (Vault, ArchivePath) -> RestorableActivity?
+    restorableActivity: @escaping @Sendable (Vault, ArchivePath) -> RestorableActivity?,
+    todayShortcut: (any AppIntent)? = nil
   ) {
     self.entityIdentifier = entityIdentifier
     self.restorableActivity = restorableActivity
+    self.todayShortcut = todayShortcut
   }
 
   /// The hooks of an app that has no entities, which is what previews use.

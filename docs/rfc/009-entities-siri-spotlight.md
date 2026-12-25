@@ -88,6 +88,10 @@ which also supplies the URL, from what the digests ([RFC 006](006-precomputed-mu
 
 `SiteShortcuts` gives Siri phrases for opening a category, for the concerts by an artist, at a
 venue and in a city, and for today's concerts. The phrases are in `AppShortcuts.xcstrings`.
+On iOS, the Today screen's page for today shows a `SiriTipView` for `ShowConcertsToday`, with or
+without shows. The app gives the intent to SiteUI as `AppHooks.todayShortcut`, since SiteUI can't
+see the app's intents. Once dismissed, the tip stays hidden (`today.tip`, RFC 011). `SiriTipView`
+doesn't exist on macOS, and tvOS doesn't show it.
 
 12. The app MUST call `updateAppShortcutParameters()` at launch, so phrases that name an artist, a
     venue or a city know the entities the archive has. It reads them through the provider, so it
