@@ -115,6 +115,8 @@ struct SnapshotMap<Item: Identifiable, Dot: View>: View {
   @State private var shown: ShownSnapshot?
   /// The last map stays when there are no items, but without its dots.
   @State private var hidesDots = false
+  /// The map couldn't be made, as when offline, so no other map stands in for it.
+  @State private var isUnavailable = false
 
   private var coordinates: [CLLocationCoordinate2D] { coordinates(of: items) }
 
@@ -190,6 +192,13 @@ struct SnapshotMap<Item: Identifiable, Dot: View>: View {
         }
         .id(shown.request)
         .transition(.opacity)
+      } else if isUnavailable {
+        ContentUnavailableView(
+          String(localized: "Map Unavailable", bundle: #bundle), systemImage: "map",
+          description: Text("The map couldn't be loaded.", bundle: #bundle)
+        )
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .transition(.opacity)
       }
     }
     // Takes the size offered, so a map made for a larger size can't keep it that large.
@@ -211,8 +220,12 @@ struct SnapshotMap<Item: Identifiable, Dot: View>: View {
       // With no items there is nothing to fit, so the last map stays.
       if coordinates.isEmpty {
         withAnimation(animatesChanges ? .default : nil) { hidesDots = true }
-      } else if let request, let shown = await snapshot(for: request, coordinates: coordinates) {
-        present(shown)
+      } else if let request {
+        if let shown = await snapshot(for: request, coordinates: coordinates) {
+          present(shown)
+        } else if !Task.isCancelled {
+          presentUnavailable()
+        }
       }
       // One at a time, after this map, and given up when this map changes.
       for (request, coordinates) in neighborRequests {
@@ -271,6 +284,15 @@ struct SnapshotMap<Item: Identifiable, Dot: View>: View {
     withAnimation(animatesChanges ? .default : nil) {
       self.shown = shown
       hidesDots = false
+      isUnavailable = false
+    }
+  }
+
+  private func presentUnavailable() {
+    Logger.snapshotMap.log("map unavailable")
+    withAnimation(animatesChanges ? .default : nil) {
+      shown = nil
+      isUnavailable = true
     }
   }
 }
