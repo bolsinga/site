@@ -119,9 +119,8 @@ doesn't exist on macOS, and tvOS doesn't show it.
     concerts by …", "at …", "in …"), and lists the other parameters below it.
 14. "Today" is the day of the leap year, as in the app's Today screen.
 15. Siri's model can call `ShowConcerts`, `ShowConcertsToday` and the four `Open…` intents as
-    tools (`SiriTools.swift`) on iOS and macOS 27.3 or later. Tools need 27.3 and tvOS has none,
-    and an attribute can't be inside `#if`, so the `ToolIntent` conformances are
-    `@available(iOS 27.3, macOS 27.3, *)` extensions left out of tvOS, not `@AppIntent(.tool)`.
+    tools (`SiriTools.swift`). tvOS has no tools, and an attribute can't be inside `#if`, so the
+    `ToolIntent` conformances are extensions left out of tvOS, not `@AppIntent(.tool)`.
     Siri doesn't use App Shortcut phrases once an app has a tool, so the tools MUST cover what the
     phrases do. The phrases still work in Spotlight and Shortcuts. The model decides when to call a tool, how to fill it, and what a
     result means, from the titles and descriptions of the intents, their parameters, and the
