@@ -99,7 +99,9 @@ doesn't exist on macOS, and tvOS doesn't show it.
 13. `ShowConcerts` and `ShowConcertsToday` answer: they return the concerts, a spoken count
     ("Found 3 concerts"), and a snippet of the first six, with "And N more". They MUST NOT open
     the app, and say so with `supportedModes` of `.background`. A search narrows by any mix of
-    artist, venue, city and date, and a part left out does not narrow (`ConcertSearch`).
+    artist, venue, city and date, and a part left out does not narrow (`ConcertSearch`). Its
+    summary in Shortcuts leads with the first of artist, venue and city that is set ("Show
+    concerts by …", "at …", "in …"), and lists the other parameters below it.
 14. "Today" is the day of the leap year, as in the app's Today screen.
 
 ## Spotlight
