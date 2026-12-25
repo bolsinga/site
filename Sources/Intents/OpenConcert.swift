@@ -20,4 +20,10 @@ struct OpenConcert: OpenIntent, URLRepresentableIntent {
 
   @Parameter(title: "Concert")
   var target: ConcertEntity
+
+  init() {}
+
+  init(target: ConcertEntity) {
+    self.target = target
+  }
 }

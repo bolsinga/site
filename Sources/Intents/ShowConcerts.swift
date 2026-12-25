@@ -8,45 +8,27 @@
 @preconcurrency import AppIntents
 import Foundation
 import SiteCore
-import SwiftUI
 
 /// Answers a request for concerts with a dialog and a list, which Siri can show without the app.
 private func concertResult(_ concerts: [ConcertEntity])
-  -> some IntentResult & ReturnsValue<[ConcertEntity]> & ProvidesDialog & ShowsSnippetView
+  -> some IntentResult & ReturnsValue<[ConcertEntity]> & ProvidesDialog & ShowsSnippetIntent
 {
-  let dialog: IntentDialog =
-    switch concerts.count {
-    case 0: "No concerts found."
-    case 1: "Found 1 concert."
-    default: "Found \(concerts.count) concerts."
-    }
-  return .result(value: concerts, dialog: dialog) {
-    ConcertsSnippetView(concerts: concerts)
-  }
+  .result(
+    value: concerts, dialog: concertDialog(concerts),
+    snippetIntent: ConcertsSnippetIntent(concerts: concerts))
 }
 
-private struct ConcertsSnippetView: View {
-  private static let limit = 6
-
-  let concerts: [ConcertEntity]
-
-  var body: some View {
-    VStack(alignment: .leading, spacing: 8) {
-      ForEach(concerts.prefix(Self.limit)) { concert in
-        VStack(alignment: .leading) {
-          Text(concert.title).font(.headline).lineLimit(1)
-          Text(concert.subtitle).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
-        }
-      }
-      if concerts.count > Self.limit {
-        Text("And \(concerts.count - Self.limit) more")
-          .font(.footnote)
-          .foregroundStyle(.secondary)
-      }
-    }
-    .frame(maxWidth: .infinity, alignment: .leading)
-    .padding()
+/// Names the first concert when spoken, as there may be no screen to show the list.
+private func concertDialog(_ concerts: [ConcertEntity]) -> IntentDialog {
+  guard let first = concerts.first else { return "No concerts found." }
+  if concerts.count == 1 {
+    return IntentDialog(
+      full: "Found 1 concert: \(first.title) at \(first.venueName).",
+      supporting: "Found 1 concert.")
   }
+  return IntentDialog(
+    full: "Found \(concerts.count) concerts. The first is \(first.title) at \(first.venueName).",
+    supporting: "Found \(concerts.count) concerts.")
 }
 
 /// Any mix of what narrows concerts. Each Siri phrase names one part.
@@ -108,7 +90,7 @@ struct ShowConcerts: AppIntent {
   private var provider: VaultProvider
 
   func perform() async throws -> some IntentResult & ReturnsValue<[ConcertEntity]> & ProvidesDialog
-    & ShowsSnippetView
+    & ShowsSnippetIntent
   {
     let vault = try await provider.vault()
     return concertResult(
@@ -130,7 +112,7 @@ struct ShowConcertsToday: AppIntent {
   private var provider: VaultProvider
 
   func perform() async throws -> some IntentResult & ReturnsValue<[ConcertEntity]> & ProvidesDialog
-    & ShowsSnippetView
+    & ShowsSnippetIntent
   {
     let vault = try await provider.vault()
     let day = Date.now.dayOfLeapYear
