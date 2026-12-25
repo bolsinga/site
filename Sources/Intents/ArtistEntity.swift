@@ -29,8 +29,11 @@ struct ArtistEntity: AppEntity {
   /// The message in-app sharing sends, for passing the entity on as text.
   let sharedText: String
 
-  @Property var url: URL
-  @Property var name: String
+  @Property(title: "URL")
+  var url: URL
+
+  @Property(title: "Name")
+  var name: String
 
   @Property(title: "Show Count")
   var showCount: Int
@@ -38,11 +41,13 @@ struct ArtistEntity: AppEntity {
   @Property(title: "Venue Count")
   var venueCount: Int
 
-  @Property(title: "Name Or Related Names")
+  @Property(
+    title: "Name Or Related Names")
   var related: [String]
 
   // The concerts are linked entities, made only when asked for.
-  @DeferredProperty(title: "Concerts")
+  @DeferredProperty(
+    title: "Concerts")
   var concerts: [ConcertEntity] {
     get async { await EntityVault.vault()?.concertEntities(artistID: id.path) ?? [] }
   }

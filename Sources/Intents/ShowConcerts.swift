@@ -36,7 +36,7 @@ struct ShowConcerts: AppIntent {
   static let title = LocalizedStringResource("Show Concerts")
 
   static let description = IntentDescription(
-    "Shows concerts by an artist, at a venue, in a city or on a date.",
+    "Lists the concerts in the archive of shows attended, by an artist, at a venue, in a city or on a date. A parameter left out doesn't narrow the list.",
     categoryName: "Discover", resultValueName: "Concerts")
 
   static let supportedModes: IntentModes = .background
@@ -74,16 +74,16 @@ struct ShowConcerts: AppIntent {
     }
   }
 
-  @Parameter(title: "Artist")
+  @Parameter(title: "Artist", description: "The artist who played the concerts.")
   var artist: ArtistEntity?
 
-  @Parameter(title: "Venue")
+  @Parameter(title: "Venue", description: "The venue where the concerts were.")
   var venue: VenueEntity?
 
-  @Parameter(title: "City")
+  @Parameter(title: "City", description: "The city and state where the concerts were.")
   var city: CityEntity?
 
-  @Parameter(title: "Date")
+  @Parameter(title: "Date", description: "The exact day of the concerts, with its year.")
   var date: Date?
 
   @Dependency
@@ -104,7 +104,9 @@ struct ShowConcerts: AppIntent {
 struct ShowConcertsToday: AppIntent {
   static let title = LocalizedStringResource("Show Concerts Today")
 
-  static let description = IntentDescription("Shows the concerts on this day of any year.")
+  static let description = IntentDescription(
+    "Lists the concerts in the archive of shows attended that were on today's month and day, in any year."
+  )
 
   static let supportedModes: IntentModes = .background
 

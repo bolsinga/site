@@ -1,6 +1,6 @@
 # RFC 009: App Intents entities, Siri and Spotlight
 
-Status: Accepted · Updated: 2026-12-24 · Code: `Sources/Intents`, `SiteKit/Sources/SiteCore/VaultLoader.swift`, `Sources/Intents/VaultProvider.swift`, `Sources/App/SiteAppApp.swift`,
+Status: Accepted · Updated: 2026-12-25 · Code: `Sources/Intents`, `SiteKit/Sources/SiteCore/VaultLoader.swift`, `Sources/Intents/VaultProvider.swift`, `Sources/App/SiteAppApp.swift`,
 `SiteKit/Sources/SiteCore/NSUserActivity+*.swift`, `SiteKit/Sources/SiteCore/RestorableActivity.swift`, `Sources/Intents/*+RestorableActivity.swift`, `SiteKit/Sources/SiteCore/SiteModel.swift`
 
 ## Summary
@@ -118,6 +118,17 @@ doesn't exist on macOS, and tvOS doesn't show it.
     summary in Shortcuts leads with the first of artist, venue and city that is set ("Show
     concerts by …", "at …", "in …"), and lists the other parameters below it.
 14. "Today" is the day of the leap year, as in the app's Today screen.
+15. Siri's model can call `ShowConcerts`, `ShowConcertsToday` and the four `Open…` intents as
+    tools (`SiriTools.swift`) on iOS and macOS 27.3 or later. Tools need 27.3 and tvOS has none,
+    and an attribute can't be inside `#if`, so the `ToolIntent` conformances are
+    `@available(iOS 27.3, macOS 27.3, *)` extensions left out of tvOS, not `@AppIntent(.tool)`,
+    and the intents stay in Shortcuts and Spotlight on 27.0. Siri doesn't use App Shortcut phrases
+    once an app has a tool, so the tools MUST cover what the phrases do. The phrases still work in
+    Spotlight and Shortcuts. The model decides when to call a tool, how to fill it, and what a
+    result means, from the titles and descriptions of the intents, their parameters, and the
+    titles of the properties of the entities they take and return, so each intent and parameter
+    MUST have a description that says what the archive is and what the value means, and each
+    property MUST have a title that names it.
 
 ## Spotlight
 
@@ -126,15 +137,15 @@ doesn't exist on macOS, and tvOS doesn't show it.
 and the artists and venue of a concert. It runs after each load that is not a preview, and not on
 tvOS.
 
-15. The index MUST record what it holds, as the client state of its last batch: the
+16. The index MUST record what it holds, as the client state of its last batch: the
     `spotlightIndexVersion` and the archive's `timestamp`. When that equals the current one,
     nothing is indexed.
-16. `spotlightIndexVersion` MUST be bumped whenever what is indexed changes, so an index made by an
+17. `spotlightIndexVersion` MUST be bumped whenever what is indexed changes, so an index made by an
     older build is replaced.
-17. A refresh is one batch: delete the three entity types, index them again, then end the batch
+18. A refresh is one batch: delete the three entity types, index them again, then end the batch
     with the new state. A failure, or a cancelled load, MUST end the batch with the old state,
     so the next load tries again.
-18. When the system asks (`IndexedEntityQuery`), the ids named are indexed again, and ones the
+19. When the system asks (`IndexedEntityQuery`), the ids named are indexed again, and ones the
     archive no longer has are deleted. A request for everything forces a full index.
 
 ## Onscreen content
@@ -156,6 +167,12 @@ a URL, as the entity requires one.
   with nothing, and Shortcuts showed "This current action is not allowed" for every parameter.
   A provider that exists from launch, and loads on demand, makes the archive available to
   whatever asks.
+- **Tools beside phrases.** Siri's model can answer requests a fixed phrase can't, such as
+  concerts by an artist in a city, from the same intents.
+- **No property descriptions.** `@Property(description:)` and its computed and deferred forms need
+  27.3, and a property wrapper on a stored property can't be gated with `@available`, so they
+  would raise the deployment target. The properties have titles only until the target is 27.3,
+  and Xcode's Siri Integration Advisor reports each one.
 - **A stamp on the index.** Indexing everything is slow work. The stamp makes a launch on the same
   archive cost one read, and the version covers changes the archive's date can't show.
 

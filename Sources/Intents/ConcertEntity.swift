@@ -29,7 +29,8 @@ struct ConcertEntity: AppEntity {
   var title: String
   var subtitle: String
 
-  @Property var url: URL
+  @Property(title: "URL")
+  var url: URL
 
   // Plain stored values, for matching a search string.
   let venueID: ArchivePath
@@ -55,17 +56,21 @@ struct ConcertEntity: AppEntity {
   @Property(title: "Year")
   var year: Int
 
-  @Property(title: "Month")
+  @Property(
+    title: "Month")
   var month: Int
 
-  @Property(title: "Day of Month")
+  @Property(
+    title: "Day of Month")
   var dayOfMonth: Int
 
   // The date when every part is known, so a sort follows the calendar. It is the distant past if not.
-  @Property(title: "Date")
+  @Property(
+    title: "Date")
   var date: Date
 
-  @Property(title: "Unknown Date")
+  @Property(
+    title: "Unknown Date")
   var isDateUnknown: Bool
 
   @Property(title: "Artist Count")

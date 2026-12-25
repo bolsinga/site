@@ -12,13 +12,14 @@ import SiteCore
 struct OpenConcert: OpenIntent, URLRepresentableIntent {
   static let title = LocalizedStringResource("Open Concert")
 
-  static let description = IntentDescription("Displays Concert Details in App.")
+  static let description = IntentDescription(
+    "Opens a concert's page in the app, with its artists and venue.")
 
   static var parameterSummary: some ParameterSummary {
     Summary("Open \(\.$target)")
   }
 
-  @Parameter(title: "Concert")
+  @Parameter(title: "Concert", description: "The concert to open.")
   var target: ConcertEntity
 
   init() {}

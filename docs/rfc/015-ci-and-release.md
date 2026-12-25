@@ -1,6 +1,6 @@
 # RFC 015: Continuous integration and release
 
-Status: Accepted · Updated: 2026-12-24 · Code: `.github/workflows/main.yml`,
+Status: Accepted · Updated: 2026-12-25 · Code: `.github/workflows/main.yml`,
 `.github/workflows/release.yml`, `.github/actions/setup-xcode/action.yml`, `.github/actions/check-format/action.yml`, `.github/actions/check-boundaries`, `.github/dependabot.yml`, `Config.xcconfig`,
 `.github/workflows/retry.yml`, `SiteApp.xcodeproj` (scheme `SiteApp`, build settings), `Sources/App/SiteApp.entitlements`,
 `SiteWidgets/SiteWidgetsExtension.entitlements`
@@ -60,7 +60,7 @@ step failed.
 Before building, the job checks out with `actions/checkout@v7`, then runs the local action
 `.github/actions/setup-xcode`. It prints `sw_vers` and the installed Xcodes, selects the newest
 `/Applications/Xcode_27.*.app` with `xcode-select`, accepts the license, runs first launch,
-checks that the version is at least its `minimum-version` input (27.2), and prints the SDKs and
+checks that the version is at least its `minimum-version` input (27.3), and prints the SDKs and
 the scheme's destinations. All builds pass `-skipPackagePluginValidation`.
 The macOS test run passes `CODE_SIGNING_ALLOWED=NO`; the build steps don't.
 
@@ -69,10 +69,10 @@ The macOS test run passes `CODE_SIGNING_ALLOWED=NO`; the build steps don't.
 The floor is the `default` of `minimum-version` in `.github/actions/setup-xcode/action.yml`, and
 the workflows don't pass it.
 
-- **A newer point release (27.3):** the build needs nothing. The newest installed `Xcode_27.*.app` is used.
+- **A newer point release (27.4):** the build needs nothing. The newest installed `Xcode_27.*.app` is used.
 - **A new Swift version in Xcode:** change the `format` job's `container` in both workflows to the
   `swift` image of that version, such as `swift:6.4.5` (rule 8).
-- **A higher floor in the same major version:** raise the default, such as to `'27.3'`.
+- **A higher floor in the same major version:** raise the default, such as to `'27.4'`.
 - **A new major version (28):** raise the default to `'28.0'` or higher, because the major version
   of the default decides which `Xcode_*` apps are considered, and change the runner label in both
   workflows. Rule 3 and the table above change with them.
@@ -152,8 +152,8 @@ build with that file signs with the developer's team.
    every step runs even when an earlier one fails, and a failed step fails the pull request.
 2. The `Tests` target and the tests of the `SiteKit` package MUST pass on macOS. It is the only platform
    the tests run on in CI.
-3. The `build` jobs MUST build with Xcode 27.2 or newer on a runner labeled `xcode-27`, and fail
-   when the newest installed Xcode of that major version is older than 27.2. The minimum is the
+3. The `build` jobs MUST build with Xcode 27.3 or newer on a runner labeled `xcode-27`, and fail
+   when the newest installed Xcode of that major version is older than 27.3, whose SDK has the Siri tool API. The minimum is the
    `minimum-version` input of `.github/actions/setup-xcode`, in one place. A change to the runner
    label is a change to both workflow files, and they MUST stay the same. The `format` and
    `boundaries` jobs MUST NOT need Xcode, so they run on Linux.
