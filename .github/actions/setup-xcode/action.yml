@@ -4,7 +4,7 @@ description: Selects the newest installed Xcode of the minimum version's major r
 inputs:
   minimum-version:
     description: The oldest Xcode version that can build the project.
-    default: '27.2'
+    default: '27.3'
 
 runs:
   using: composite

@@ -27,8 +27,11 @@ struct VenueEntity: AppEntity {
   let sharedText: String
   var address: String
 
-  @Property var url: URL
-  @Property var name: String
+  @Property(title: "URL")
+  var url: URL
+
+  @Property(title: "Name")
+  var name: String
 
   @Property(title: "City")
   var city: String
@@ -42,7 +45,8 @@ struct VenueEntity: AppEntity {
   @Property(title: "Artist Count")
   var artistCount: Int
 
-  @Property(title: "Name Or Related Names")
+  @Property(
+    title: "Name Or Related Names")
   var related: [String]
 
   // The concerts are linked entities, made only when asked for.

@@ -345,18 +345,6 @@
     "Dismiss" : {
 
     },
-    "Displays Artist Details in App." : {
-
-    },
-    "Displays Category Details in App." : {
-
-    },
-    "Displays Concert Details in App." : {
-
-    },
-    "Displays Venue Details in App." : {
-
-    },
     "Doesn't load: %@" : {
 
     },
@@ -422,6 +410,12 @@
     "Likely match" : {
 
     },
+    "Lists the concerts in the archive of shows attended that were on today's month and day, in any year." : {
+
+    },
+    "Lists the concerts in the archive of shows attended, by an artist, at a venue, in a city or on a date. A parameter left out doesn't narrow the list." : {
+
+    },
     "Loads" : {
 
     },
@@ -453,6 +447,9 @@
 
     },
     "Month" : {
+
+    },
+    "Name" : {
 
     },
     "Name Or Related Names" : {
@@ -526,6 +523,18 @@
 
     },
     "Open Venue" : {
+
+    },
+    "Opens a concert's page in the app, with its artists and venue." : {
+
+    },
+    "Opens a section of the app: Today, Shows, Venues or Artists." : {
+
+    },
+    "Opens a venue's page in the app, with its concerts." : {
+
+    },
+    "Opens an artist's page in the app, with their concerts." : {
 
     },
     "Other Website" : {
@@ -665,12 +674,6 @@
     "Shows" : {
 
     },
-    "Shows concerts by an artist, at a venue, in a city or on a date." : {
-
-    },
-    "Shows the concerts on this day of any year." : {
-
-    },
     "Snippet" : {
 
     },
@@ -695,10 +698,25 @@
     "Switch to Current Identifier" : {
 
     },
+    "The artist to open." : {
+
+    },
+    "The artist who played the concerts." : {
+
+    },
     "The batch stopped: %@" : {
 
     },
+    "The city and state where the concerts were." : {
+
+    },
+    "The concert to open." : {
+
+    },
     "The domain is parked or for sale: %@" : {
+
+    },
+    "The exact day of the concerts, with its year." : {
 
     },
     "The page doesn't mention “%@”" : {
@@ -708,6 +726,15 @@
 
     },
     "The saved picks can't be read, so changes aren't saved: %@" : {
+
+    },
+    "The section to open." : {
+
+    },
+    "The venue to open." : {
+
+    },
+    "The venue where the concerts were." : {
 
     },
     "There are changes that haven't been saved to venuemap.txt." : {
@@ -735,6 +762,9 @@
 
     },
     "Unpicked, so the archive's: %@" : {
+
+    },
+    "URL" : {
 
     },
     "Use" : {
