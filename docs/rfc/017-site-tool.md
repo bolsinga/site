@@ -42,8 +42,9 @@ The JSON dumps use sorted keys, pretty printing and ISO 8601 dates, and are prin
 `associatedDomains` reads the app ID (`<team>.<bundleID>`) from the
 `com.apple.application-identifier` entitlement of the app it runs in, so it fails in an app built
 without a team. It builds the file from `AppSiteAssociation`, printed with sorted keys, pretty
-printing and unescaped slashes. Its `applinks` have a fixed component list: `/bands/*`,
-`/dates/*`, `/venues/*`.
+printing and unescaped slashes. Its `applinks` components are the URL paths of an artist, a
+show and a venue `ArchivePath` with `*` as the ID ([RFC 004](004-archive-path-category-navigation.md)):
+`/bands/*.html`, `/dates/*.html`, `/venues/*.html`.
 
 ## How the tool loads
 

@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SiteCore
 
 /// The apple-app-site-association file web_generator installs on the website.
 struct AppSiteAssociation: Codable, Equatable {
@@ -14,11 +15,9 @@ struct AppSiteAssociation: Codable, Equatable {
       struct Component: Codable, Equatable {
         enum CodingKeys: String, CodingKey {
           case path = "/"
-          case comment
         }
 
         let path: String
-        let comment: String
       }
 
       let appIDs: [String]
@@ -30,12 +29,10 @@ struct AppSiteAssociation: Codable, Equatable {
 
   let applinks: AppLinks
 
-  /// The website paths the app opens as universal links.
+  /// The website pages the app opens as universal links: any artist, show or venue.
   static let components: [AppLinks.Detail.Component] = [
-    .init(path: "/bands/*", comment: "Allows artists."),
-    .init(path: "/dates/*", comment: "Allows shows and today."),
-    .init(path: "/venues/*", comment: "Allows venues."),
-  ]
+    ArchivePath.artist("*"), .show("*"), .venue("*"),
+  ].map { .init(path: $0.formatted(ArchivePath.FormatStyle(.urlPath))) }
 
   /// `appID` is the app's `<team>.<bundleID>`.
   init(appID: String) {

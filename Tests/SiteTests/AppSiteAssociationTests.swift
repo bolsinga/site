@@ -27,13 +27,13 @@
       let components = try #require(details.first?["components"] as? [[String: String]])
       #expect(
         components.map { $0["/"] } == [
-          "/bands/*", "/dates/*", "/venues/*",
+          "/bands/*.html", "/dates/*.html", "/venues/*.html",
         ])
     }
 
     @Test func slashesAreNotEscaped() throws {
       let json = try association.json()
-      #expect(json.contains("\"/bands/*\""))
+      #expect(json.contains("\"/bands/*.html\""))
       #expect(!json.contains("\\/"))
     }
   }
