@@ -35,9 +35,6 @@ struct AppSiteAssociation: Codable, Equatable {
     .init(path: "/bands/*", comment: "Allows artists."),
     .init(path: "/dates/*", comment: "Allows shows and today."),
     .init(path: "/venues/*", comment: "Allows venues."),
-    .init(path: "/stats.html", comment: "Allows Stats."),
-    .init(path: "/settings.html", comment: "Allows Settings."),
-    .init(path: "/search.html", comment: "Allows Search."),
   ]
 
   /// `appID` is the app's `<team>.<bundleID>`.
