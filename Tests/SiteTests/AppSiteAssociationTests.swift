@@ -31,6 +31,11 @@
         ])
     }
 
+    @Test func appClipsAreTheAppIDWithClip() throws {
+      let appclips = try #require(try object(association)["appclips"] as? [String: Any])
+      #expect(appclips["apps"] as? [String] == ["TEAM.gdb.SiteApp.Clip"])
+    }
+
     @Test func slashesAreNotEscaped() throws {
       let json = try association.json()
       #expect(json.contains("\"/bands/*.html\""))

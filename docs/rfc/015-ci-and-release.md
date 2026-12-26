@@ -136,7 +136,7 @@ of its own work ([RFC 016](016-testing.md)).
 | Deployment targets | `27.0` for macOS, iOS and tvOS | project level |
 | Bundle ids | `gdb.SiteApp`, `gdb.SiteApp.SiteWidgets`, `gdb.Tests` | per target |
 | App group | `group.gdb.SiteApp` | app and widget entitlements |
-| Associated domain | `applinks:www.bolsinga.com` | app entitlements only |
+| Associated domains | `applinks:www.bolsinga.com`, `appclips:www.bolsinga.com` | app entitlements only |
 | `DEVELOPMENT_TEAM` | `$(inherited)`, from `Config.xcconfig` | project |
 
 Versions are literal numbers in `project.pbxproj`, edited by hand in a commit. No workflow, script
