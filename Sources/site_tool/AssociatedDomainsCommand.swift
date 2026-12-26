@@ -7,6 +7,7 @@
 
 import ArgumentParser
 import Foundation
+import Security
 
 struct AssociatedDomainsCommand: AsyncParsableCommand {
   static let configuration = CommandConfiguration(
@@ -14,51 +15,16 @@ struct AssociatedDomainsCommand: AsyncParsableCommand {
     abstract: "Output the associated domains file for site."
   )
 
-  @Argument(help: "Application Identifier (from developer.apple.com)")
-  var applicationIdentifier: String
-
-  @Argument(help: "Bundle Identifier")
-  var bundleIdentifier: String
+  private var signedAppID: String? {
+    guard let task = SecTaskCreateFromSelf(nil) else { return nil }
+    return SecTaskCopyValueForEntitlement(task, "com.apple.application-identifier" as CFString, nil)
+      as? String
+  }
 
   func run() async throws {
-
-    let contents = """
-      {
-        "applinks" : {
-          "details" : [
-            {
-              "appIDs" : [ "\(applicationIdentifier).\(bundleIdentifier)" ],
-              "components" : [
-                 {
-                    "/": "/bands/*",
-                    "comment": "Allows artists."
-                 },
-                 {
-                    "/": "/dates/*",
-                    "comment": "Allows shows and today."
-                 },
-                 {
-                    "/": "/venues/*",
-                    "comment": "Allows venues."
-                 },
-                 {
-                    "/": "/stats.html",
-                    "comment": "Allows Stats."
-                 },
-                 {
-                    "/": "/settings.html",
-                    "comment": "Allows Settings."
-                 },
-                 {
-                    "/": "/search.html",
-                    "comment": "Allows Search."
-                 }
-              ]
-            }
-          ]
-        }
-      }
-      """
-    print(contents)
+    guard let appID = signedAppID else {
+      throw ValidationError("The app isn't signed with an application identifier.")
+    }
+    print(try AppSiteAssociation(appID: appID).json())
   }
 }

@@ -2,7 +2,7 @@
 
 Status: Accepted · Updated: 2026-12-25 · Code: `.github/workflows/main.yml`,
 `.github/workflows/release.yml`, `.github/actions/setup-xcode/action.yml`, `.github/actions/check-format/action.yml`, `.github/actions/check-boundaries`, `.github/dependabot.yml`, `Config.xcconfig`,
-`.github/workflows/retry.yml`, `SiteApp.xcodeproj` (scheme `SiteApp`, build settings), `Sources/App/SiteApp.entitlements`,
+`.github/workflows/retry.yml`, `.github/scripts/check-result-bundle.sh`, `SiteApp.xcodeproj` (scheme `SiteApp`, build settings), `Sources/App/SiteApp.entitlements`,
 `SiteWidgets/SiteWidgetsExtension.entitlements`
 
 ## Summary
@@ -62,7 +62,11 @@ Before building, the job checks out with `actions/checkout@v7`, then runs the lo
 `/Applications/Xcode_27.*.app` with `xcode-select`, accepts the license, runs first launch,
 checks that the version is at least its `minimum-version` input (27.3), and prints the SDKs and
 the scheme's destinations. All builds pass `-skipPackagePluginValidation`.
-The macOS test build passes `CODE_SIGNING_ALLOWED=NO`; the other build steps don't.
+The macOS test build passes `CODE_SIGNING_ALLOWED=NO`; the other build steps don't. Each
+`xcodebuild` step writes a result bundle to `$RUNNER_TEMP` with `-resultBundlePath`, then runs
+`.github/scripts/check-result-bundle.sh` on it, which reads the build's warnings and analyzer
+warnings with `xcresulttool get build-results`, reports each as an error, and fails the step if
+there are any.
 
 ### Changing the Xcode version
 
@@ -119,7 +123,7 @@ upload. No step reads a repository secret or an input; the only credential-shape
 |---|---|---|
 | `SiteApp` | application | macOS, iOS, tvOS (`appletvos`, `iphoneos`, simulators, `macosx`) |
 | `SiteWidgetsExtension` | app extension | iOS and macOS only, no tvOS |
-| `Tests` | unit-test bundle | run by the scheme's `Tests.xctest` testable |
+| `Tests` | unit-test bundle | the same as `SiteApp`, its host; run by the scheme's `Tests.xctest` testable |
 
 The shared scheme `SiteApp` builds `SiteApp.app` for testing and runs the `Tests` testable in
 Debug. Its archive action uses Release. `xcodebuild` builds with the scheme's default
@@ -137,7 +141,7 @@ of its own work ([RFC 016](016-testing.md)).
 | Deployment targets | `27.3` for macOS, iOS and tvOS, and in `SiteKit/Package.swift` | project level |
 | Bundle ids | `gdb.SiteApp`, `gdb.SiteApp.SiteWidgets`, `gdb.Tests` | per target |
 | App group | `group.gdb.SiteApp` | app and widget entitlements |
-| Associated domain | `applinks:www.bolsinga.com` | app entitlements only |
+| Associated domains | `applinks:www.bolsinga.com`, `appclips:www.bolsinga.com` | app entitlements only |
 | `DEVELOPMENT_TEAM` | `$(inherited)`, from `Config.xcconfig` | project |
 
 Versions are literal numbers in `project.pbxproj`, edited by hand in a commit. No workflow, script
@@ -183,9 +187,19 @@ build with that file signs with the developer's team.
 11. `SiteCore` MUST NOT import a UI or App Intents framework or reach global state. What it needs
     from the system comes in through a parameter, and the app supplies its own; the `boundaries`
     job enforces it ([RFC 016](016-testing.md)).
+12. A build MUST NOT have a warning. `SWIFT_TREAT_WARNINGS_AS_ERRORS` and
+    `GCC_TREAT_WARNINGS_AS_ERRORS` make the app's compiler warnings errors, and `SiteKit`'s targets
+    set `.treatAllWarnings(as: .error)`. The result bundle check covers what no setting reaches,
+    such as the asset compiler and the build system. A warning is fixed at its cause, not
+    filtered out of the check.
 
 ## Rationale
 
+- **No warnings from any tool.** Only the compilers have a warnings-as-errors setting; the asset
+  compiler, the build system and `xcodebuild` have none. The result bundle holds every warning
+  the build reported, as Xcode's issue navigator shows them, so the check reads them as data and
+  matches no text. `swift build --build-tests` makes no result bundle, and its Swift warnings are
+  already errors through `SiteKit`'s settings.
 - **Build all three, test one.** The tvOS and iOS builds catch API gaps and unguarded code. The
   tests are about data and logic, and one platform covers them. The package tests were tried on
   the iOS and tvOS simulators and passed, but booting a simulator and building each package for it

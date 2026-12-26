@@ -15,19 +15,27 @@ jobs:
     - uses: ./.github/actions/setup-xcode
     # The runners' macOS is older than the deployment target, so the tests are built, not run.
     - name: Build Tests macOS
-      run: xcodebuild build-for-testing -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
+      run: |
+        xcodebuild build-for-testing -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -resultBundlePath "$RUNNER_TEMP/test-macos.xcresult"
+        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/test-macos.xcresult"
     - name: Build Tests SiteKit
       if: ${{ !cancelled() }}
       run: swift build --build-tests --package-path SiteKit
     - name: Build macOS
       if: ${{ !cancelled() }}
-      run: xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS'
+      run: |
+        xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' -resultBundlePath "$RUNNER_TEMP/build-macos.xcresult"
+        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build-macos.xcresult"
     - name: Build iOS
       if: ${{ !cancelled() }}
-      run: xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=iOS Simulator'
+      run: |
+        xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=iOS Simulator' -resultBundlePath "$RUNNER_TEMP/build-ios.xcresult"
+        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build-ios.xcresult"
     - name: Build tvOS
       if: ${{ !cancelled() }}
-      run: xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=tvOS Simulator'
+      run: |
+        xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=tvOS Simulator' -resultBundlePath "$RUNNER_TEMP/build-tvos.xcresult"
+        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build-tvos.xcresult"
 
   format:
     runs-on: ubuntu-latest

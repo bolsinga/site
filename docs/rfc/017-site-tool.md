@@ -1,7 +1,7 @@
 # RFC 017: The command-line tool and the diary data
 
-Status: Accepted · Updated: 2026-11-20 · Code: `Sources/site_tool` (`Program`, `*Command`,
-`RootURLArguments*`), `Sources/App/main.swift`, `Sources/DiaryData` (`Diary`, `Entry`, `Diary+URL`)
+Status: Accepted · Updated: 2026-12-25 · Code: `Sources/site_tool` (`Program`, `*Command`,
+`RootURLArguments*`, `AppSiteAssociation`), `Sources/App/main.swift`, `Sources/DiaryData` (`Diary`, `Entry`, `Diary+URL`)
 
 ## Summary
 
@@ -36,11 +36,16 @@ The root URL is one argument, parsed with `URL(string:)`; a string it rejects th
 | `dumpBracket <url>` | `music.json` | The `Bracket` as JSON |
 | `nextID <url>` | `music.json` | `Next Show: n`, `Next Venue: n`, `Next Artist: n` |
 | `dumpDiary <url>` | `diary.json` | `<title> has <n> entries.` |
-| `associatedDomains <appID> <bundleID>` | nothing | The `applinks` JSON, appID `<appID>.<bundleID>` |
+| `associatedDomains` | the app's signature | The apple-app-site-association JSON: `applinks` for the app ID, `appclips` for `<appID>.Clip` |
 
 The JSON dumps use sorted keys, pretty printing and ISO 8601 dates, and are printed once.
-`associatedDomains` has a fixed component list: `/bands/*`, `/dates/*`, `/venues/*`,
-`/stats.html`, `/settings.html`, `/search.html`.
+`associatedDomains` reads the app ID (`<team>.<bundleID>`) from the
+`com.apple.application-identifier` entitlement of the app it runs in, so it fails in an app built
+without a team. It builds the file from `AppSiteAssociation`, printed with sorted keys, pretty
+printing and unescaped slashes. Its `applinks` components are the URL paths of an artist, a
+show and a venue `ArchivePath` with `*` as the ID ([RFC 004](004-archive-path-category-navigation.md)):
+`/bands/*.html`, `/dates/*.html`, `/venues/*.html`. Its `appclips` name the App Clip,
+`<appID>.Clip`.
 
 ## How the tool loads
 
