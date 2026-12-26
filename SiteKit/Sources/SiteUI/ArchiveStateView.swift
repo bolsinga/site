@@ -14,7 +14,6 @@ extension Logger {
 }
 
 struct ArchiveStateView: View {
-  @Environment(\.appHooks) private var appHooks
   @Environment(VaultModel.self) var model
   @Environment(\.scenePhase) private var scenePhase
 
@@ -137,8 +136,7 @@ struct ArchiveStateView: View {
       }
       .advertiseUserActivity(
         for: archiveNavigation.activity, urlForCategory: { model.vault.url(for: $0) },
-        categorySort: categorySort,
-        activityForPath: { appHooks.restorableActivity(model.vault, $0) }
+        categorySort: categorySort
       )
   }
 }

@@ -9,7 +9,6 @@ import CoreSpotlight
 import Foundation
 import Testing
 
-@testable import SiteApp
 @testable import SiteCore
 
 struct ArchivePathUserActivityTests {
@@ -53,6 +52,7 @@ struct ArchivePathUserActivityTests {
     #expect(userActivity.isEligibleForHandoff)
 
     #expect(userActivity.targetContentIdentifier == "ar-ar0")
+    #expect(userActivity.title == "AR0")
 
     #expect(userActivity.isEligibleForSearch)
     #if os(tvOS)
@@ -78,6 +78,7 @@ struct ArchivePathUserActivityTests {
     #expect(userActivity.isEligibleForHandoff)
 
     #expect(userActivity.targetContentIdentifier == "v-v10")
+    #expect(userActivity.title == "V10")
 
     #expect(userActivity.isEligibleForSearch)
     #if os(tvOS)

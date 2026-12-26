@@ -1,7 +1,7 @@
 # RFC 009: App Intents entities, Siri and Spotlight
 
-Status: Accepted · Updated: 2026-12-25 · Code: `Sources/Intents`, `SiteKit/Sources/SiteCore/VaultLoader.swift`, `Sources/Intents/VaultProvider.swift`, `Sources/App/SiteAppApp.swift`,
-`SiteKit/Sources/SiteCore/NSUserActivity+*.swift`, `SiteKit/Sources/SiteCore/RestorableActivity.swift`, `Sources/Intents/*+RestorableActivity.swift`, `SiteKit/Sources/SiteCore/SiteModel.swift`
+Status: Accepted · Updated: 2026-12-26 · Code: `Sources/Intents`, `SiteKit/Sources/SiteCore/VaultLoader.swift`, `Sources/Intents/VaultProvider.swift`, `Sources/App/SiteAppApp.swift`,
+`SiteKit/Sources/SiteCore/NSUserActivity+*.swift`, `SiteKit/Sources/SiteCore/RestorableActivity.swift`, `SiteKit/Sources/SiteCore/*+RestorableActivity.swift`, `SiteKit/Sources/SiteCore/SiteModel.swift`
 
 ## Summary
 
@@ -151,8 +151,9 @@ tvOS.
 ## Onscreen content
 
 The artist, venue and show pages set `appEntityIdentifier` on the view and on their
-`NSUserActivity`, so Siri can act on what is showing. The activity gets it only when the page has
-a URL, as the entity requires one.
+`NSUserActivity`, so Siri can act on what is showing. Both come from `AppHooks.entityIdentifier`,
+which the app supplies to SiteUI. The activity gets it only when the page has a URL, as the entity
+requires one.
 
 ## Rationale
 

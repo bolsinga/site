@@ -96,7 +96,16 @@
     "Search" : {
 
     },
+    "See More About This Show" : {
+
+    },
+    "See Shows At This Venue" : {
+
+    },
     "See Shows From This Year" : {
+
+    },
+    "See Shows With This Artist" : {
 
     },
     "Settings" : {
@@ -114,13 +123,13 @@
     "Shows" : {
 
     },
+    "Shows at %@" : {
+
+    },
     "Shows from %@" : {
 
     },
     "Shows from Unknown Years" : {
-
-    },
-    "Shows at %@" : {
 
     },
     "Shows with %@" : {
