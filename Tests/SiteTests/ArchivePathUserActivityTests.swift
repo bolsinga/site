@@ -28,7 +28,11 @@ struct ArchivePathUserActivityTests {
     #expect(userActivity.targetContentIdentifier == "sh-sh17")
 
     #expect(userActivity.isEligibleForSearch)
-    #expect(userActivity.contentAttributeSet != nil)
+    #if os(tvOS)
+      #expect(userActivity.contentAttributeSet == nil)
+    #else
+      #expect(userActivity.contentAttributeSet != nil)
+    #endif
 
     #expect(userActivity.isEligibleForPublicIndexing)
     #expect(userActivity.webpageURL == rootURL)
@@ -51,7 +55,11 @@ struct ArchivePathUserActivityTests {
     #expect(userActivity.targetContentIdentifier == "ar-ar0")
 
     #expect(userActivity.isEligibleForSearch)
-    #expect(userActivity.contentAttributeSet != nil)
+    #if os(tvOS)
+      #expect(userActivity.contentAttributeSet == nil)
+    #else
+      #expect(userActivity.contentAttributeSet != nil)
+    #endif
 
     #expect(userActivity.isEligibleForPublicIndexing)
     #expect(userActivity.webpageURL == rootURL)
@@ -72,7 +80,11 @@ struct ArchivePathUserActivityTests {
     #expect(userActivity.targetContentIdentifier == "v-v10")
 
     #expect(userActivity.isEligibleForSearch)
-    #expect(userActivity.contentAttributeSet != nil)
+    #if os(tvOS)
+      #expect(userActivity.contentAttributeSet == nil)
+    #else
+      #expect(userActivity.contentAttributeSet != nil)
+    #endif
 
     #expect(userActivity.isEligibleForPublicIndexing)
     #expect(userActivity.webpageURL == rootURL)
@@ -92,7 +104,11 @@ struct ArchivePathUserActivityTests {
     #expect(userActivity.targetContentIdentifier == "y-1990")
 
     #expect(userActivity.isEligibleForSearch)
-    #expect(userActivity.contentAttributeSet != nil)
+    #if os(tvOS)
+      #expect(userActivity.contentAttributeSet == nil)
+    #else
+      #expect(userActivity.contentAttributeSet != nil)
+    #endif
 
     #expect(userActivity.isEligibleForPublicIndexing)
     #expect(userActivity.webpageURL == rootURL)

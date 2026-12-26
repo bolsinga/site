@@ -2,7 +2,7 @@
 
 Status: Accepted · Updated: 2026-12-25 · Code: `.github/workflows/main.yml`,
 `.github/workflows/release.yml`, `.github/actions/setup-xcode/action.yml`, `.github/actions/check-format/action.yml`, `.github/actions/check-boundaries`, `.github/dependabot.yml`, `Config.xcconfig`,
-`.github/workflows/retry.yml`, `SiteApp.xcodeproj` (scheme `SiteApp`, build settings), `Sources/App/SiteApp.entitlements`,
+`.github/workflows/retry.yml`, `.github/scripts/fail-on-warnings.sh`, `SiteApp.xcodeproj` (scheme `SiteApp`, build settings), `Sources/App/SiteApp.entitlements`,
 `SiteWidgets/SiteWidgetsExtension.entitlements`
 
 ## Summary
@@ -62,7 +62,9 @@ Before building, the job checks out with `actions/checkout@v7`, then runs the lo
 `/Applications/Xcode_27.*.app` with `xcode-select`, accepts the license, runs first launch,
 checks that the version is at least its `minimum-version` input (27.3), and prints the SDKs and
 the scheme's destinations. All builds pass `-skipPackagePluginValidation`.
-The macOS test run passes `CODE_SIGNING_ALLOWED=NO`; the build steps don't.
+The macOS test run passes `CODE_SIGNING_ALLOWED=NO`; the build steps don't. Every step runs its
+command through `.github/scripts/fail-on-warnings.sh`, which keeps the command's exit status,
+reports each line with `warning: ` (any case) as an error, and fails the step if there is one.
 
 ### Changing the Xcode version
 
@@ -118,7 +120,7 @@ upload. No step reads a repository secret or an input; the only credential-shape
 |---|---|---|
 | `SiteApp` | application | macOS, iOS, tvOS (`appletvos`, `iphoneos`, simulators, `macosx`) |
 | `SiteWidgetsExtension` | app extension | iOS and macOS only, no tvOS |
-| `Tests` | unit-test bundle | run by the scheme's `Tests.xctest` testable |
+| `Tests` | unit-test bundle | the same as `SiteApp`, its host; run by the scheme's `Tests.xctest` testable |
 
 The shared scheme `SiteApp` builds `SiteApp.app` for testing and runs the `Tests` testable in
 Debug. Its archive action uses Release. `xcodebuild` builds with the scheme's default
@@ -181,9 +183,17 @@ build with that file signs with the developer's team.
 11. `SiteCore` MUST NOT import a UI or App Intents framework or reach global state. What it needs
     from the system comes in through a parameter, and the app supplies its own; the `boundaries`
     job enforces it ([RFC 016](016-testing.md)).
+12. A build or test step MUST NOT print a warning. `SWIFT_TREAT_WARNINGS_AS_ERRORS` and
+    `GCC_TREAT_WARNINGS_AS_ERRORS` cover the compilers, and `fail-on-warnings.sh` covers what they
+    don't: the asset compiler, the build system, `xcodebuild` itself and `swift test`. A warning
+    is fixed at its cause, not filtered out of the check.
 
 ## Rationale
 
+- **No warnings from any tool.** The compiler settings can't reach warnings from other tools,
+  such as the asset compiler's, so the output is checked instead. A diagnostic is matched as
+  `warning: ` after the start of a line, a space or a colon, which leaves out the compiler flags
+  in `-verbose` command lines.
 - **Build all three, test one.** The tvOS and iOS builds catch API gaps and unguarded code. The
   tests are about data and logic, and one platform covers them. The package tests were tried on
   the iOS and tvOS simulators and passed, but booting a simulator and building each package for it

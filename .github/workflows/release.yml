@@ -13,19 +13,19 @@ jobs:
     - uses: actions/checkout@v7
     - uses: ./.github/actions/setup-xcode
     - name: Build / Test macOS
-      run: xcodebuild test -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
+      run: .github/scripts/fail-on-warnings.sh xcodebuild test -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
     - name: Test SiteKit
       if: ${{ !cancelled() }}
-      run: swift test --package-path SiteKit
+      run: .github/scripts/fail-on-warnings.sh swift test --package-path SiteKit
     - name: Build macOS
       if: ${{ !cancelled() }}
-      run: xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS'
+      run: .github/scripts/fail-on-warnings.sh xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS'
     - name: Build iOS
       if: ${{ !cancelled() }}
-      run: xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=iOS Simulator'
+      run: .github/scripts/fail-on-warnings.sh xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=iOS Simulator'
     - name: Build tvOS
       if: ${{ !cancelled() }}
-      run: xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=tvOS Simulator'
+      run: .github/scripts/fail-on-warnings.sh xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=tvOS Simulator'
 
   format:
     runs-on: ubuntu-latest
