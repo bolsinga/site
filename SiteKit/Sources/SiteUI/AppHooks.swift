@@ -25,7 +25,7 @@ public final class AppHooks: Sendable {
     self.todayShortcut = todayShortcut
   }
 
-  /// The hooks of an app that has no entities, which is what previews use.
+  /// The hooks of an app that has no entities, such as previews.
   public static let none = AppHooks(entityIdentifier: { _ in nil })
 }
 

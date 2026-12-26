@@ -10,7 +10,7 @@ import SiteCore
 import SiteUI
 
 extension AppHooks {
-  /// What the views ask of the app, which declares the entities and the conformances that hold them.
+  /// What the views ask of the app, which declares the entities.
   static let app = AppHooks(
     entityIdentifier: { path in
       switch path {
