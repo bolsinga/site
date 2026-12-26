@@ -14,19 +14,27 @@ jobs:
     - uses: actions/checkout@v7
     - uses: ./.github/actions/setup-xcode
     - name: Build / Test macOS
-      run: .github/scripts/fail-on-warnings.sh xcodebuild test -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
+      run: |
+        xcodebuild test -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -resultBundlePath "$RUNNER_TEMP/test-macos.xcresult"
+        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/test-macos.xcresult"
     - name: Test SiteKit
       if: ${{ !cancelled() }}
-      run: .github/scripts/fail-on-warnings.sh swift test --package-path SiteKit
+      run: swift test --package-path SiteKit
     - name: Build macOS
       if: ${{ !cancelled() }}
-      run: .github/scripts/fail-on-warnings.sh xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS'
+      run: |
+        xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' -resultBundlePath "$RUNNER_TEMP/build-macos.xcresult"
+        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build-macos.xcresult"
     - name: Build iOS
       if: ${{ !cancelled() }}
-      run: .github/scripts/fail-on-warnings.sh xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=iOS Simulator'
+      run: |
+        xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=iOS Simulator' -resultBundlePath "$RUNNER_TEMP/build-ios.xcresult"
+        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build-ios.xcresult"
     - name: Build tvOS
       if: ${{ !cancelled() }}
-      run: .github/scripts/fail-on-warnings.sh xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=tvOS Simulator'
+      run: |
+        xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=tvOS Simulator' -resultBundlePath "$RUNNER_TEMP/build-tvos.xcresult"
+        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build-tvos.xcresult"
 
   format:
     runs-on: ubuntu-latest
