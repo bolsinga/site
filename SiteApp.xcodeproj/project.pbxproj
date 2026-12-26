@@ -69,6 +69,7 @@
 				App/Info.plist,
 			);
 			platformFiltersByRelativePath = {
+				site_tool/AppSiteAssociation.swift = (macos, );
 				site_tool/AssociatedDomainsCommand.swift = (macos, );
 				site_tool/DumpBracketCommand.swift = (macos, );
 				site_tool/DumpDiaryCommand.swift = (macos, );
