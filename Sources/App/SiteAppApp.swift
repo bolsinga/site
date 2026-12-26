@@ -22,8 +22,7 @@ struct SiteAppApp: App {
   private let launchMode = LaunchMode()
 
   init() {
-    let urlString =
-      URL.archiveRoot?.appendingPathComponent("json/shows.json").absoluteString ?? ""
+    let urlString = URL.archiveShows
     // Intents can run before there is a scene to load the archive, so they get it from this.
     let model = SiteModel(urlString: urlString)
     _model = State(initialValue: model)
