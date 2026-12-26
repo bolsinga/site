@@ -29,7 +29,7 @@ struct ConcertEntity: AppEntity {
   var title: String
   var subtitle: String
 
-  @Property(title: "URL")
+  @Property(title: "URL", description: "The concert's page on the website of the archive.")
   var url: URL
 
   // Plain stored values, for matching a search string.
@@ -39,12 +39,12 @@ struct ConcertEntity: AppEntity {
   let artistNames: [String]
 
   // The venue and artists are linked entities, made only when asked for.
-  @DeferredProperty(title: "Venue")
+  @DeferredProperty(title: "Venue", description: "The venue where the concert was.")
   var venue: VenueEntity? {
     get async { await EntityVault.vault()?.venueEntity(for: venueID) }
   }
 
-  @DeferredProperty(title: "Artists")
+  @DeferredProperty(title: "Artists", description: "The artists who played the concert.")
   var artists: [ArtistEntity] {
     get async {
       guard let vault = await EntityVault.vault() else { return [] }
@@ -53,27 +53,28 @@ struct ConcertEntity: AppEntity {
   }
 
   // The parts of the date, as a date can be partial. A part that is not known is 0.
-  @Property(title: "Year")
+  @Property(title: "Year", description: "The year of the concert, or 0 when unknown.")
   var year: Int
 
   @Property(
-    title: "Month")
+    title: "Month", description: "The month of the concert, from 1 to 12, or 0 when unknown.")
   var month: Int
 
   @Property(
-    title: "Day of Month")
+    title: "Day of Month", description: "The day of the month of the concert, or 0 when unknown.")
   var dayOfMonth: Int
 
   // The date when every part is known, so a sort follows the calendar. It is the distant past if not.
   @Property(
-    title: "Date")
+    title: "Date",
+    description: "The date of the concert, or the distant past when any part of it is unknown.")
   var date: Date
 
   @Property(
-    title: "Unknown Date")
+    title: "Unknown Date", description: "Whether any part of the concert's date is unknown.")
   var isDateUnknown: Bool
 
-  @Property(title: "Artist Count")
+  @Property(title: "Artist Count", description: "How many artists played the concert.")
   var artistCount: Int
 
   var displayRepresentation: DisplayRepresentation {

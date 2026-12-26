@@ -401,6 +401,21 @@
     "Headliners" : {
 
     },
+    "How many artists played the concert." : {
+
+    },
+    "How many concerts in the archive the artist played." : {
+
+    },
+    "How many concerts in the archive were at the venue." : {
+
+    },
+    "How many different artists played the venue." : {
+
+    },
+    "How many different venues the artist played." : {
+
+    },
     "Identifier Changed" : {
 
     },
@@ -704,19 +719,58 @@
     "The artist who played the concerts." : {
 
     },
+    "The artist's name." : {
+
+    },
+    "The artist's page on the website of the archive." : {
+
+    },
+    "The artists who played the concert." : {
+
+    },
     "The batch stopped: %@" : {
 
     },
     "The city and state where the concerts were." : {
 
     },
+    "The city the venue is in." : {
+
+    },
     "The concert to open." : {
+
+    },
+    "The concert's page on the website of the archive." : {
+
+    },
+    "The concerts in the archive at the venue." : {
+
+    },
+    "The concerts in the archive the artist played." : {
+
+    },
+    "The date of the concert, or the distant past when any part of it is unknown." : {
+
+    },
+    "The day of the month of the concert, or 0 when unknown." : {
 
     },
     "The domain is parked or for sale: %@" : {
 
     },
     "The exact day of the concerts, with its year." : {
+
+    },
+    "The month of the concert, from 1 to 12, or 0 when unknown." : {
+
+    },
+    "The name of the city." : {
+
+    },
+    "The names of artists related to this one in the archive." : {
+
+    },
+    "The names of venues related to this one in the archive." : {
 
     },
     "The page doesn't mention “%@”" : {
@@ -731,10 +785,28 @@
     "The section to open." : {
 
     },
+    "The state or region the city is in." : {
+
+    },
+    "The state or region the venue is in." : {
+
+    },
     "The venue to open." : {
 
     },
+    "The venue where the concert was." : {
+
+    },
     "The venue where the concerts were." : {
+
+    },
+    "The venue's name." : {
+
+    },
+    "The venue's page on the website of the archive." : {
+
+    },
+    "The year of the concert, or 0 when unknown." : {
 
     },
     "There are changes that haven't been saved to venuemap.txt." : {
@@ -837,6 +909,9 @@
 
     },
     "Where it ends up" : {
+
+    },
+    "Whether any part of the concert's date is unknown." : {
 
     },
     "Wrote %lld venues to %@." : {

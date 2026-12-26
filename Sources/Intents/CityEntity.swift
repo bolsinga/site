@@ -22,10 +22,10 @@ struct CityEntity: AppEntity {
   /// The city and state, as a city name alone is not unique.
   var id: String
 
-  @Property(title: "City")
+  @Property(title: "City", description: "The name of the city.")
   var city: String
 
-  @Property(title: "State")
+  @Property(title: "State", description: "The state or region the city is in.")
   var state: String
 
   var displayRepresentation: DisplayRepresentation {

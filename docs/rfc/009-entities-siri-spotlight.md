@@ -119,16 +119,13 @@ doesn't exist on macOS, and tvOS doesn't show it.
     concerts by …", "at …", "in …"), and lists the other parameters below it.
 14. "Today" is the day of the leap year, as in the app's Today screen.
 15. Siri's model can call `ShowConcerts`, `ShowConcertsToday` and the four `Open…` intents as
-    tools (`SiriTools.swift`) on iOS and macOS 27.3 or later. Tools need 27.3 and tvOS has none,
-    and an attribute can't be inside `#if`, so the `ToolIntent` conformances are
-    `@available(iOS 27.3, macOS 27.3, *)` extensions left out of tvOS, not `@AppIntent(.tool)`,
-    and the intents stay in Shortcuts and Spotlight on 27.0. Siri doesn't use App Shortcut phrases
-    once an app has a tool, so the tools MUST cover what the phrases do. The phrases still work in
-    Spotlight and Shortcuts. The model decides when to call a tool, how to fill it, and what a
-    result means, from the titles and descriptions of the intents, their parameters, and the
-    titles of the properties of the entities they take and return, so each intent and parameter
-    MUST have a description that says what the archive is and what the value means, and each
-    property MUST have a title that names it.
+    tools (`SiriTools.swift`). tvOS has no tools, and an attribute can't be inside `#if`, so the
+    `ToolIntent` conformances are extensions left out of tvOS, not `@AppIntent(.tool)`. Siri
+    doesn't use App Shortcut phrases once an app has a tool, so the tools MUST cover what the
+    phrases do. The phrases still work in Spotlight and Shortcuts. The model decides when to call
+    a tool, how to fill it, and what a result means, from the titles and descriptions of the
+    intents, their parameters, and the properties of the entities they take and return, so each of
+    these MUST have a description that says what the archive is and what the value means.
 
 ## Spotlight
 
@@ -168,11 +165,9 @@ a URL, as the entity requires one.
   A provider that exists from launch, and loads on demand, makes the archive available to
   whatever asks.
 - **Tools beside phrases.** Siri's model can answer requests a fixed phrase can't, such as
-  concerts by an artist in a city, from the same intents.
-- **No property descriptions.** `@Property(description:)` and its computed and deferred forms need
-  27.3, and a property wrapper on a stored property can't be gated with `@available`, so they
-  would raise the deployment target. The properties have titles only until the target is 27.3,
-  and Xcode's Siri Integration Advisor reports each one.
+  concerts by an artist in a city, from the same intents. Xcode's Siri Integration Advisor reports
+  a property without a description, and property descriptions need 27.3, which is why the
+  deployment target is 27.3.
 - **A stamp on the index.** Indexing everything is slow work. The stamp makes a launch on the same
   archive cost one read, and the version covers changes the archive's date can't show.
 

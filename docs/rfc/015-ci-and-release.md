@@ -7,7 +7,7 @@ Status: Accepted · Updated: 2026-12-25 · Code: `.github/workflows/main.yml`,
 
 ## Summary
 
-Two GitHub Actions workflows build the app, and one of them also runs the tests. Neither signs,
+Two GitHub Actions workflows build the app and its tests. Neither runs the tests, signs,
 archives, uploads or publishes anything. This RFC is what each workflow runs and when, how the
 project is versioned and signed, and what a change has to pass. It records what the files do, and
 how a release is made by hand today, not what a release process should be.
@@ -51,8 +51,8 @@ step failed.
 
 | Step | Runs |
 |---|---|
-| Build / Test macOS | `xcodebuild test` of scheme `SiteApp` for `platform=macOS` |
-| Test SiteKit | `swift test` of the `SiteKit` package |
+| Build Tests macOS | `xcodebuild build-for-testing` of scheme `SiteApp` for `platform=macOS` |
+| Build Tests SiteKit | `swift build --build-tests` of the `SiteKit` package |
 | Build macOS | a build of scheme `SiteApp` for `platform=macOS` |
 | Build iOS | a build of scheme `SiteApp` for `generic/platform=iOS Simulator` |
 | Build tvOS | a build of scheme `SiteApp` for `generic/platform=tvOS Simulator` |
@@ -62,8 +62,8 @@ Before building, the job checks out with `actions/checkout@v7`, then runs the lo
 `/Applications/Xcode_27.*.app` with `xcode-select`, accepts the license, runs first launch,
 checks that the version is at least its `minimum-version` input (27.3), and prints the SDKs and
 the scheme's destinations. All builds pass `-skipPackagePluginValidation`.
-The macOS test run passes `CODE_SIGNING_ALLOWED=NO`; the build steps don't. Each `xcodebuild`
-step writes a result bundle to `$RUNNER_TEMP` with `-resultBundlePath`, then runs
+The macOS test build passes `CODE_SIGNING_ALLOWED=NO`; the other build steps don't. Each
+`xcodebuild` step writes a result bundle to `$RUNNER_TEMP` with `-resultBundlePath`, then runs
 `.github/scripts/check-result-bundle.sh` on it, which reads the build's warnings and analyzer
 warnings with `xcresulttool get build-results`, reports each as an error, and fails the step if
 there are any.
@@ -76,7 +76,8 @@ the workflows don't pass it.
 - **A newer point release (27.4):** the build needs nothing. The newest installed `Xcode_27.*.app` is used.
 - **A new Swift version in Xcode:** change the `format` job's `container` in both workflows to the
   `swift` image of that version, such as `swift:6.4.5` (rule 8).
-- **A higher floor in the same major version:** raise the default, such as to `'27.4'`.
+- **A higher floor in the same major version:** raise the default, such as to `'27.4'`. A higher deployment target needs an
+  Xcode with that SDK, so the floor is at least the deployment target.
 - **A new major version (28):** raise the default to `'28.0'` or higher, because the major version
   of the default decides which `Xcode_*` apps are considered, and change the runner label in both
   workflows. Rule 3 and the table above change with them.
@@ -137,7 +138,7 @@ of its own work ([RFC 016](016-testing.md)).
 | `MARKETING_VERSION` | `2.0.1` | `SiteApp` and `SiteWidgetsExtension`, Debug and Release |
 | `CURRENT_PROJECT_VERSION` | `23` | the same four configurations |
 | `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | `1.0`, `1` | `Tests` |
-| Deployment targets | `27.0` for macOS, iOS and tvOS | project level |
+| Deployment targets | `27.3` for macOS, iOS and tvOS, and in `SiteKit/Package.swift` | project level |
 | Bundle ids | `gdb.SiteApp`, `gdb.SiteApp.SiteWidgets`, `gdb.Tests` | per target |
 | App group | `group.gdb.SiteApp` | app and widget entitlements |
 | Associated domains | `applinks:www.bolsinga.com`, `appclips:www.bolsinga.com` | app entitlements only |
@@ -154,8 +155,9 @@ build with that file signs with the developer's team.
 1. A change MUST build with scheme `SiteApp` for `platform=macOS`, `generic/platform=iOS
    Simulator` and `generic/platform=tvOS Simulator`. Each is its own step of the one `build` job,
    every step runs even when an earlier one fails, and a failed step fails the pull request.
-2. The `Tests` target and the tests of the `SiteKit` package MUST pass on macOS. It is the only platform
-   the tests run on in CI.
+2. The `Tests` target and the tests of the `SiteKit` package MUST pass on macOS. The runners' macOS
+   is older than the 27.3 deployment target, so CI builds the tests but doesn't run them, and they
+   are run on a Mac before a change lands.
 3. The `build` jobs MUST build with Xcode 27.3 or newer on a runner labeled `xcode-27`, and fail
    when the newest installed Xcode of that major version is older than 27.3, whose SDK has the Siri tool API. The minimum is the
    `minimum-version` input of `.github/actions/setup-xcode`, in one place. A change to the runner
@@ -196,8 +198,8 @@ build with that file signs with the developer's team.
 - **No warnings from any tool.** Only the compilers have a warnings-as-errors setting; the asset
   compiler, the build system and `xcodebuild` have none. The result bundle holds every warning
   the build reported, as Xcode's issue navigator shows them, so the check reads them as data and
-  matches no text. `swift test` makes no result bundle, and its Swift warnings are already errors
-  through `SiteKit`'s settings.
+  matches no text. `swift build --build-tests` makes no result bundle, and its Swift warnings are
+  already errors through `SiteKit`'s settings.
 - **Build all three, test one.** The tvOS and iOS builds catch API gaps and unguarded code. The
   tests are about data and logic, and one platform covers them. The package tests were tried on
   the iOS and tvOS simulators and passed, but booting a simulator and building each package for it
