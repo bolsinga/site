@@ -9,14 +9,8 @@ import Foundation
 
 extension AnnumDigest {
   package var restorableActivity: RestorableActivity {
-    let annum = annum
-    return RestorableActivity(id: id) { userActivity, _ in
-      userActivity.isEligibleForHandoff = true
-
-      userActivity.isEligibleForSearch = true
-      userActivity.title = annum.formatted()
-      userActivity.addSearchableContent(
-        description: String(localized: "See Shows From This Year", bundle: #bundle))
-    }
+    RestorableActivity(
+      id: id, title: annum.formatted(),
+      searchDescription: String(localized: "See Shows From This Year", bundle: #bundle))
   }
 }
