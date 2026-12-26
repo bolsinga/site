@@ -27,7 +27,7 @@
       let components = try #require(details.first?["components"] as? [[String: String]])
       #expect(
         components.map { $0["/"] } == [
-          "/bands/*", "/dates/*", "/venues/*", "/stats.html", "/settings.html", "/search.html",
+          "/bands/*", "/dates/*", "/venues/*",
         ])
     }
 

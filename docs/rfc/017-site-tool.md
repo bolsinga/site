@@ -43,7 +43,8 @@ The JSON dumps use sorted keys, pretty printing and ISO 8601 dates, and are prin
 `com.apple.application-identifier` entitlement of the app it runs in, so it fails in an app built
 without a team. It builds the file from `AppSiteAssociation`, printed with sorted keys, pretty
 printing and unescaped slashes. Its `applinks` have a fixed component list: `/bands/*`,
-`/dates/*`, `/venues/*`, `/stats.html`, `/settings.html`, `/search.html`.
+`/dates/*`, `/venues/*`. The website has no `/stats.html`, `/settings.html` or `/search.html`,
+and the app opens no such link, so they aren't listed.
 
 ## How the tool loads
 
