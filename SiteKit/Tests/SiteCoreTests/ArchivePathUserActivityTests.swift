@@ -9,7 +9,6 @@ import CoreSpotlight
 import Foundation
 import Testing
 
-@testable import SiteApp
 @testable import SiteCore
 
 struct ArchivePathUserActivityTests {

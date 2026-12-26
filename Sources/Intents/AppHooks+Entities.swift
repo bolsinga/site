@@ -20,13 +20,5 @@ extension AppHooks {
       case .year: nil
       }
     },
-    restorableActivity: { vault, path in
-      switch path {
-      case .show: vault.digest(show: path)?.restorableActivity
-      case .venue: vault.digest(venue: path)?.restorableActivity
-      case .artist: vault.digest(artist: path)?.restorableActivity
-      case .year(let annum): vault.digest(annum: annum)?.restorableActivity
-      }
-    },
     todayShortcut: ShowConcertsToday())
 }

@@ -8,7 +8,7 @@
 import Foundation
 
 extension AnnumDigest {
-  public var restorableActivity: RestorableActivity {
+  package var restorableActivity: RestorableActivity {
     let annum = annum
     return RestorableActivity(id: id) { userActivity, _ in
       userActivity.isEligibleForHandoff = true

@@ -8,11 +8,11 @@
 import Foundation
 
 /// What an archive item says about itself to the system, so it can be restored, handed off and found.
-public struct RestorableActivity: Sendable {
-  public let id: ArchivePath
+package struct RestorableActivity: Sendable {
+  package let id: ArchivePath
   private let update: @Sendable (NSUserActivity, URL?) -> Void
 
-  public init(id: ArchivePath, update: @escaping @Sendable (NSUserActivity, URL?) -> Void) {
+  package init(id: ArchivePath, update: @escaping @Sendable (NSUserActivity, URL?) -> Void) {
     self.id = id
     self.update = update
   }

@@ -5,6 +5,7 @@
 //  Created by Greg Bolsinga on 9/29/24.
 //
 
+import AppIntents
 import SiteCore
 import SwiftUI
 import os
@@ -26,9 +27,9 @@ struct ArchiveNavigationUserActivityModifier: ViewModifier {
   let urlForCategory: (ArchiveCategory) -> URL?
   /// The sort of the category in `activity`, if it has one.
   let categorySort: ArchiveCategorySort?
-  let activityForPath: (ArchivePath) -> RestorableActivity?
 
   @Environment(VaultModel.self) private var model
+  @Environment(\.appHooks) private var appHooks
 
   func body(content: Content) -> some View {
     Logger.navigationUserActivity.log("activity: \(activity, privacy: .public)")
@@ -44,8 +45,11 @@ struct ArchiveNavigationUserActivityModifier: ViewModifier {
         guard let path = activity.path else { return }
 
         Logger.navigationUserActivity.log("update path \(path.formatted(.json), privacy: .public)")
-        guard let pathUserActivity = activityForPath(path) else { return }
-        userActivity.update(pathUserActivity, url: model.vault.url(for: path))
+        guard let pathUserActivity = model.vault.restorableActivity(for: path) else { return }
+        let url = model.vault.url(for: path)
+        userActivity.update(pathUserActivity, url: url)
+        // The entity requires a URL.
+        if url != nil { userActivity.appEntityIdentifier = appHooks.entityIdentifier(path) }
       }
   }
 }
@@ -54,12 +58,10 @@ extension View {
   func advertiseUserActivity(
     for activity: ArchiveActivity,
     urlForCategory: @escaping (ArchiveCategory) -> URL?,
-    categorySort: ArchiveCategorySort? = nil,
-    activityForPath: @escaping (ArchivePath) -> RestorableActivity?
+    categorySort: ArchiveCategorySort? = nil
   ) -> some View {
     modifier(
       ArchiveNavigationUserActivityModifier(
-        activity: activity, urlForCategory: urlForCategory, categorySort: categorySort,
-        activityForPath: activityForPath))
+        activity: activity, urlForCategory: urlForCategory, categorySort: categorySort))
   }
 }
