@@ -1,6 +1,6 @@
 # RFC 016: Testing
 
-Status: Accepted · Updated: 2026-11-23 · Code: `Tests/SiteTests`, `Sources/App/LaunchMode.swift`, `SiteKit/Tests/SiteCoreTests`, `SiteKit/Sources/SiteUI` (`VaultPreviewModifier`, `NearbyPreviewModifer`), `SiteKit/Sources/SiteUI/sample-shows.json`,
+Status: Accepted · Updated: 2026-12-25 · Code: `Tests/SiteTests`, `Sources/App/LaunchMode.swift`, `SiteKit/Tests/SiteCoreTests`, `SiteKit/Sources/SiteUI` (`VaultPreviewModifier`, `NearbyPreviewModifer`), `SiteKit/Sources/SiteUI/sample-shows.json`,
 `.github/workflows/main.yml`
 
 ## Summary
@@ -110,6 +110,10 @@ preview of a view in the package finds it, and it is in a release build too, at 
   destinations only build; no test runs there, as a simulator costs minutes in CI for seconds of
   tests ([RFC 015](015-ci-and-release.md)). This matches CLAUDE.md.
 - Nothing runs on a physical device. Locally, tests run on My Mac or a simulator.
+- `Tests` supports every platform its host `SiteApp` does. A test bundle that left one out would
+  be built for another platform when testing on it, and its asset catalogs thinned for the wrong
+  device. A test of something a platform lacks, such as Spotlight attributes on tvOS, expects its
+  absence there.
 - The app that hosts `Tests` is launched in the quiet mode. The scheme's test action sets
   `SITE_QUIET_HOST=1` in its own environment, and `LaunchMode` reads it. In that mode `SiteAppApp`
   shows an empty scene and skips its startup: the loader and its registration with App Intents, the
