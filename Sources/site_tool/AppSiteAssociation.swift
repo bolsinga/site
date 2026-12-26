@@ -27,16 +27,22 @@ struct AppSiteAssociation: Codable, Equatable {
     let details: [Detail]
   }
 
+  struct AppClips: Codable, Equatable {
+    let apps: [String]
+  }
+
   let applinks: AppLinks
+  let appclips: AppClips
 
   /// The website pages the app opens as universal links: any artist, show or venue.
   static let components: [AppLinks.Detail.Component] = [
     ArchivePath.artist("*"), .show("*"), .venue("*"),
   ].map { .init(path: $0.formatted(ArchivePath.FormatStyle(.urlPath))) }
 
-  /// `appID` is the app's `<team>.<bundleID>`.
+  /// `appID` is the app's `<team>.<bundleID>`; its App Clip is `<appID>.Clip`.
   init(appID: String) {
     self.applinks = AppLinks(details: [.init(appIDs: [appID], components: Self.components)])
+    self.appclips = AppClips(apps: ["\(appID).Clip"])
   }
 
   func json() throws -> String {

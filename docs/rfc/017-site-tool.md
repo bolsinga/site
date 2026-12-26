@@ -36,7 +36,7 @@ The root URL is one argument, parsed with `URL(string:)`; a string it rejects th
 | `dumpBracket <url>` | `music.json` | The `Bracket` as JSON |
 | `nextID <url>` | `music.json` | `Next Show: n`, `Next Venue: n`, `Next Artist: n` |
 | `dumpDiary <url>` | `diary.json` | `<title> has <n> entries.` |
-| `associatedDomains` | the app's signature | The apple-app-site-association JSON: `applinks` for the app ID |
+| `associatedDomains` | the app's signature | The apple-app-site-association JSON: `applinks` for the app ID, `appclips` for `<appID>.Clip` |
 
 The JSON dumps use sorted keys, pretty printing and ISO 8601 dates, and are printed once.
 `associatedDomains` reads the app ID (`<team>.<bundleID>`) from the
@@ -44,7 +44,8 @@ The JSON dumps use sorted keys, pretty printing and ISO 8601 dates, and are prin
 without a team. It builds the file from `AppSiteAssociation`, printed with sorted keys, pretty
 printing and unescaped slashes. Its `applinks` components are the URL paths of an artist, a
 show and a venue `ArchivePath` with `*` as the ID ([RFC 004](004-archive-path-category-navigation.md)):
-`/bands/*.html`, `/dates/*.html`, `/venues/*.html`.
+`/bands/*.html`, `/dates/*.html`, `/venues/*.html`. Its `appclips` name the App Clip,
+`<appID>.Clip`.
 
 ## How the tool loads
 
