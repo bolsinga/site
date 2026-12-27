@@ -16,6 +16,9 @@
 		FE8BA5D73082653F00FC410D /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE8BA5D63082653F00FC410D /* SwiftUI.framework */; };
 		FE8BA5E43082654000FC410D /* SiteWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FE8BA5D33082653F00FC410D /* SiteWidgetsExtension.appex */; platformFilters = (ios, macos, ); settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		FEB722BE2E776336006A4DA2 /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = FEB722BD2E776336006A4DA2 /* Algorithms */; };
+		FEC53A2630E0924E00A03A48 /* Clip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = FEC53A1A30E0924C00A03A48 /* Clip.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FEC53A2C30E0924E00A03A48 /* SiteCore in Frameworks */ = {isa = PBXBuildFile; productRef = FE5C0DE2308F000100AA0001 /* SiteCore */; };
+		FEC53A2D30E0924E00A03A48 /* SiteUI in Frameworks */ = {isa = PBXBuildFile; productRef = FE5C0DE6308F000100AA0001 /* SiteUI */; };
 		FED94E0A2F1D481100E7A555 /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = FED94E092F1D481100E7A555 /* ArgumentParser */; };
 		FED95A502F1D7A9C00E7A555 /* Collections in Frameworks */ = {isa = PBXBuildFile; productRef = FED95A4F2F1D7A9C00E7A555 /* Collections */; };
 /* End PBXBuildFile section */
@@ -27,6 +30,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = FE8BA5D23082653F00FC410D;
 			remoteInfo = SiteWidgetsExtension;
+		};
+		FEC53A2430E0924E00A03A48 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FE5360F529CE82CA00618099 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FEC53A1930E0924C00A03A48;
+			remoteInfo = Clip;
 		};
 		FEE0AED02E6E74F5005CE1AB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -47,6 +57,15 @@
 			);
 			name = "Embed Foundation Extensions";
 		};
+		FEC53A2B30E0924E00A03A48 /* Embed App Clips */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips";
+			dstSubfolder = Product;
+			files = (
+				FEC53A2630E0924E00A03A48 /* Clip.app in Embed App Clips */,
+			);
+			name = "Embed App Clips";
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -59,6 +78,7 @@
 		FE8BA5D63082653F00FC410D /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
 		FE9910DC2AC205A70054D229 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		FEC1720F2E70F1E800E8EFC8 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		FEC53A1A30E0924C00A03A48 /* Clip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Clip.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FEE0AECC2E6E74F5005CE1AB /* Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -94,6 +114,20 @@
 			);
 			target = FE8BA5D23082653F00FC410D /* SiteWidgetsExtension */;
 		};
+		FEC53A2A30E0924E00A03A48 /* Exceptions for "Clip" folder in "Clip" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = FEC53A1930E0924C00A03A48 /* Clip */;
+		};
+		FEC53A2E30E0924E00A03A48 /* Exceptions for "Sources" folder in "Clip" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				App/SiteApp.icon,
+			);
+			target = FEC53A1930E0924C00A03A48 /* Clip */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -106,6 +140,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				FE00AC872EB848A4003DE0C6 /* Exceptions for "Sources" folder in "SiteApp" target */,
+				FEC53A2E30E0924E00A03A48 /* Exceptions for "Sources" folder in "Clip" target */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -116,6 +151,14 @@
 				FE8BA5E83082654000FC410D /* Exceptions for "SiteWidgets" folder in "SiteWidgetsExtension" target */,
 			);
 			path = SiteWidgets;
+			sourceTree = "<group>";
+		};
+		FEC53A1B30E0924C00A03A48 /* Clip */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				FEC53A2A30E0924E00A03A48 /* Exceptions for "Clip" folder in "Clip" target */,
+			);
+			path = Clip;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -140,6 +183,13 @@
 				FE5C0DF2308F000100AA0001 /* SiteUI in Frameworks */,
 			);
 		};
+		FEC53A1730E0924C00A03A48 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				FEC53A2C30E0924E00A03A48 /* SiteCore in Frameworks */,
+				FEC53A2D30E0924E00A03A48 /* SiteUI in Frameworks */,
+			);
+		};
 		FEE0AEC92E6E74F5005CE1AB /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
@@ -159,6 +209,7 @@
 				FE00A63E2EB8486D003DE0C6 /* Tests */,
 				FE5C0DE4308F000100AA0001 /* InMemoryCache.swift */,
 				FE8BA5D83082653F00FC410D /* SiteWidgets */,
+				FEC53A1B30E0924C00A03A48 /* Clip */,
 				FED94E082F1D481100E7A555 /* Frameworks */,
 				FE5360FE29CE82CA00618099 /* Products */,
 			);
@@ -170,6 +221,7 @@
 				FE5360FD29CE82CA00618099 /* SiteApp.app */,
 				FEE0AECC2E6E74F5005CE1AB /* Tests.xctest */,
 				FE8BA5D33082653F00FC410D /* SiteWidgetsExtension.appex */,
+				FEC53A1A30E0924C00A03A48 /* Clip.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -194,11 +246,13 @@
 				FE5360FA29CE82CA00618099 /* Frameworks */,
 				FE5360FB29CE82CA00618099 /* Resources */,
 				FE8BA5E93082654000FC410D /* Embed Foundation Extensions */,
+				FEC53A2B30E0924E00A03A48 /* Embed App Clips */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				FE8BA5E33082654000FC410D /* PBXTargetDependency */,
+				FEC53A2530E0924E00A03A48 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				FE00AB182EB848A4003DE0C6 /* Sources */,
@@ -237,6 +291,28 @@
 			productReference = FE8BA5D33082653F00FC410D /* SiteWidgetsExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		FEC53A1930E0924C00A03A48 /* Clip */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FEC53A2730E0924E00A03A48 /* Build configuration list for PBXNativeTarget "Clip" */;
+			buildPhases = (
+				FEC53A1630E0924C00A03A48 /* Sources */,
+				FEC53A1730E0924C00A03A48 /* Frameworks */,
+				FEC53A1830E0924C00A03A48 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				FEC53A1B30E0924C00A03A48 /* Clip */,
+			);
+			name = Clip;
+			packageProductDependencies = (
+				FE5C0DE2308F000100AA0001 /* SiteCore */,
+				FE5C0DE6308F000100AA0001 /* SiteUI */,
+			);
+			productName = Clip;
+			productReference = FEC53A1A30E0924C00A03A48 /* Clip.app */;
+			productType = "com.apple.product-type.application.on-demand-install-capable";
+		};
 		FEE0AECB2E6E74F5005CE1AB /* Tests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = FEE0AED22E6E74F5005CE1AB /* Build configuration list for PBXNativeTarget "Tests" */;
@@ -265,7 +341,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2700;
+				LastSwiftUpdateCheck = 2730;
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
 					FE5360FC29CE82CA00618099 = {
@@ -273,6 +349,9 @@
 					};
 					FE8BA5D23082653F00FC410D = {
 						CreatedOnToolsVersion = 27.0;
+					};
+					FEC53A1930E0924C00A03A48 = {
+						CreatedOnToolsVersion = 27.3;
 					};
 					FEE0AECB2E6E74F5005CE1AB = {
 						CreatedOnToolsVersion = 16.4;
@@ -303,6 +382,7 @@
 				FE5360FC29CE82CA00618099 /* SiteApp */,
 				FEE0AECB2E6E74F5005CE1AB /* Tests */,
 				FE8BA5D23082653F00FC410D /* SiteWidgetsExtension */,
+				FEC53A1930E0924C00A03A48 /* Clip */,
 			);
 		};
 /* End PBXProject section */
@@ -314,6 +394,11 @@
 			);
 		};
 		FE8BA5D13082653F00FC410D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		FEC53A1830E0924C00A03A48 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -336,6 +421,11 @@
 			files = (
 			);
 		};
+		FEC53A1630E0924C00A03A48 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 		FEE0AEC82E6E74F5005CE1AB /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
@@ -353,6 +443,12 @@
 			);
 			target = FE8BA5D23082653F00FC410D /* SiteWidgetsExtension */;
 			targetProxy = FE8BA5E23082654000FC410D /* PBXContainerItemProxy */;
+		};
+		FEC53A2530E0924E00A03A48 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = FEC53A1930E0924C00A03A48 /* Clip */;
+			targetProxy = FEC53A2430E0924E00A03A48 /* PBXContainerItemProxy */;
 		};
 		FEE0AED12E6E74F5005CE1AB /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -692,6 +788,82 @@
 			};
 			name = Release;
 		};
+		FEC53A2830E0924E00A03A48 /* Debug configuration for PBXNativeTarget "Clip" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FE9910DC2AC205A70054D229 /* Config.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = SiteApp;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Clip/Clip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 23;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Clip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SiteApp;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SiteApp uses your location to display nearby Shows and Venues.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 2.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = gdb.SiteApp.Clip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FEC53A2930E0924E00A03A48 /* Release configuration for PBXNativeTarget "Clip" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FE9910DC2AC205A70054D229 /* Config.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = SiteApp;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Clip/Clip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 23;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Clip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SiteApp;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "SiteApp uses your location to display nearby Shows and Venues.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 2.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = gdb.SiteApp.Clip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		FEE0AED32E6E74F5005CE1AB /* Debug configuration for PBXNativeTarget "Tests" */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = FE9910DC2AC205A70054D229 /* Config.xcconfig */;
@@ -769,6 +941,14 @@
 			buildConfigurations = (
 				FE8BA5E63082654000FC410D /* Debug configuration for PBXNativeTarget "SiteWidgetsExtension" */,
 				FE8BA5E73082654000FC410D /* Release configuration for PBXNativeTarget "SiteWidgetsExtension" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		FEC53A2730E0924E00A03A48 /* Build configuration list for PBXNativeTarget "Clip" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FEC53A2830E0924E00A03A48 /* Debug configuration for PBXNativeTarget "Clip" */,
+				FEC53A2930E0924E00A03A48 /* Release configuration for PBXNativeTarget "Clip" */,
 			);
 			defaultConfigurationName = Release;
 		};

@@ -1,14 +1,14 @@
 # RFC 003: Navigation and entry points
 
-Status: Accepted · Updated: 2026-11-23 · Code: `SiteKit/Sources/SiteUI` (`SiteView`, `ArchiveStateView`,
+Status: Accepted · Updated: 2026-12-26 · Code: `SiteKit/Sources/SiteUI` (`SiteView`, `ArchiveStateView`,
 `ArchiveNavigation`, `ArchiveNavigation+External`, `ExternalEvent`, `ArchiveNavigationUserActivityModifier`),
 `SiteKit/Sources/SiteCore` (`NSUserActivity+*`), `Sources/Intents`, `Sources/App` (`SiteAppDelegate`,
-`SiteSceneDelegate`), `SiteWidgets`
+`SiteSceneDelegate`), `SiteWidgets`, `Clip`
 
 ## Summary
 
 The app can be opened from many places: a link, Handoff, an App Intent, Siri, Spotlight, a widget,
-or an iOS Home Screen quick action. They all arrive in different forms, but each one names an
+or an iOS Home Screen quick action. On iOS, a link can also open the App Clip. They all arrive in different forms, but each one names an
 `ArchivePath` (a page) or an `ArchiveCategory` (a tab's list), and each one ends in the same
 call on `ArchiveNavigation`. This RFC is how an event gets there, and the rules that keep one
 entry point from needing its own navigation code. It presumes the definitions of `ArchivePath`,
@@ -27,6 +27,7 @@ are in [RFC 004](004-archive-path-category-navigation.md).
 | Spotlight | the indexed entity's `url`, or a continued `NSUserActivity` | path |
 | Shows Today widget | `widgetURL`, or a `Link` to a show | category, or path |
 | iOS quick action | a shortcut item, turned into a category `NSUserActivity` | category |
+| App Clip, from a link to the website without the app installed | `NSUserActivityTypeBrowsingWeb`, its `webpageURL`, in `SiteView` as in the app | path or category |
 
 The app has no URL scheme of its own. Its URLs are the website's (`applinks:www.bolsinga.com`), so
 a page in the app and the same page on the web have the same address.

@@ -1,9 +1,9 @@
 # RFC 015: Continuous integration and release
 
-Status: Accepted · Updated: 2026-12-25 · Code: `.github/workflows/main.yml`,
+Status: Accepted · Updated: 2026-12-26 · Code: `.github/workflows/main.yml`,
 `.github/workflows/release.yml`, `.github/actions/setup-xcode/action.yml`, `.github/actions/check-format/action.yml`, `.github/actions/check-boundaries`, `.github/dependabot.yml`, `Config.xcconfig`,
 `.github/workflows/retry.yml`, `.github/scripts/check-result-bundle.sh`, `SiteApp.xcodeproj` (scheme `SiteApp`, build settings), `Sources/App/SiteApp.entitlements`,
-`SiteWidgets/SiteWidgetsExtension.entitlements`
+`SiteWidgets/SiteWidgetsExtension.entitlements`, `Clip/Clip.entitlements`
 
 ## Summary
 
@@ -32,7 +32,7 @@ Each workflow has three jobs. `build` is the steps below, on one macOS runner. `
 container and is one step, the local action `.github/actions/check-format`, so both workflows
 share it. It prints the `swift format` version, marks the checkout as a safe directory for git,
 then runs
-`swift format format --in-place --recursive Sources SiteKit/Sources SiteKit/Tests SiteKit/Package.swift Tests SiteWidgets`, and
+`swift format format --in-place --recursive Sources SiteKit/Sources SiteKit/Tests SiteKit/Package.swift Tests SiteWidgets Clip`, and
 fails if that changes any file (`git diff --exit-code`), printing the change and the command that
 fixes it. It then runs `swift format lint --strict --recursive` over the same directories,
 which fails on any warning. The directories are its `paths` input. `boundaries` is one step too, the local action
@@ -122,6 +122,7 @@ upload. No step reads a repository secret or an input; the only credential-shape
 |---|---|---|
 | `SiteApp` | application | macOS, iOS, tvOS (`appletvos`, `iphoneos`, simulators, `macosx`) |
 | `SiteWidgetsExtension` | app extension | iOS and macOS only, no tvOS |
+| `Clip` | App Clip, embedded in `SiteApp` on iOS only | iOS |
 | `Tests` | unit-test bundle | the same as `SiteApp`, its host; run by the scheme's `Tests.xctest` testable |
 
 The shared scheme `SiteApp` builds `SiteApp.app` for testing and runs the `Tests` testable in
@@ -134,13 +135,13 @@ of its own work ([RFC 016](016-testing.md)).
 
 | Setting | Value | Where |
 |---|---|---|
-| `MARKETING_VERSION` | `2.0.1` | `SiteApp` and `SiteWidgetsExtension`, Debug and Release |
-| `CURRENT_PROJECT_VERSION` | `23` | the same four configurations |
+| `MARKETING_VERSION` | `2.0.1` | `SiteApp`, `SiteWidgetsExtension` and `Clip`, Debug and Release |
+| `CURRENT_PROJECT_VERSION` | `23` | the same six configurations |
 | `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | `1.0`, `1` | `Tests` |
 | Deployment targets | `27.0` for macOS, iOS and tvOS | project level |
-| Bundle ids | `gdb.SiteApp`, `gdb.SiteApp.SiteWidgets`, `gdb.Tests` | per target |
-| App group | `group.gdb.SiteApp` | app and widget entitlements |
-| Associated domains | `applinks:www.bolsinga.com`, `appclips:www.bolsinga.com` | app entitlements only |
+| Bundle ids | `gdb.SiteApp`, `gdb.SiteApp.SiteWidgets`, `gdb.SiteApp.Clip`, `gdb.Tests` | per target |
+| App group | `group.gdb.SiteApp` | app, widget and App Clip entitlements |
+| Associated domains | `applinks:www.bolsinga.com`, `appclips:www.bolsinga.com` | app entitlements; the App Clip has `appclips:www.bolsinga.com` |
 | `DEVELOPMENT_TEAM` | `$(inherited)`, from `Config.xcconfig` | project |
 
 Versions are literal numbers in `project.pbxproj`, edited by hand in a commit. No workflow, script
@@ -163,10 +164,10 @@ build with that file signs with the developer's team.
    `boundaries` jobs MUST NOT need Xcode, so they run on Linux.
 4. `main.yml` and `release.yml` MUST keep running the same steps, so a release is never built
    with different checks than the commit it was merged with.
-5. The app, the widget and the app group id MUST match across `project.pbxproj` and both
-   entitlements files. The widget reads the app's snapshot through that group ([RFC 007](007-shows-today-widget.md)).
-6. `SiteApp` and `SiteWidgetsExtension` MUST share `MARKETING_VERSION` and
-   `CURRENT_PROJECT_VERSION` in every configuration. A version change edits all four.
+5. The app, the widget, the App Clip and the app group id MUST match across `project.pbxproj` and the
+   three entitlements files. The widget reads the app's snapshot through that group ([RFC 007](007-shows-today-widget.md)).
+6. `SiteApp`, `SiteWidgetsExtension` and `Clip` MUST share `MARKETING_VERSION` and
+   `CURRENT_PROJECT_VERSION` in every configuration. A version change edits all six.
 7. A change MUST NOT put a team id, certificate or token in a tracked file. The team id belongs in
    the git-ignored `DevelopmentTeam.xcconfig`.
 8. Code MUST be `swift-format` clean (default configuration): the `format` job fails a change
