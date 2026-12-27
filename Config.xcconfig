@@ -5,6 +5,10 @@
 //  Created by Greg Bolsinga on 9/25/23.
 //
 
+// SiteApp, SiteWidgetsExtension and Clip take their versions from here; set them with scripts/bump-version.sh.
+MARKETING_VERSION = 2.0.1
+CURRENT_PROJECT_VERSION = 23
+
 // The "?" makes this file optional to build.
 // DevelopmentTeam.xcconfig is .gitignore so it is not added to the repository.
 // It should include the line DEVELOPMENT_TEAM = YOUR_TEAM_ID
