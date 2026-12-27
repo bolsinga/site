@@ -36,6 +36,12 @@ struct DayBrowser: View {
 
   private let swipeTip = DaySwipeTip()
 
+  private var swipeTipView: some View {
+    TipView(swipeTip, arrowEdge: .bottom)
+      .padding(.horizontal)
+      .padding(.bottom, Self.pageDotsClearance)
+  }
+
   @ViewBuilder private func dayList(_ dayOfLeapYear: Int) -> some View {
     DayList(
       concerts: model.concerts(on: dayOfLeapYear), dayOfLeapYear: dayOfLeapYear,
@@ -110,11 +116,7 @@ struct DayBrowser: View {
       pages
     }
     #if !os(macOS)
-      .overlay(alignment: .bottom) {
-        TipView(swipeTip, arrowEdge: .bottom)
-          .padding(.horizontal)
-          .padding(.bottom, Self.pageDotsClearance)
-      }
+      .overlay(alignment: .bottom) { swipeTipView }
       .onAppear { DaySwipeTip.todayAppeared.sendDonation() }
     #endif
     .onChange(of: selection) {
