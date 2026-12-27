@@ -9,10 +9,16 @@ import AppIntents
 import SiteCore
 import SiteUI
 import SwiftUI
+import TipKit
+import os
 
 #if !os(tvOS)
   import WidgetKit
 #endif
+
+extension Logger {
+  fileprivate static let tips = Logger(category: "tips")
+}
 
 struct SiteAppApp: App {
   #if os(iOS)
@@ -41,6 +47,12 @@ struct SiteAppApp: App {
     #endif
 
     SiteShortcuts.updateAppShortcutParameters()
+
+    do {
+      try Tips.configure([.displayFrequency(.daily)])
+    } catch {
+      Logger.tips.error("configure: \(error, privacy: .public)")
+    }
   }
 
   var body: some Scene {

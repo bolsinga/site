@@ -7,6 +7,7 @@
 
 import SiteCore
 import SwiftUI
+import TipKit
 
 extension ArchivePath {
   fileprivate func isSameKind(as other: ArchivePath) -> Bool {
@@ -95,6 +96,13 @@ struct ArchiveCategoryStack: View {
   var body: some View {
     NavigationStack(path: $path) {
       summary
+        // A popover tip from the navigation bar isn't presented, so the tip goes above the content.
+        .safeAreaInset(edge: .top) {
+          if category.isLocationFilterable {
+            TipView(LocationFilterTip())
+              .padding(.horizontal)
+          }
+        }
         .refreshable { await reloadModel() }
         .sheet(isPresented: showNearbyDistanceSettings) {
           LocationSettingsSheet()

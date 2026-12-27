@@ -3,7 +3,8 @@
 Status: Accepted · Updated: 2026-12-26 · Code: `SiteKit/Sources/SiteUI/ArchiveStateView.swift`,
 `SiteKit/Sources/SiteUI/SiteView.swift`, `SiteKit/Sources/SiteCore/Utilities/FileManager+CacheCodable.swift`,
 `SiteKit/Sources/SiteCore/MusicData/Bracket.swift`, `SiteKit/Sources/SiteCore/Widget`,
-`SiteKit/Sources/SiteCore/AtlasCache.swift`, `Sources/Intents/Vault+Spotlight.swift`
+`SiteKit/Sources/SiteCore/AtlasCache.swift`, `Sources/Intents/Vault+Spotlight.swift`,
+`Sources/App/SiteAppApp.swift`
 
 ## Summary
 
@@ -45,9 +46,14 @@ archive or the network can't give back, apart from the person's own choices.
 
 - **Spotlight index "SiteApp".** Its client state is the stamp, `spotlightIndexVersion` (3) and the
   archive's timestamp ([RFC 009](009-entities-siri-spotlight.md)). A stamp that can't be fetched reads as empty, so it indexes again.
+- **TipKit datastore.** TipKit keeps each tip's donations and whether it was invalidated in its
+  default store in the app's container. `SiteAppApp.init` configures it, with a daily display
+  frequency, except in the quiet launch mode ([RFC 016](016-testing.md)). The tips are the swipe
+  tip ([RFC 010](010-today-and-day-of-leap-year.md)) and the filter tip
+  ([RFC 008](008-nearby-location-filter.md)).
 - **App Clip.** It keeps the same scene storage, app storage and Caches files in its own container,
   which the system removes with the clip. It writes `shows-today.json` to the same app group, and
-  has no Spotlight index.
+  has no Spotlight index. It doesn't configure TipKit, so it shows no tips.
 - **Venue Places window frame.** macOS saves it under the name `VenuePlaces` through AppKit's frame
   autosave (`WindowFrameAutosave`).
 
@@ -81,6 +87,10 @@ archive or the network can't give back, apart from the person's own choices.
 10. The archive (`Music`) MUST NOT be saved, only the `Bracket` made from it ([RFC 006](006-precomputed-music-data.md)).
 11. Saved navigation MUST be pruned of pages the archive doesn't have, whenever the archive loads
     ([RFC 004](004-archive-path-category-navigation.md)).
+12. A new feature whose UI is unique or non-standard, so a person may not find it, MUST add a TipKit
+    tip for it, invalidated once the person uses the feature, and listed with the TipKit datastore
+    above. The tip is an inline `TipView`, since a popover tip from the navigation bar isn't
+    presented on iOS ([RFC 008](008-nearby-location-filter.md)).
 
 ## Not yet
 
