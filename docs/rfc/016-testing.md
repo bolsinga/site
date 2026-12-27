@@ -1,6 +1,6 @@
 # RFC 016: Testing
 
-Status: Accepted · Updated: 2026-12-25 · Code: `Tests/SiteTests`, `Sources/App/LaunchMode.swift`, `SiteKit/Tests/SiteCoreTests`, `SiteKit/Sources/SiteUI` (`VaultPreviewModifier`, `NearbyPreviewModifer`), `SiteKit/Sources/SiteUI/sample-shows.json`,
+Status: Accepted · Updated: 2026-12-26 · Code: `Tests/SiteTests`, `Sources/App/LaunchMode.swift`, `SiteKit/Tests/SiteCoreTests`, `SiteKit/Sources/SiteUI` (`VaultPreviewModifier`, `NearbyPreviewModifer`), `SiteKit/Sources/SiteUI/sample-shows.json`,
 `.github/workflows/main.yml`
 
 ## Summary
@@ -117,8 +117,8 @@ preview of a view in the package finds it, and it is in a release build too, at 
 - The app that hosts `Tests` is launched in the quiet mode. The scheme's test action sets
   `SITE_QUIET_HOST=1` in its own environment, and `LaunchMode` reads it. In that mode `SiteAppApp`
   shows an empty scene and skips its startup: the loader and its registration with App Intents, the
-  shortcut parameters, and so the archive load, the widget publish, the Spotlight index, the
-  day-change monitoring and the batch geocode. No test depends on any of them. The mode is a setting
+  shortcut parameters, TipKit, and so the archive load, the widget publish, the Spotlight index,
+  the day-change monitoring and the batch geocode. No test depends on any of them. The mode is a setting
   the scheme gives, and the app doesn't look for a test run; `LaunchModeTests` fails if the scheme
   loses the setting.
 
@@ -132,6 +132,9 @@ preview of a view in the package finds it, and it is in a release build too, at 
 - `ClusterMap`, and the MapKit and geocoding calls themselves (the atlas cache and the batch
   logic are tested through stand-ins).
 - `site_tool`.
+- Tips: their rules depend on TipKit's datastore. Previews don't configure TipKit, so they show no
+  tips. To see them, run the app with the launch argument
+  `-com.apple.TipKit.ShowTips DaySwipeTip,LocationFilterTip`.
 
 ## Rationale
 

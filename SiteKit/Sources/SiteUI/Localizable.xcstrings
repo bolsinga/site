@@ -350,6 +350,12 @@
     "Stats" : {
 
     },
+    "Swipe Between Days" : {
+
+    },
+    "Swipe left or right to see the shows on the days before and after." : {
+
+    },
     "The map couldn't be loaded." : {
 
     },
@@ -360,6 +366,9 @@
 
     },
     "Unable to load data." : {
+
+    },
+    "Use the location button to show only the shows near you, or in a city you choose." : {
 
     },
     "Value" : {
