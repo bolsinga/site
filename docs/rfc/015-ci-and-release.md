@@ -161,12 +161,14 @@ domains. It embeds no widget or App Clip.
 | Associated domains | `applinks:www.bolsinga.com`, `appclips:www.bolsinga.com` | app entitlements; the App Clip has `appclips:www.bolsinga.com` |
 | `DEVELOPMENT_TEAM` | `$(inherited)`, from `Config.xcconfig` | project |
 
+The project is in Xcode's JSON format, `SiteApp.xcodeproj/project.xcproj`, which Xcode 27 and
+later read, so every Xcode CI accepts (rule 3) can build it.
 `Config.xcconfig` is the base configuration of every target, and holds the versions once. `SiteApp`,
-`SiteWidgetsExtension`, `Clip` and `Builder` don't set them in `project.pbxproj`, so they take the file's.
+`SiteWidgetsExtension`, `Clip` and `Builder` don't set them in `project.xcproj`, so they take the file's.
 `Tests` keeps `1.0` and `1` in the project, which override the file, as its bundle isn't
 distributed. `scripts/bump-version.sh <marketing-version>` sets `MARKETING_VERSION` and adds one to
 `CURRENT_PROJECT_VERSION`. It refuses a marketing version lower than the current one, and refuses
-to run while `project.pbxproj` sets another version, which would override the file. No workflow or
+to run while `project.xcproj` sets another version, which would override the file. No workflow or
 build phase sets the versions. `Config.xcconfig` includes `DevelopmentTeam.xcconfig` with
 `#include?`, so the file is optional. It is git-ignored, so CI builds without a team, and a local
 build with that file signs with the developer's team.
@@ -188,11 +190,11 @@ build with that file signs with the developer's team.
    job MUST NOT need Xcode, so it runs on Linux.
 4. `main.yml` and `release.yml` MUST keep running the same steps, so a release is never built
    with different checks than the commit it was merged with.
-5. The app, the widget, the App Clip and the app group id MUST match across `project.pbxproj` and the
+5. The app, the widget, the App Clip and the app group id MUST match across `project.xcproj` and the
    three entitlements files. The widget reads the app's snapshot through that group ([RFC 007](007-shows-today-widget.md)).
 6. `SiteApp`, `SiteWidgetsExtension`, `Clip` and `Builder` MUST share `MARKETING_VERSION` and
    `CURRENT_PROJECT_VERSION` in every configuration, by taking them from `Config.xcconfig`. They
-   MUST NOT set them in `project.pbxproj`. A version change is made with `scripts/bump-version.sh`,
+   MUST NOT set them in `project.xcproj`. A version change is made with `scripts/bump-version.sh`,
    and every bump adds one to the build number.
 7. A change MUST NOT put a team id, certificate or token in a tracked file. The team id belongs in
    the git-ignored `DevelopmentTeam.xcconfig`.
