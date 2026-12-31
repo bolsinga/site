@@ -1,6 +1,6 @@
 # RFC 003: Navigation and entry points
 
-Status: Accepted · Updated: 2026-12-26 · Code: `SiteKit/Sources/SiteUI` (`SiteView`, `ArchiveStateView`,
+Status: Accepted · Updated: 2026-12-31 · Code: `SiteKit/Sources/SiteUI` (`SiteView`, `ArchiveStateView`,
 `ArchiveNavigation`, `ArchiveNavigation+External`, `ExternalEvent`, `ArchiveNavigationUserActivityModifier`),
 `SiteKit/Sources/SiteCore` (`NSUserActivity+*`), `Sources/Intents`, `Sources/App` (`SiteAppDelegate`,
 `SiteSceneDelegate`), `SiteWidgets`, `Clip`
@@ -56,7 +56,8 @@ a page in the app and the same page on the web have the same address.
    to Venues MUST show the list, because a map has no sort.
 10. Every page and category the app shows MUST advertise an `NSUserActivity` for what is on top of
    the stack, with the web URL when the vault has one. The activity's type MUST be listed in
-   `NSUserActivityTypes` in `Info.plist`.
+   `NSUserActivityTypes` in `Info.plist`. Builder sets `AppHooks.advertisesActivities` to false,
+   and advertises none, so Handoff and Spotlight only see SiteApp.
 11. An intent or an entity MUST open a page by its URL (`URLRepresentableEntity`,
     `OpenURLIntent`), so it goes through the same code as a link. An intent MUST NOT depend on the
     app's navigation types. Intents that only answer, like `ShowConcerts`, don't open the app at

@@ -9,17 +9,9 @@ import Foundation
 import MapKit
 import SwiftUI
 
-/// Choosing where each venue is on the map; built everywhere, but only runs in Debug on macOS.
+/// Choosing where each venue is on the map; built everywhere, but only Builder has its window.
 enum VenuePlaces {
   static let windowID = "venue-places"
-
-  static var isEnabled: Bool {
-    #if DEBUG && os(macOS)
-      true
-    #else
-      false
-    #endif
-  }
 }
 
 extension VenuePlaces {

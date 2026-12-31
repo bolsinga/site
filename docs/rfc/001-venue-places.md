@@ -1,10 +1,10 @@
 # RFC 001: Venue Places
 
-Status: Accepted · Updated: 2026-11-17 · Code: `Sources/Site/VenuePlaces`
+Status: Accepted · Updated: 2026-12-31 · Code: `Sources/Site/VenuePlaces`
 
 ## Summary
 
-Venue Places is a Debug-only macOS window for cleaning up the archive's venue data. It lists every
+Venue Places is a macOS window in the Builder app for cleaning up the archive's venue data. It lists every
 venue, checks each against Apple Maps and its website, and lets a person pick a better place,
 address or website for it. Changes are kept in the window until they are saved as `venuemap.txt`,
 which `web_generator` reads to rebuild the archive.
@@ -20,8 +20,9 @@ venues, Maps limits requests, and the tool is only needed until the data is clea
 
 ### Window
 
-1. The tool MUST only exist in Debug builds on macOS (`VenuePlaces.isEnabled`). It is a `Window`
-   scene opened from the Window menu.
+1. The tool MUST only run in Builder, the macOS app, in Debug and Release. SiteApp compiles its
+   code on every platform but has no window for it. It is a `Window` scene, declared only by
+   `SiteBuilder`, opened from the Window menu.
 2. The window MUST be one list of every venue, sorted by sort name, with a detail page for the
    selected venue. There is no dashboard, and no bulk accept: the detail page is the only place
    that changes a venue.

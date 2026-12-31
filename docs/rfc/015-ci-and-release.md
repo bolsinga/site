@@ -2,7 +2,7 @@
 
 Status: Accepted · Updated: 2026-12-31 · Code: `.github/workflows/main.yml`,
 `.github/workflows/release.yml`, `.github/actions/setup-xcode/action.yml`, `.github/scripts/linux-checks.sh`, `.github/scripts/check-format.sh`, `.github/scripts/check-boundaries.sh`, `.github/scripts/check-strings.sh`, `.github/dependabot.yml`, `Config.xcconfig`, `scripts/bump-version.sh`,
-`.github/workflows/retry.yml`, `.github/scripts/check-result-bundle.sh`, `SiteApp.xcodeproj` (scheme `SiteApp`, build settings), `Sources/App/SiteApp.entitlements`,
+`.github/workflows/retry.yml`, `.github/scripts/check-result-bundle.sh`, `SiteApp.xcodeproj` (schemes `SiteApp` and `Builder`, build settings), `Sources/App/SiteApp.entitlements`,
 `SiteWidgets/SiteWidgetsExtension.entitlements`, `Clip/Clip.entitlements`
 
 ## Summary
@@ -58,6 +58,7 @@ step failed.
 | Build / Test macOS | `xcodebuild test` of scheme `SiteApp` for `platform=macOS` |
 | Test SiteKit | `swift test` of the `SiteKit` package |
 | Build macOS | a build of scheme `SiteApp` for `platform=macOS` |
+| Build Builder macOS | a build of scheme `Builder` for `platform=macOS` |
 | Build iOS | a build of scheme `SiteApp` for `generic/platform=iOS Simulator` |
 | Build tvOS | a build of scheme `SiteApp` for `generic/platform=tvOS Simulator` |
 
@@ -127,6 +128,7 @@ upload. No step reads a repository secret or an input; the only credential-shape
 | `SiteApp` | application | macOS, iOS, tvOS (`appletvos`, `iphoneos`, simulators, `macosx`) |
 | `SiteWidgetsExtension` | app extension | iOS and macOS only, no tvOS |
 | `Clip` | App Clip, embedded in `SiteApp` on iOS only | iOS |
+| `Builder` | application, built from the same `Sources` as `SiteApp`, with its own `App` in `Sources/Builder` | macOS only |
 | `Tests` | unit-test bundle | the same as `SiteApp`, its host; run by the scheme's `Tests.xctest` testable |
 
 The shared scheme `SiteApp` builds `SiteApp.app` for testing and runs the `Tests` testable in
@@ -135,21 +137,28 @@ configuration, which is Debug for a build and a test. The test action has its ow
 the run action's, and sets `SITE_QUIET_HOST=1`, which makes the app that hosts the tests start none
 of its own work ([RFC 016](016-testing.md)).
 
+The shared scheme `Builder` builds `Builder.app`, which has no tests, and runs it in Debug.
+`Builder` leaves out `Sources/Intents`, SiteApp's `App` and `main.swift`, its delegates,
+`LaunchMode`, `AppShortcuts.xcstrings`, SiteApp's `Localizable.xcstrings` and `Info.plist`, and
+has its own `Sources/Builder/Localizable.xcstrings`, filled from the code it builds. It has no
+entitlements file, so it has no App Intents, Handoff activity types, app group or associated
+domains. It embeds no widget or App Clip.
+
 ## Versions and signing
 
 | Setting | Value | Where |
 |---|---|---|
-| `MARKETING_VERSION` | `2.0.1` | `Config.xcconfig`, for `SiteApp`, `SiteWidgetsExtension` and `Clip`, Debug and Release |
-| `CURRENT_PROJECT_VERSION` | `23` | `Config.xcconfig`, for the same six configurations |
+| `MARKETING_VERSION` | `2.0.1` | `Config.xcconfig`, for `SiteApp`, `SiteWidgetsExtension`, `Clip` and `Builder`, Debug and Release |
+| `CURRENT_PROJECT_VERSION` | `23` | `Config.xcconfig`, for the same eight configurations |
 | `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | `1.0`, `1` | `Tests` |
 | Deployment targets | `27.0` for macOS, iOS and tvOS | project level |
-| Bundle ids | `gdb.SiteApp`, `gdb.SiteApp.SiteWidgets`, `gdb.SiteApp.Clip`, `gdb.Tests` | per target |
+| Bundle ids | `gdb.SiteApp`, `gdb.SiteApp.SiteWidgets`, `gdb.SiteApp.Clip`, `gdb.SiteApp.Builder`, `gdb.Tests` | per target |
 | App group | `group.gdb.SiteApp` | app, widget and App Clip entitlements |
 | Associated domains | `applinks:www.bolsinga.com`, `appclips:www.bolsinga.com` | app entitlements; the App Clip has `appclips:www.bolsinga.com` |
 | `DEVELOPMENT_TEAM` | `$(inherited)`, from `Config.xcconfig` | project |
 
 `Config.xcconfig` is the base configuration of every target, and holds the versions once. `SiteApp`,
-`SiteWidgetsExtension` and `Clip` don't set them in `project.pbxproj`, so they take the file's.
+`SiteWidgetsExtension`, `Clip` and `Builder` don't set them in `project.pbxproj`, so they take the file's.
 `Tests` keeps `1.0` and `1` in the project, which override the file, as its bundle isn't
 distributed. `scripts/bump-version.sh <marketing-version>` sets `MARKETING_VERSION` and adds one to
 `CURRENT_PROJECT_VERSION`. It refuses a marketing version lower than the current one, and refuses
@@ -161,7 +170,7 @@ build with that file signs with the developer's team.
 ## Rules
 
 1. A change MUST build with scheme `SiteApp` for `platform=macOS`, `generic/platform=iOS
-   Simulator` and `generic/platform=tvOS Simulator`. Each is its own step of the one `build` job,
+   Simulator` and `generic/platform=tvOS Simulator`, and with scheme `Builder` for `platform=macOS`. Each is its own step of the one `build` job,
    every step runs even when an earlier one fails, and a failed step fails the pull request.
 2. The `Tests` target and the tests of the `SiteKit` package MUST pass on macOS. It is the only platform
    the tests run on in CI.
@@ -174,7 +183,7 @@ build with that file signs with the developer's team.
    with different checks than the commit it was merged with.
 5. The app, the widget, the App Clip and the app group id MUST match across `project.pbxproj` and the
    three entitlements files. The widget reads the app's snapshot through that group ([RFC 007](007-shows-today-widget.md)).
-6. `SiteApp`, `SiteWidgetsExtension` and `Clip` MUST share `MARKETING_VERSION` and
+6. `SiteApp`, `SiteWidgetsExtension`, `Clip` and `Builder` MUST share `MARKETING_VERSION` and
    `CURRENT_PROJECT_VERSION` in every configuration, by taking them from `Config.xcconfig`. They
    MUST NOT set them in `project.pbxproj`. A version change is made with `scripts/bump-version.sh`,
    and every bump adds one to the build number.

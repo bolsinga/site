@@ -25,6 +25,11 @@ jobs:
       run: |
         xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' -resultBundlePath "$RUNNER_TEMP/build-macos.xcresult"
         .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build-macos.xcresult"
+    - name: Build Builder macOS
+      if: ${{ !cancelled() }}
+      run: |
+        xcodebuild -verbose -skipPackagePluginValidation -scheme Builder -destination 'platform=macOS' -resultBundlePath "$RUNNER_TEMP/build-builder-macos.xcresult"
+        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build-builder-macos.xcresult"
     - name: Build iOS
       if: ${{ !cancelled() }}
       run: |

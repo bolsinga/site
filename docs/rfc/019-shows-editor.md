@@ -1,10 +1,10 @@
 # RFC 019: The shows editor
 
-Status: Accepted · Updated: 2026-11-24 · Code: not written yet. Planned: `Sources/Site/ShowsEditor`
+Status: Accepted · Updated: 2026-12-31 · Code: not written yet. Planned: `Sources/Site/ShowsEditor`
 
 ## Summary
 
-The shows editor is a Debug-only macOS window for adding shows to the archive, and the artists and
+The shows editor is a macOS window in the Builder app for adding shows to the archive, and the artists and
 venues they need. It opens the shows file, `shows.json`, from web_generator's data folder, keeps
 changes in memory, and saves them back through `ShowsFile`. The file, its IDs and its checks are
 [RFC 018](018-shows-file.md); this RFC is the window. It follows Venue Places
@@ -14,7 +14,7 @@ changes in memory, and saves them back through `ShowsFile`. The file, its IDs an
 
 ### Window
 
-1. The editor MUST exist only in Debug builds on macOS, like Venue Places, as a `Window` scene
+1. The editor MUST exist only in Builder, like Venue Places, as a `Window` scene
    opened from the Window menu.
 2. It opens `shows.json` from web_generator's data folder ([RFC 018](018-shows-file.md), rule 7).
    The folder is chosen the way Venue Places chooses one ([RFC 001](001-venue-places.md), rule 7):
@@ -56,7 +56,7 @@ changes in memory, and saves them back through `ShowsFile`. The file, its IDs an
 
 ## Rationale
 
-- **A Debug window.** It follows Venue Places: one person edits the data, on a Mac, and the shipping
+- **A Builder window.** It follows Venue Places: one person edits the data, on a Mac, and the shipping
   app stays a viewer.
 - **Not a `DocumentGroup`.** The same reasons as Venue Places (RFC 001): it would add document types
   to the shipping app and own the file's name, which must be exactly `shows.json`.
