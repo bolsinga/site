@@ -1,6 +1,6 @@
 # RFC 019: The shows editor
 
-Status: Accepted · Updated: 2026-12-31 · Code: not written yet. Planned: `Sources/Site/ShowsEditor`
+Status: Accepted · Updated: 2026-12-31 · Code: not written yet. Planned: `Sources/Site/ShowsEditor`, and its window in `Sources/Builder/SiteBuilder.swift`
 
 ## Summary
 
@@ -14,8 +14,9 @@ changes in memory, and saves them back through `ShowsFile`. The file, its IDs an
 
 ### Window
 
-1. The editor MUST exist only in Builder, like Venue Places, as a `Window` scene
-   opened from the Window menu.
+1. The editor MUST exist only in Builder, like Venue Places, as a `Window` scene declared by
+   `SiteBuilder` and opened from the Window menu. SiteApp compiles its code on every platform but
+   has no window for it.
 2. It opens `shows.json` from web_generator's data folder ([RFC 018](018-shows-file.md), rule 7).
    The folder is chosen the way Venue Places chooses one ([RFC 001](001-venue-places.md), rule 7):
    on first use in a window, and not remembered after the window closes.
@@ -46,7 +47,7 @@ changes in memory, and saves them back through `ShowsFile`. The file, its IDs an
    venue has no show ([RFC 018](018-shows-file.md), rule 10). A removed venue's `vN` is not handed
    out again, as for any ID (RFC 018, rule 8).
 8. Edits are kept in memory only, as in Venue Places. The window is marked edited until it is
-   saved, and closing it, or quitting the app, with unsaved changes asks first.
+   saved, and closing it, or quitting Builder, with unsaved changes asks first.
 9. Save MUST be in the File menu (⌘S) and MUST write with `ShowsFile.write`. When `ArchiveCheck`
    reports problems, nothing is written, and the window lists every problem with the show, artist
    or venue it is about, so each can be fixed. A venue that no show names is one of them, and is
@@ -56,10 +57,10 @@ changes in memory, and saves them back through `ShowsFile`. The file, its IDs an
 
 ## Rationale
 
-- **A Builder window.** It follows Venue Places: one person edits the data, on a Mac, and the shipping
-  app stays a viewer.
-- **Not a `DocumentGroup`.** The same reasons as Venue Places (RFC 001): it would add document types
-  to the shipping app and own the file's name, which must be exactly `shows.json`.
+- **A Builder window.** It follows Venue Places: one person edits the data, on a Mac, and SiteApp
+  stays a viewer. Builder already has the viewer, the venue data and the data folder.
+- **Not a `DocumentGroup`.** It would own the file's name, which must be exactly `shows.json`, and
+  give Builder a document window beside the viewer that it already opens with.
 - **IDs shown when added.** The ID is the show's URL, so seeing it before saving lets the person
   check it, and find the page afterward.
 - **All problems at once.** A save that stopped at the first problem would need a save per fix.
@@ -73,7 +74,7 @@ changes in memory, and saves them back through `ShowsFile`. The file, its IDs an
   is a need for more. A saved venue whose last show is taken out through the file is caught by
   `ArchiveCheck` when the file is next written ([RFC 018](018-shows-file.md), rule 10).
 - Editing relations.
-- iOS, iPadOS and tvOS.
+- iOS, iPadOS and tvOS. Builder is macOS only.
 
 ## Open questions
 

@@ -76,7 +76,7 @@ venues, Maps limits requests, and the tool is only needed until the data is clea
 
 ## Rationale
 
-- **Not a `DocumentGroup`.** It would add document types to the shipping app's `Info.plist`, own
+- **Not a `DocumentGroup`.** It would add document types to Builder, own
   the save panel and file name (`venuemap.txt` must be exact), need a `venuemap.txt` reader, and
   expect to be the app's first scene. A plain window with a File-menu Save,
   `dismissalConfirmationDialog` and the window's edited state gives the same feel.
