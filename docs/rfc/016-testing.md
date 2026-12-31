@@ -1,6 +1,6 @@
 # RFC 016: Testing
 
-Status: Accepted · Updated: 2026-12-26 · Code: `Tests/SiteTests`, `Sources/App/LaunchMode.swift`, `SiteKit/Tests/SiteCoreTests`, `SiteKit/Sources/SiteUI` (`VaultPreviewModifier`, `NearbyPreviewModifer`), `SiteKit/Sources/SiteUI/sample-shows.json`,
+Status: Accepted · Updated: 2026-12-31 · Code: `Tests/SiteTests`, `Sources/App/LaunchMode.swift`, `SiteKit/Tests/SiteCoreTests`, `SiteKit/Sources/SiteUI` (`VaultPreviewModifier`, `NearbyPreviewModifer`), `SiteKit/Sources/SiteUI/sample-shows.json`,
 `.github/workflows/main.yml`
 
 ## Summary
@@ -97,7 +97,7 @@ preview of a view in the package finds it, and it is in a release build too, at 
    answer to the prompt come from), the clock as `now`, and the `NotificationCenter` that reports a
    day change. `AtlasCache` takes `now`. `SiteModel` has the widget write and reload, the Spotlight
    index and how a `VaultModel` is made as properties, which the app sets, and its `VaultLoader` takes
-   the load. The `boundaries` CI job fails a `SiteCore` source that imports a UI framework or reaches
+   the load. The boundaries CI check fails a `SiteCore` source that imports a UI framework or reaches
    a singleton ([RFC 015](015-ci-and-release.md)). A
    test of work in flight orders it with a `Gate` and not with `Task.sleep`. `EntityVault.provider`
    is the one global, as the system asks an entity for some properties outside an intent, and no

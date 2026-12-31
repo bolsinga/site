@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks that SiteCore, the app's model, stays free of UI frameworks and of global state.
-# Usage: check.sh [repository root]
+# Usage: check-boundaries.sh [repository root]
 set -uo pipefail
 
 root="${1:-.}"
