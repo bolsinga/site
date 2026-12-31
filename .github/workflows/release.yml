@@ -24,7 +24,6 @@ jobs:
       run: |
         xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' -destination 'generic/platform=iOS Simulator' -destination 'generic/platform=tvOS Simulator' -resultBundlePath "$RUNNER_TEMP/build.xcresult"
         .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build.xcresult"
-        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build-tvos.xcresult"
 
   checks:
     runs-on: ubuntu-latest
