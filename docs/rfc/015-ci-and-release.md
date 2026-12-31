@@ -58,12 +58,8 @@ step failed.
 | Build / Test macOS | `xcodebuild test` of scheme `SiteApp` for `platform=macOS` |
 | Test SiteKit | `swift test` of the `SiteKit` package |
 | Test Builder macOS | `xcodebuild test` of scheme `Builder` for `platform=macOS` |
-| Build macOS | a build of scheme `SiteApp` for `platform=macOS` |
-| Build Builder macOS | a build of scheme `Builder` for `platform=macOS` |
-| Build iOS | a build of scheme `SiteApp` for `generic/platform=iOS Simulator` |
-| Build Builder iOS | a build of scheme `Builder` for `generic/platform=iOS Simulator` |
-| Build tvOS | a build of scheme `SiteApp` for `generic/platform=tvOS Simulator` |
-| Build Builder tvOS | a build of scheme `Builder` for `generic/platform=tvOS Simulator` |
+| Build macOS, iOS and tvOS | one build of scheme `SiteApp` for `platform=macOS`, `generic/platform=iOS Simulator` and `generic/platform=tvOS Simulator`, with one result bundle |
+| Build Builder macOS, iOS and tvOS | the same build of scheme `Builder` |
 
 Before building, the job checks out with `actions/checkout@v7`, then runs the local action
 `.github/actions/setup-xcode`. It prints `sw_vers` and the installed Xcodes, selects the newest
@@ -178,8 +174,11 @@ build with that file signs with the developer's team.
 ## Rules
 
 1. A change MUST build with scheme `SiteApp` for `platform=macOS`, `generic/platform=iOS
-   Simulator` and `generic/platform=tvOS Simulator`, and so MUST scheme `Builder`, which is only run on macOS but builds for all three so its code keeps compiling. Each is its own step of the one `build` job,
-   every step runs even when an earlier one fails, and a failed step fails the pull request.
+   Simulator` and `generic/platform=tvOS Simulator`, and so MUST scheme `Builder`, which is only
+   run on macOS but builds for all three so its code keeps compiling. One step builds a scheme for
+   all of its destinations, with a `-destination` for each, so a failure names the platform in the
+   log, not the step. Every step of the one `build` job runs even when an earlier one fails, and a
+   failed step fails the pull request.
 2. The `Tests` and `BuilderTests` targets and the tests of the `SiteKit` package MUST pass on macOS. It is the only platform
    the tests run on in CI.
 3. The `build` jobs MUST build with Xcode 27.3 or newer on a runner labeled `xcode-27`, and fail
