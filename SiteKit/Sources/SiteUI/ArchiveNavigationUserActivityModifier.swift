@@ -35,13 +35,17 @@ struct ArchiveNavigationUserActivityModifier: ViewModifier {
     Logger.navigationUserActivity.log("activity: \(activity, privacy: .public)")
     return
       content
-      .userActivity(ArchiveCategory.activityType, isActive: activity.isCategory) { userActivity in
+      .userActivity(
+        ArchiveCategory.activityType, isActive: appHooks.advertisesActivities && activity.isCategory
+      ) { userActivity in
         guard let category = activity.category else { return }
 
         Logger.navigationUserActivity.log("update category \(category.rawValue, privacy: .public)")
         userActivity.update(category, url: urlForCategory(category), sort: categorySort)
       }
-      .userActivity(ArchivePath.activityType, isActive: activity.isPath) { userActivity in
+      .userActivity(
+        ArchivePath.activityType, isActive: appHooks.advertisesActivities && activity.isPath
+      ) { userActivity in
         guard let path = activity.path else { return }
 
         Logger.navigationUserActivity.log("update path \(path.formatted(.json), privacy: .public)")

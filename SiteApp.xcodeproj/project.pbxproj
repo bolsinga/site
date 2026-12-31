@@ -15,6 +15,11 @@
 		FE8BA5D53082653F00FC410D /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE8BA5D43082653F00FC410D /* WidgetKit.framework */; };
 		FE8BA5D73082653F00FC410D /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE8BA5D63082653F00FC410D /* SwiftUI.framework */; };
 		FE8BA5E43082654000FC410D /* SiteWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FE8BA5D33082653F00FC410D /* SiteWidgetsExtension.appex */; platformFilters = (ios, macos, ); settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		FEB1D00A30F0000100AA0001 /* SiteCore in Frameworks */ = {isa = PBXBuildFile; productRef = FE5C0DE2308F000100AA0001 /* SiteCore */; };
+		FEB1D00B30F0000100AA0001 /* SiteUI in Frameworks */ = {isa = PBXBuildFile; productRef = FE5C0DE6308F000100AA0001 /* SiteUI */; };
+		FEB1D00C30F0000100AA0001 /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = FED94E092F1D481100E7A555 /* ArgumentParser */; };
+		FEB1D00D30F0000100AA0001 /* Collections in Frameworks */ = {isa = PBXBuildFile; productRef = FED95A4F2F1D7A9C00E7A555 /* Collections */; };
+		FEB1D00E30F0000100AA0001 /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = FEB722BD2E776336006A4DA2 /* Algorithms */; };
 		FEB722BE2E776336006A4DA2 /* Algorithms in Frameworks */ = {isa = PBXBuildFile; productRef = FEB722BD2E776336006A4DA2 /* Algorithms */; };
 		FEC53A2630E0924E00A03A48 /* Clip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = FEC53A1A30E0924C00A03A48 /* Clip.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		FEC53A2C30E0924E00A03A48 /* SiteCore in Frameworks */ = {isa = PBXBuildFile; productRef = FE5C0DE2308F000100AA0001 /* SiteCore */; };
@@ -30,6 +35,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = FE8BA5D23082653F00FC410D;
 			remoteInfo = SiteWidgetsExtension;
+		};
+		FEB1D01B30F0000100AA0001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FE5360F529CE82CA00618099 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FEB1D00630F0000100AA0001;
+			remoteInfo = Builder;
 		};
 		FEC53A2430E0924E00A03A48 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -77,6 +89,8 @@
 		FE8BA5D43082653F00FC410D /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
 		FE8BA5D63082653F00FC410D /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
 		FE9910DC2AC205A70054D229 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		FEB1D00130F0000100AA0001 /* Builder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Builder.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FEB1D01230F0000100AA0001 /* BuilderTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BuilderTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FEC1720F2E70F1E800E8EFC8 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		FEC53A1A30E0924C00A03A48 /* Clip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Clip.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FEE0AECC2E6E74F5005CE1AB /* Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -91,6 +105,7 @@
 			platformFiltersByRelativePath = {
 				site_tool/AppSiteAssociation.swift = (macos, );
 				site_tool/AssociatedDomainsCommand.swift = (macos, );
+				"site_tool/CommandLine+Tool.swift" = (macos, );
 				site_tool/DumpBracketCommand.swift = (macos, );
 				site_tool/DumpDiaryCommand.swift = (macos, );
 				site_tool/DumpLookupCommand.swift = (macos, );
@@ -113,6 +128,64 @@
 				Info.plist,
 			);
 			target = FE8BA5D23082653F00FC410D /* SiteWidgetsExtension */;
+		};
+		FEB1D00230F0000100AA0001 /* Exceptions for "Sources" folder in "Builder" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"/Localized: App/AppIntents.stringsdict",
+				App/AppShortcuts.xcstrings,
+				App/Info.plist,
+				App/Localizable.xcstrings,
+				App/main.swift,
+				App/SiteAppApp.swift,
+				App/SiteAppDelegate.swift,
+				App/SiteSceneDelegate.swift,
+				"Intents/AppHooks+Entities.swift",
+				Intents/ArtistEntity.swift,
+				Intents/ArtistEntityQuery.swift,
+				Intents/CategoryEnum.swift,
+				Intents/CityEntity.swift,
+				Intents/ConcertEntity.swift,
+				Intents/ConcertEntityQuery.swift,
+				Intents/ConcertSearch.swift,
+				Intents/ConcertsSnippetIntent.swift,
+				Intents/EntityCatalog.swift,
+				Intents/EntityPath.swift,
+				"Intents/EntityQuerySort+SortOrder.swift",
+				Intents/EntityVault.swift,
+				Intents/OpenArtist.swift,
+				Intents/OpenCategory.swift,
+				Intents/OpenConcert.swift,
+				Intents/OpenVenue.swift,
+				Intents/ShowConcerts.swift,
+				Intents/ShowConcertsPage.swift,
+				Intents/SiriTools.swift,
+				Intents/SiteShortcuts.swift,
+				"Intents/Vault+Entities.swift",
+				"Intents/Vault+Spotlight.swift",
+				Intents/VaultProvider.swift,
+				Intents/VenueEntity.swift,
+				Intents/VenueEntityQuery.swift,
+			);
+			platformFiltersByRelativePath = {
+				site_tool/AppSiteAssociation.swift = (macos, );
+				site_tool/AssociatedDomainsCommand.swift = (macos, );
+				"site_tool/CommandLine+Tool.swift" = (macos, );
+				site_tool/DumpBracketCommand.swift = (macos, );
+				site_tool/DumpDiaryCommand.swift = (macos, );
+				site_tool/DumpLookupCommand.swift = (macos, );
+				site_tool/DumpVaultCommand.swift = (macos, );
+				site_tool/NextIDCommand.swift = (macos, );
+				site_tool/OutputEncodingError.swift = (macos, );
+				site_tool/Program.swift = (macos, );
+				"site_tool/RootURLArguments+Bracket.swift" = (macos, );
+				"site_tool/RootURLArguments+Diary.swift" = (macos, );
+				"site_tool/RootURLArguments+Lookup.swift" = (macos, );
+				"site_tool/RootURLArguments+Music.swift" = (macos, );
+				"site_tool/RootURLArguments+Vault.swift" = (macos, );
+				site_tool/RootURLArguments.swift = (macos, );
+			};
+			target = FEB1D00630F0000100AA0001 /* Builder */;
 		};
 		FEC53A2A30E0924E00A03A48 /* Exceptions for "Clip" folder in "Clip" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -141,6 +214,7 @@
 			exceptions = (
 				FE00AC872EB848A4003DE0C6 /* Exceptions for "Sources" folder in "SiteApp" target */,
 				FEC53A2E30E0924E00A03A48 /* Exceptions for "Sources" folder in "Clip" target */,
+				FEB1D00230F0000100AA0001 /* Exceptions for "Sources" folder in "Builder" target */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -151,6 +225,16 @@
 				FE8BA5E83082654000FC410D /* Exceptions for "SiteWidgets" folder in "SiteWidgetsExtension" target */,
 			);
 			path = SiteWidgets;
+			sourceTree = "<group>";
+		};
+		FEB1D01030F0000100AA0001 /* Builder */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Builder;
+			sourceTree = "<group>";
+		};
+		FEB1D01130F0000100AA0001 /* BuilderTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BuilderTests;
 			sourceTree = "<group>";
 		};
 		FEC53A1B30E0924C00A03A48 /* Clip */ = {
@@ -183,6 +267,21 @@
 				FE5C0DF2308F000100AA0001 /* SiteUI in Frameworks */,
 			);
 		};
+		FEB1D00330F0000100AA0001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				FEB1D00D30F0000100AA0001 /* Collections in Frameworks */,
+				FEB1D00A30F0000100AA0001 /* SiteCore in Frameworks */,
+				FEB1D00B30F0000100AA0001 /* SiteUI in Frameworks */,
+				FEB1D00C30F0000100AA0001 /* ArgumentParser in Frameworks */,
+				FEB1D00E30F0000100AA0001 /* Algorithms in Frameworks */,
+			);
+		};
+		FEB1D01530F0000100AA0001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 		FEC53A1730E0924C00A03A48 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
@@ -207,6 +306,8 @@
 				FE7CE0DF30AA88F700B59F0E /* docs */,
 				FE00AB182EB848A4003DE0C6 /* Sources */,
 				FE00A63E2EB8486D003DE0C6 /* Tests */,
+				FEB1D01030F0000100AA0001 /* Builder */,
+				FEB1D01130F0000100AA0001 /* BuilderTests */,
 				FE5C0DE4308F000100AA0001 /* InMemoryCache.swift */,
 				FE8BA5D83082653F00FC410D /* SiteWidgets */,
 				FEC53A1B30E0924C00A03A48 /* Clip */,
@@ -222,6 +323,8 @@
 				FEE0AECC2E6E74F5005CE1AB /* Tests.xctest */,
 				FE8BA5D33082653F00FC410D /* SiteWidgetsExtension.appex */,
 				FEC53A1A30E0924C00A03A48 /* Clip.app */,
+				FEB1D00130F0000100AA0001 /* Builder.app */,
+				FEB1D01230F0000100AA0001 /* BuilderTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -291,6 +394,53 @@
 			productReference = FE8BA5D33082653F00FC410D /* SiteWidgetsExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		FEB1D00630F0000100AA0001 /* Builder */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FEB1D00730F0000100AA0001 /* Build configuration list for PBXNativeTarget "Builder" */;
+			buildPhases = (
+				FEB1D00430F0000100AA0001 /* Sources */,
+				FEB1D00330F0000100AA0001 /* Frameworks */,
+				FEB1D00530F0000100AA0001 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				FE00AB182EB848A4003DE0C6 /* Sources */,
+				FEB1D01030F0000100AA0001 /* Builder */,
+			);
+			name = Builder;
+			packageProductDependencies = (
+				FEB722BD2E776336006A4DA2 /* Algorithms */,
+				FED94E092F1D481100E7A555 /* ArgumentParser */,
+				FED95A4F2F1D7A9C00E7A555 /* Collections */,
+				FE5C0DE2308F000100AA0001 /* SiteCore */,
+				FE5C0DE6308F000100AA0001 /* SiteUI */,
+			);
+			productName = Builder;
+			productReference = FEB1D00130F0000100AA0001 /* Builder.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FEB1D01330F0000100AA0001 /* BuilderTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FEB1D01730F0000100AA0001 /* Build configuration list for PBXNativeTarget "BuilderTests" */;
+			buildPhases = (
+				FEB1D01430F0000100AA0001 /* Sources */,
+				FEB1D01530F0000100AA0001 /* Frameworks */,
+				FEB1D01630F0000100AA0001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FEB1D01A30F0000100AA0001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				FEB1D01130F0000100AA0001 /* BuilderTests */,
+			);
+			name = BuilderTests;
+			productName = BuilderTests;
+			productReference = FEB1D01230F0000100AA0001 /* BuilderTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		FEC53A1930E0924C00A03A48 /* Clip */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = FEC53A2730E0924E00A03A48 /* Build configuration list for PBXNativeTarget "Clip" */;
@@ -350,6 +500,13 @@
 					FE8BA5D23082653F00FC410D = {
 						CreatedOnToolsVersion = 27.0;
 					};
+					FEB1D00630F0000100AA0001 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					FEB1D01330F0000100AA0001 = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = FEB1D00630F0000100AA0001;
+					};
 					FEC53A1930E0924C00A03A48 = {
 						CreatedOnToolsVersion = 27.3;
 					};
@@ -383,6 +540,8 @@
 				FEE0AECB2E6E74F5005CE1AB /* Tests */,
 				FE8BA5D23082653F00FC410D /* SiteWidgetsExtension */,
 				FEC53A1930E0924C00A03A48 /* Clip */,
+				FEB1D00630F0000100AA0001 /* Builder */,
+				FEB1D01330F0000100AA0001 /* BuilderTests */,
 			);
 		};
 /* End PBXProject section */
@@ -394,6 +553,16 @@
 			);
 		};
 		FE8BA5D13082653F00FC410D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		FEB1D00530F0000100AA0001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		FEB1D01630F0000100AA0001 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -421,6 +590,17 @@
 			files = (
 			);
 		};
+		FEB1D00430F0000100AA0001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		FEB1D01430F0000100AA0001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				FE5C0DE5308F000100AA0001 /* InMemoryCache.swift in Sources */,
+			);
+		};
 		FEC53A1630E0924C00A03A48 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
@@ -429,7 +609,6 @@
 		FEE0AEC82E6E74F5005CE1AB /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
-				FE5C0DE5308F000100AA0001 /* InMemoryCache.swift in Sources */,
 			);
 		};
 /* End PBXSourcesBuildPhase section */
@@ -443,6 +622,11 @@
 			);
 			target = FE8BA5D23082653F00FC410D /* SiteWidgetsExtension */;
 			targetProxy = FE8BA5E23082654000FC410D /* PBXContainerItemProxy */;
+		};
+		FEB1D01A30F0000100AA0001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FEB1D00630F0000100AA0001 /* Builder */;
+			targetProxy = FEB1D01B30F0000100AA0001 /* PBXContainerItemProxy */;
 		};
 		FEC53A2530E0924E00A03A48 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -780,6 +964,145 @@
 			};
 			name = Release;
 		};
+		FEB1D00830F0000100AA0001 /* Debug configuration for PBXNativeTarget "Builder" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FE9910DC2AC205A70054D229 /* Config.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = SiteApp;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_ASSET_PATHS = "\"Sources/App/Preview Content\"";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_LOCATION = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Builder;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Builder uses your location to display nearby Shows and Venues.";
+				INFOPLIST_KEY_NSLocationUsageDescription = "Builder uses your location to display nearby Shows and Venues.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Builder uses your location to display nearby Shows and Venues.";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = gdb.SiteApp.Builder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+			};
+			name = Debug;
+		};
+		FEB1D00930F0000100AA0001 /* Release configuration for PBXNativeTarget "Builder" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FE9910DC2AC205A70054D229 /* Config.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = SiteApp;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_ASSET_PATHS = "\"Sources/App/Preview Content\"";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_LOCATION = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Builder;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Builder uses your location to display nearby Shows and Venues.";
+				INFOPLIST_KEY_NSLocationUsageDescription = "Builder uses your location to display nearby Shows and Venues.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Builder uses your location to display nearby Shows and Venues.";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = gdb.SiteApp.Builder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+			};
+			name = Release;
+		};
+		FEB1D01830F0000100AA0001 /* Debug configuration for PBXNativeTarget "BuilderTests" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FE9910DC2AC205A70054D229 /* Config.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "$(inherited)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = gdb.BuilderTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Builder.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Builder";
+			};
+			name = Debug;
+		};
+		FEB1D01930F0000100AA0001 /* Release configuration for PBXNativeTarget "BuilderTests" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FE9910DC2AC205A70054D229 /* Config.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "$(inherited)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = gdb.BuilderTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Builder.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Builder";
+			};
+			name = Release;
+		};
 		FEC53A2830E0924E00A03A48 /* Debug configuration for PBXNativeTarget "Clip" */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = FE9910DC2AC205A70054D229 /* Config.xcconfig */;
@@ -929,6 +1252,22 @@
 			buildConfigurations = (
 				FE8BA5E63082654000FC410D /* Debug configuration for PBXNativeTarget "SiteWidgetsExtension" */,
 				FE8BA5E73082654000FC410D /* Release configuration for PBXNativeTarget "SiteWidgetsExtension" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		FEB1D00730F0000100AA0001 /* Build configuration list for PBXNativeTarget "Builder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FEB1D00830F0000100AA0001 /* Debug configuration for PBXNativeTarget "Builder" */,
+				FEB1D00930F0000100AA0001 /* Release configuration for PBXNativeTarget "Builder" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		FEB1D01730F0000100AA0001 /* Build configuration list for PBXNativeTarget "BuilderTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FEB1D01830F0000100AA0001 /* Debug configuration for PBXNativeTarget "BuilderTests" */,
+				FEB1D01930F0000100AA0001 /* Release configuration for PBXNativeTarget "BuilderTests" */,
 			);
 			defaultConfigurationName = Release;
 		};

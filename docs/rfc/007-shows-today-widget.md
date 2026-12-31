@@ -1,6 +1,6 @@
 # RFC 007: The Shows Today widget and its snapshot
 
-Status: Accepted · Updated: 2026-12-26 · Code: `SiteWidgets`, `SiteKit/Sources/SiteCore/Widget`,
+Status: Accepted · Updated: 2026-12-31 · Code: `SiteWidgets`, `SiteKit/Sources/SiteCore/Widget`,
 `SiteKit/Sources/SiteCore/SiteModel+Widget.swift`, `SiteKit/Sources/SiteCore/SiteModel.swift`
 
 ## Summary
@@ -44,7 +44,8 @@ extension declare in their entitlements.
 ## Publishing
 
 `SiteModel.publishWidgetSnapshot` runs after each load that runs its asynchronous tasks (not a
-preview), on iOS and macOS only; tvOS has no widget.
+preview), on iOS and macOS only; tvOS has no widget. Builder has no app group, so it sets
+`SiteModel.publishesWidgetSnapshot` to false and never publishes.
 
 5. Building scales with the archive, so it MUST run off the main actor, at utility priority.
 6. One publish runs at a time. Starting one cancels the one before, and a cancelled publish MUST

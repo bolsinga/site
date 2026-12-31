@@ -20,11 +20,21 @@ jobs:
     - name: Build Tests SiteKit
       if: ${{ !cancelled() }}
       run: swift build --build-tests --package-path SiteKit
+    - name: Build Tests Builder macOS
+      if: ${{ !cancelled() }}
+      run: |
+        xcodebuild build-for-testing -verbose -skipPackagePluginValidation -scheme Builder -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -resultBundlePath "$RUNNER_TEMP/test-builder-macos.xcresult"
+        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/test-builder-macos.xcresult"
     - name: Build macOS, iOS and tvOS
       if: ${{ !cancelled() }}
       run: |
         xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' -destination 'generic/platform=iOS Simulator' -destination 'generic/platform=tvOS Simulator' -resultBundlePath "$RUNNER_TEMP/build.xcresult"
         .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build.xcresult"
+    - name: Build Builder macOS, iOS and tvOS
+      if: ${{ !cancelled() }}
+      run: |
+        xcodebuild -verbose -skipPackagePluginValidation -scheme Builder -destination 'platform=macOS' -destination 'generic/platform=iOS Simulator' -destination 'generic/platform=tvOS Simulator' -resultBundlePath "$RUNNER_TEMP/build-builder.xcresult"
+        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build-builder.xcresult"
 
   checks:
     runs-on: ubuntu-latest

@@ -9,7 +9,7 @@ import SiteCore
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The gate, then the venues once the archive has loaded.
+/// The venues once the archive has loaded.
 struct VenuePlacesView: View {
   let model: SiteModel
 
@@ -20,9 +20,7 @@ struct VenuePlacesView: View {
   @State private var checks = VenuePlaceChecks()
 
   var body: some View {
-    if !VenuePlaces.isEnabled {
-      ContentUnavailableView("Venue Places Unavailable", systemImage: "map")
-    } else if let vaultModel = model.vaultModel {
+    if let vaultModel = model.vaultModel {
       VenuePlacesSplitView(store: store, addresses: addresses, websites: websites)
         .environment(vaultModel)
         .environment(checks)

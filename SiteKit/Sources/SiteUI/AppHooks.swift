@@ -17,12 +17,17 @@ public final class AppHooks: Sendable {
   /// The App Shortcut whose Siri tip the Today screen shows.
   public let todayShortcut: (any AppIntent)?
 
+  /// Whether the views advertise what they show, for Handoff and Spotlight.
+  public let advertisesActivities: Bool
+
   public init(
     entityIdentifier: @escaping @Sendable (ArchivePath) -> EntityIdentifier?,
-    todayShortcut: (any AppIntent)? = nil
+    todayShortcut: (any AppIntent)? = nil,
+    advertisesActivities: Bool = true
   ) {
     self.entityIdentifier = entityIdentifier
     self.todayShortcut = todayShortcut
+    self.advertisesActivities = advertisesActivities
   }
 
   /// The hooks of an app that has no entities, such as previews.

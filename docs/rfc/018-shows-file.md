@@ -1,14 +1,15 @@
 # RFC 018: The shows file
 
-Status: Accepted · Updated: 2026-11-24 · Code: not written yet. Planned: `SiteKit/Sources/SiteCore/MusicData`
-(`ShowsFile`, `ArchiveCheck`, `Music+NextID`), `Sources/site_tool` (`NextIDCommand`)
+Status: Accepted · Updated: 2026-12-31 · Code: not written yet. Planned: `SiteKit/Sources/SiteCore/MusicData`
+(`ShowsFile`, `ArchiveCheck`, `Music+NextID`), `Sources/site_tool` (`NextIDCommand`), used by Builder
 
 ## Summary
 
 Shows are added today by editing text files by hand and running
 [web_generator](https://github.com/bolsinga/web_generator), which makes the website and the JSON
-this app reads. Under this RFC and [RFC 019](019-shows-editor.md), the app becomes where shows are
-created. This RFC is the data: the **shows file**, `shows.json`, in the same format as the
+this app reads. Under this RFC and [RFC 019](019-shows-editor.md), Builder, the macOS app built
+from the same sources as SiteApp ([RFC 015](015-ci-and-release.md)), becomes where shows are
+created, and SiteApp stays a viewer. This RFC is the data: the **shows file**, `shows.json`, in the same format as the
 website's `json/shows.json`; how new IDs are made; the checks every saved file passes; what
 web_generator does with the file; and the move away from the text files. RFC 019 is the window
 that edits it. Played music (albums and songs) stays with web_generator.
@@ -18,8 +19,9 @@ that edits it. Played music (albums and songs) stays with web_generator.
 - A new show means editing `shows.txt` by name, and often `artistids.txt`, `bandsort.txt` and
   `venuemap.txt` as well. Names must match exactly, IDs are found by hand (`site_tool nextID`), and
   mistakes are only found when web_generator runs.
-- The app already decodes this data, checks venues against Maps ([RFC 001](001-venue-places.md)),
-  and writes `venuemap.txt` back for web_generator. Creating shows is the next step from there.
+- The app's code already decodes this data, and Builder already checks venues against Maps
+  ([RFC 001](001-venue-places.md)) and writes `venuemap.txt` back for web_generator. Creating shows
+  is the next step from there.
 - The raw files refer to venues by name, which is why Venue Places can't rename a venue
   ([RFC 001](001-venue-places.md), Non-goals). In the JSON, shows refer to venues by ID.
 
@@ -53,8 +55,9 @@ The facts that shape this design:
 ### The file
 
 1. The shows file MUST be the format of `json/shows.json`: a `Music` with `albums` and `songs`
-   empty. The app writes it with its own `Music` types, so whatever the app writes it can read.
-2. It MUST hold every artist, including artists with no shows, and every relation. The app loads
+   empty. Builder writes it with the app's own `Music` types, so whatever Builder writes, both apps
+   can read.
+2. It MUST hold every artist, including artists with no shows, and every relation. Builder loads
    it as `nextID` does today ([RFC 017](017-site-tool.md)), with `artistsWithShowsOnly: false`.
    Artists known only from iTunes keep their IDs here, because their pages are URLs too. See
    [Artists with no shows](#artists-with-no-shows).
@@ -71,7 +74,7 @@ The facts that shape this design:
    so the assumption is checked, not trusted.
 7. The file MUST be named `shows.json`, live with web_generator's other inputs (the folder passed
    to `site`), and be committed there. It has the same name and format as the website's
-   `json/shows.json`, which web_generator goes on writing from it. The app reads it from that
+   `json/shows.json`, which web_generator goes on writing from it. Builder reads it from that
    folder, not from the website: the website lags behind until web_generator runs and the site is
    copied up.
 
@@ -81,7 +84,8 @@ The facts that shape this design:
    the kind's prefix (`sh`, `v`, `ar`). An ID MUST NOT be reused, even if its show, venue or
    artist was deleted: a reused ID makes old links, Spotlight items and saved navigation open
    something else.
-9. `site_tool nextID` MUST change to the same rule, through the same `Music+NextID` code. This
+9. `site_tool nextID` MUST change to the same rule, through the same `Music+NextID` code, in both
+   apps, which share the command-line tool ([RFC 017](017-site-tool.md)). This
    replaces RFC 017's "gaps first" rule, and RFC 017 is updated in the same PR.
 
 ### Checks
@@ -116,7 +120,7 @@ The facts that shape this design:
       today. The person adds it with **New Artist** ([RFC 019](019-shows-editor.md)), and runs
       web_generator again.
     - The shows file's sort names win over iTunes'.
-    - The same checks as rule 10, so a file not written by the app is also checked.
+    - The same checks as rule 10, so a file not written by Builder is also checked.
 
 ### Migration
 
@@ -127,14 +131,14 @@ The facts that shape this design:
        the HTML must match. The site's other files, including the JSON exports in `json/`, may
        differ: key order, `timestamp`, and the order of artists and venues are not part of the
        contract.
-    2. The app gains `ShowsFile`, `ArchiveCheck` and `Music+NextID`. Reading today's
+    2. SiteCore gains `ShowsFile`, `ArchiveCheck` and `Music+NextID`, for Builder to use. Reading today's
        `json/shows.json` and writing it again MUST give a file that decodes equal to the original.
        `ArchiveCheck` MUST pass on it.
     3. The shows file is made by copying the website's `json/shows.json` into the data folder and
        writing it once with `ShowsFile`. From then on, `shows.txt`, `venuemap.txt`,
        `bandsort.txt`, `artistids.txt` and `relations.txt` are no longer edited, and web_generator
        is run with the new input.
-    4. The editor ([RFC 019](019-shows-editor.md)) follows. Venue Places then saves its changes into
+    4. The editor ([RFC 019](019-shows-editor.md)) follows, in Builder. Venue Places then saves its changes into
        the shows file's venues instead of `venuemap.txt`, which makes renaming a venue possible;
        RFC 001 is updated with that change.
 
@@ -149,17 +153,21 @@ The facts that shape this design:
   `Song.live` or `Album.purchase`. Writing the full `music.json` would mean modeling all of
   iTunes' data to pass it through. Keeping iTunes data with web_generator keeps this change to
   what the app understands.
-- **Every artist in the file.** Artist IDs come from one place, the app, rather than the app
+- **Every artist in the file.** Artist IDs come from one place, Builder, rather than Builder
   for some artists and `artistids.txt` for others. See
   [Artists with no shows](#artists-with-no-shows).
 - **Highest plus one, not gaps.** Gaps are IDs that were published. Dense numbers don't matter;
   URLs that stay put do.
 - **Sorted, stable output.** The shows file becomes the archive's history in git, so a change
   should be a small diff.
-- **Checks in the writer.** Every way of saving the file, the editor's or any later one, goes
-  through `ShowsFile.write`, so none can skip them.
+- **Checks in the writer.** Every way of saving the file, the editor's, Venue Places' or any
+  later one, goes through `ShowsFile.write`, so none can skip them.
+- **Created in Builder.** Builder is where the data is already edited, with Venue Places, and it
+  is a Mac app for the one person who edits. Keeping the editing there leaves SiteApp a viewer
+  with nothing that writes the archive. The file's types and checks are in SiteCore, so both apps
+  read the same data the same way.
 - **A venue needs a show.** web_generator makes a page for every venue that lists its shows, and
-  stops the run on a venue with none. Checking it here keeps the app from writing a file that
+  stops the run on a venue with none. Checking it here keeps Builder from writing a file that
   web_generator rejects, for example once a venue's last show is removed or moved to another venue.
   Artists differ: an artist with no shows is fine, as iTunes-only artists are.
 - **Only the HTML must match.** The HTML is what people see and link to. The JSON exports are
@@ -168,7 +176,7 @@ The facts that shape this design:
 ## Non-goals
 
 - The editor window. That is [RFC 019](019-shows-editor.md).
-- Albums, songs, and anything else from iTunes, for now. See [Later: iTunes in the app](#later-itunes-in-the-app).
+- Albums, songs, and anything else from iTunes, for now. See [Later: iTunes in Builder](#later-itunes-in-builder).
 - The diary. web_generator keeps reading `comments.txt` and `statics.txt`.
 - Editing relations. They are written back as read.
 - Generating or uploading the website. web_generator and the rsync step stay as they are.
@@ -187,29 +195,29 @@ hold only artists with shows.
 
 | | Shows file has every artist (rule 2) | web_generator owns artists with no shows |
 |---|---|---|
-| Who makes `ar` IDs | the app alone | the app and web_generator, from one numbering, so each must know the other's highest number |
-| First show by a band already in iTunes | the editor finds the artist; its ID, and its page's URL, stay the same, and the page gains the show | the app doesn't know the artist, so it makes a new ID. web_generator then finds the same name in both places and must pick one ID; picking the app's moves the page to a new URL |
-| A new artist in iTunes (an album by someone never seen) | web_generator stops and names the artist, as it does today for missing IDs; the person adds it in the app | web_generator gives it an ID itself; nothing changes in the app |
+| Who makes `ar` IDs | Builder alone | Builder and web_generator, from one numbering, so each must know the other's highest number |
+| First show by a band already in iTunes | the editor finds the artist; its ID, and its page's URL, stay the same, and the page gains the show | Builder doesn't know the artist, so it makes a new ID. web_generator then finds the same name in both places and must pick one ID; picking Builder's moves the page to a new URL |
+| A new artist in iTunes (an album by someone never seen) | web_generator stops and names the artist, as it does today for missing IDs; the person adds it in Builder | web_generator gives it an ID itself; nothing changes in Builder |
 | Relations that name such artists | stay in one file and are checked by `ArchiveCheck` | refer to artists in another file, so `ArchiveCheck` can't check them, and web_generator joins relations from two places |
-| What the app holds | artists it doesn't show | only what it shows |
+| What the shows file holds | artists the viewer doesn't show | only what the viewer shows |
 
 The first and second rows are why rule 2 was chosen: one owner for IDs, and a band's page keeps
 its URL when it goes from albums only to albums and shows. The cost, accepted, is the third row: a
-new iTunes artist stops web_generator until it is added in the app with **New Artist**
+new iTunes artist stops web_generator until it is added in Builder with **New Artist**
 ([RFC 019](019-shows-editor.md)). web_generator does not make an ID for it and leave it to be
 copied back later, because then two places would make `ar` IDs.
 
-## Later: iTunes in the app
+## Later: iTunes in Builder
 
-Once this is working, the app will read the iTunes data itself. It can then find artists that are
+Once this is working, Builder will read the iTunes data itself. It can then find artists that are
 in iTunes but not in the shows file, and give them new `ar` IDs on its own, with the rules for IDs
 (rules 8 and 9) and the checks (rule 10) unchanged. That removes the cost above: web_generator no
 longer stops for a new iTunes artist, because the shows file already has it, and **New Artist** is
 left for artists that are typed in by hand.
 
-Rule 2 is what makes this possible. The app already owns every artist ID, so adding iTunes artists
-is one more way the app makes IDs, not a second owner. That later change gets its own RFC, which
-also says whether albums and songs move to the app or stay with web_generator.
+Rule 2 is what makes this possible. Builder already owns every artist ID, so adding iTunes artists
+is one more way Builder makes IDs, not a second owner. That later change gets its own RFC, which
+also says whether albums and songs move to Builder or stay with web_generator.
 
 ## Open questions
 
