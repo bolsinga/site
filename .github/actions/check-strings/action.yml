@@ -1,0 +1,9 @@
+name: Check strings
+description: Fails if a string catalog keeps a key that Xcode marked stale.
+
+runs:
+  using: composite
+  steps:
+    - name: Check string catalogs
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/check.sh" "$GITHUB_WORKSPACE"
