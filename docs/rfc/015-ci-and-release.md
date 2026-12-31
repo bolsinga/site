@@ -139,7 +139,7 @@ of its own work ([RFC 016](016-testing.md)).
 
 The shared scheme `Builder` builds `Builder.app`, which has no tests, and runs it in Debug.
 `Builder` leaves out `Sources/Intents`, SiteApp's `App` and `main.swift`, its delegates,
-`LaunchMode`, `AppShortcuts.xcstrings`, SiteApp's `Localizable.xcstrings` and `Info.plist`, and
+`LaunchMode`, `AppShortcuts.xcstrings`, `AppIntents.stringsdict`, SiteApp's `Localizable.xcstrings` and `Info.plist`, and
 has its own `Sources/Builder/Localizable.xcstrings`, filled from the code it builds. It has no
 entitlements file, so it has no App Intents, Handoff activity types, app group or associated
 domains. It embeds no widget or App Clip.

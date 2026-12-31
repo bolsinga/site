@@ -127,6 +127,7 @@
 		FEB1D00230F0000100AA0001 /* Exceptions for "Sources" folder in "Builder" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				"/Localized: App/AppIntents.stringsdict",
 				App/AppShortcuts.xcstrings,
 				App/Info.plist,
 				App/LaunchMode.swift,
