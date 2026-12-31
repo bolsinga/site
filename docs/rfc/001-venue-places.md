@@ -1,6 +1,6 @@
 # RFC 001: Venue Places
 
-Status: Accepted · Updated: 2026-12-31 · Code: `Sources/Site/VenuePlaces`
+Status: Accepted · Updated: 2026-12-31 · Code: `Builder/VenuePlaces`
 
 ## Summary
 
@@ -20,8 +20,8 @@ venues, Maps limits requests, and the tool is only needed until the data is clea
 
 ### Window
 
-1. The tool MUST only run in Builder, the macOS app, in Debug and Release. SiteApp compiles its
-   code on every platform but has no window for it. It is a `Window` scene, declared only by
+1. The tool MUST only run in Builder, the macOS app, in Debug and Release. Its code is in
+   `Builder/VenuePlaces`, which SiteApp doesn't build. It is a `Window` scene, declared only by
    `SiteBuilder`, opened from the Window menu.
 2. The window MUST be one list of every venue, sorted by sort name, with a detail page for the
    selected venue. There is no dashboard, and no bulk accept: the detail page is the only place

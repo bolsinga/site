@@ -20,6 +20,11 @@ jobs:
     - name: Test SiteKit
       if: ${{ !cancelled() }}
       run: swift test --package-path SiteKit
+    - name: Test Builder macOS
+      if: ${{ !cancelled() }}
+      run: |
+        xcodebuild test -verbose -skipPackagePluginValidation -scheme Builder -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -resultBundlePath "$RUNNER_TEMP/test-builder-macos.xcresult"
+        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/test-builder-macos.xcresult"
     - name: Build macOS
       if: ${{ !cancelled() }}
       run: |
@@ -35,11 +40,21 @@ jobs:
       run: |
         xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=iOS Simulator' -resultBundlePath "$RUNNER_TEMP/build-ios.xcresult"
         .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build-ios.xcresult"
+    - name: Build Builder iOS
+      if: ${{ !cancelled() }}
+      run: |
+        xcodebuild -verbose -skipPackagePluginValidation -scheme Builder -destination 'generic/platform=iOS Simulator' -resultBundlePath "$RUNNER_TEMP/build-builder-ios.xcresult"
+        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build-builder-ios.xcresult"
     - name: Build tvOS
       if: ${{ !cancelled() }}
       run: |
         xcodebuild -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'generic/platform=tvOS Simulator' -resultBundlePath "$RUNNER_TEMP/build-tvos.xcresult"
         .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build-tvos.xcresult"
+    - name: Build Builder tvOS
+      if: ${{ !cancelled() }}
+      run: |
+        xcodebuild -verbose -skipPackagePluginValidation -scheme Builder -destination 'generic/platform=tvOS Simulator' -resultBundlePath "$RUNNER_TEMP/build-builder-tvos.xcresult"
+        .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/build-builder-tvos.xcresult"
 
   checks:
     runs-on: ubuntu-latest

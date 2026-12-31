@@ -1,6 +1,6 @@
 # RFC 019: The shows editor
 
-Status: Accepted · Updated: 2026-12-31 · Code: not written yet. Planned: `Sources/Site/ShowsEditor`, and its window in `Sources/Builder/SiteBuilder.swift`
+Status: Accepted · Updated: 2026-12-31 · Code: not written yet. Planned: `Builder/ShowsEditor`, and its window in `Builder/App/SiteBuilder.swift`
 
 ## Summary
 
@@ -15,8 +15,8 @@ changes in memory, and saves them back through `ShowsFile`. The file, its IDs an
 ### Window
 
 1. The editor MUST exist only in Builder, like Venue Places, as a `Window` scene declared by
-   `SiteBuilder` and opened from the Window menu. SiteApp compiles its code on every platform but
-   has no window for it.
+   `SiteBuilder` and opened from the Window menu. Its code is in `Builder`, which SiteApp doesn't
+   build.
 2. It opens `shows.json` from web_generator's data folder ([RFC 018](018-shows-file.md), rule 7).
    The folder is chosen the way Venue Places chooses one ([RFC 001](001-venue-places.md), rule 7):
    on first use in a window, and not remembered after the window closes.
@@ -74,7 +74,7 @@ changes in memory, and saves them back through `ShowsFile`. The file, its IDs an
   is a need for more. A saved venue whose last show is taken out through the file is caught by
   `ArchiveCheck` when the file is next written ([RFC 018](018-shows-file.md), rule 10).
 - Editing relations.
-- iOS, iPadOS and tvOS. Builder is macOS only.
+- iOS, iPadOS and tvOS. Builder runs only on macOS, and builds for the others only so its code keeps compiling.
 
 ## Open questions
 

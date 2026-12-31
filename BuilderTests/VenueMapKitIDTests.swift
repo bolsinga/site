@@ -10,7 +10,7 @@ import Foundation
 import MapKit
 import Testing
 
-@testable import SiteApp
+@testable import Builder
 @testable import SiteCore
 
 struct VenueMapKitIDTests {

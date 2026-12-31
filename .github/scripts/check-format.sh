@@ -4,7 +4,7 @@
 set -uo pipefail
 
 cd "${1:-.}" || exit 1
-paths=(Sources SiteKit/Sources SiteKit/Tests SiteKit/Package.swift Tests SiteWidgets Clip)
+paths=(Sources SiteKit/Sources SiteKit/Tests SiteKit/Package.swift Tests SiteWidgets Clip Builder BuilderTests)
 
 swift format --version
 swift format format --in-place --recursive "${paths[@]}"

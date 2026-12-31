@@ -36,7 +36,7 @@ Each check is a script in `.github/scripts` that takes a repository root, so it 
 as can `linux-checks.sh`.
 
 `check-format.sh` prints the `swift format` version, then runs
-`swift format format --in-place --recursive Sources SiteKit/Sources SiteKit/Tests SiteKit/Package.swift Tests SiteWidgets Clip`, and
+`swift format format --in-place --recursive Sources SiteKit/Sources SiteKit/Tests SiteKit/Package.swift Tests SiteWidgets Clip Builder BuilderTests`, and
 fails if that changes any of those files (`git diff --exit-code`), printing the change and the
 command that fixes it. It then runs `swift format lint --strict --recursive` over the same
 directories, which fails on any warning. `check-boundaries.sh` uses bash, grep and awk. It fails if a file of `SiteKit/Sources/SiteCore` imports `SwiftUI`, `UIKit`, `AppKit`,
@@ -57,10 +57,13 @@ step failed.
 |---|---|
 | Build / Test macOS | `xcodebuild test` of scheme `SiteApp` for `platform=macOS` |
 | Test SiteKit | `swift test` of the `SiteKit` package |
+| Test Builder macOS | `xcodebuild test` of scheme `Builder` for `platform=macOS` |
 | Build macOS | a build of scheme `SiteApp` for `platform=macOS` |
 | Build Builder macOS | a build of scheme `Builder` for `platform=macOS` |
 | Build iOS | a build of scheme `SiteApp` for `generic/platform=iOS Simulator` |
+| Build Builder iOS | a build of scheme `Builder` for `generic/platform=iOS Simulator` |
 | Build tvOS | a build of scheme `SiteApp` for `generic/platform=tvOS Simulator` |
+| Build Builder tvOS | a build of scheme `Builder` for `generic/platform=tvOS Simulator` |
 
 Before building, the job checks out with `actions/checkout@v7`, then runs the local action
 `.github/actions/setup-xcode`. It prints `sw_vers` and the installed Xcodes, selects the newest
@@ -129,8 +132,9 @@ upload. No step reads a repository secret or an input; the only credential-shape
 | `SiteApp` | application | macOS, iOS, tvOS (`appletvos`, `iphoneos`, simulators, `macosx`) |
 | `SiteWidgetsExtension` | app extension | iOS and macOS only, no tvOS |
 | `Clip` | App Clip, embedded in `SiteApp` on iOS only | iOS |
-| `Builder` | application, built from the same `Sources` as `SiteApp`, with its own `App` in `Sources/Builder` | macOS only |
+| `Builder` | application, built from `Sources` and `Builder`, with its own `App` in `Builder/App` | runs on macOS; builds for macOS, iOS and tvOS, as `SiteApp` does |
 | `Tests` | unit-test bundle | the same as `SiteApp`, its host; run by the scheme's `Tests.xctest` testable |
+| `BuilderTests` | unit-test bundle | the same as `Builder`, its host; run by scheme `Builder`'s `BuilderTests.xctest` testable |
 
 The shared scheme `SiteApp` builds `SiteApp.app` for testing and runs the `Tests` testable in
 Debug. Its archive action uses Release. `xcodebuild` builds with the scheme's default
@@ -138,10 +142,13 @@ configuration, which is Debug for a build and a test. The test action has its ow
 the run action's, and sets `SITE_QUIET_HOST=1`, which makes the app that hosts the tests start none
 of its own work ([RFC 016](016-testing.md)).
 
-The shared scheme `Builder` builds `Builder.app`, which has no tests, and runs it in Debug.
+The shared scheme `Builder` builds `Builder.app` and runs it in Debug, and runs the `BuilderTests`
+testable in Debug with `SITE_QUIET_HOST=1`, as `SiteApp`'s does.
+`Builder` syncs two folders, `Sources` and `Builder`; `SiteApp` syncs only `Sources`, so code only
+Builder uses goes in `Builder` and needs no membership exception.
 `Builder` leaves out `Sources/Intents`, SiteApp's `App` and `main.swift`, its delegates,
-`LaunchMode`, `AppShortcuts.xcstrings`, `AppIntents.stringsdict`, SiteApp's `Localizable.xcstrings` and `Info.plist`, and
-has its own `Sources/Builder/Localizable.xcstrings`, filled from the code it builds. It has no
+`AppShortcuts.xcstrings`, `AppIntents.stringsdict`, SiteApp's `Localizable.xcstrings` and `Info.plist`, and
+has its own `Builder/App/Localizable.xcstrings`, filled from the code it builds. It has no
 entitlements file, so it has no App Intents, Handoff activity types, app group or associated
 domains. It embeds no widget or App Clip.
 
@@ -151,9 +158,9 @@ domains. It embeds no widget or App Clip.
 |---|---|---|
 | `MARKETING_VERSION` | `2.0.1` | `Config.xcconfig`, for `SiteApp`, `SiteWidgetsExtension`, `Clip` and `Builder`, Debug and Release |
 | `CURRENT_PROJECT_VERSION` | `23` | `Config.xcconfig`, for the same eight configurations |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | `1.0`, `1` | `Tests` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | `1.0`, `1` | `Tests`; `BuilderTests` takes the file's |
 | Deployment targets | `27.0` for macOS, iOS and tvOS | project level |
-| Bundle ids | `gdb.SiteApp`, `gdb.SiteApp.SiteWidgets`, `gdb.SiteApp.Clip`, `gdb.SiteApp.Builder`, `gdb.Tests` | per target |
+| Bundle ids | `gdb.SiteApp`, `gdb.SiteApp.SiteWidgets`, `gdb.SiteApp.Clip`, `gdb.SiteApp.Builder`, `gdb.Tests`, `gdb.BuilderTests` | per target |
 | App group | `group.gdb.SiteApp` | app, widget and App Clip entitlements |
 | Associated domains | `applinks:www.bolsinga.com`, `appclips:www.bolsinga.com` | app entitlements; the App Clip has `appclips:www.bolsinga.com` |
 | `DEVELOPMENT_TEAM` | `$(inherited)`, from `Config.xcconfig` | project |
@@ -171,9 +178,9 @@ build with that file signs with the developer's team.
 ## Rules
 
 1. A change MUST build with scheme `SiteApp` for `platform=macOS`, `generic/platform=iOS
-   Simulator` and `generic/platform=tvOS Simulator`, and with scheme `Builder` for `platform=macOS`. Each is its own step of the one `build` job,
+   Simulator` and `generic/platform=tvOS Simulator`, and so MUST scheme `Builder`, which is only run on macOS but builds for all three so its code keeps compiling. Each is its own step of the one `build` job,
    every step runs even when an earlier one fails, and a failed step fails the pull request.
-2. The `Tests` target and the tests of the `SiteKit` package MUST pass on macOS. It is the only platform
+2. The `Tests` and `BuilderTests` targets and the tests of the `SiteKit` package MUST pass on macOS. It is the only platform
    the tests run on in CI.
 3. The `build` jobs MUST build with Xcode 27.3 or newer on a runner labeled `xcode-27`, and fail
    when the newest installed Xcode of that major version is older than 27.3, whose SDK has the Siri tool API. The minimum is the

@@ -8,7 +8,7 @@
 import CoreGraphics
 import Testing
 
-@testable import SiteApp
+@testable import Builder
 @testable import SiteCore
 
 struct VenuePlacesWindowTests {

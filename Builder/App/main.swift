@@ -8,8 +8,12 @@
 import ArgumentParser
 import Foundation
 
-if CommandLine.isTool {
-  await Program.asyncMain()
-} else {
+#if os(macOS)
+  if CommandLine.isTool {
+    await Program.asyncMain()
+  } else {
+    SiteBuilder.main()
+  }
+#else
   SiteBuilder.main()
-}
+#endif
