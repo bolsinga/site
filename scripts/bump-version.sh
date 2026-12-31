@@ -13,11 +13,12 @@ marketing=$1
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 config="$root/Config.xcconfig"
-project="$root/SiteApp.xcodeproj/project.pbxproj"
+project="$root/SiteApp.xcodeproj/project.xcproj"
+[[ -f $project ]] || fail "no project file at $project"
 
 # Only Tests may set its own version in the project; any other value there overrides Config.xcconfig.
-overrides=$(grep -E '(MARKETING_VERSION|CURRENT_PROJECT_VERSION) = ' "$project" | grep -vE '= 1(\.0)?;$' || true)
-[[ -z $overrides ]] || fail "project.pbxproj sets a version that overrides Config.xcconfig:
+overrides=$(grep -E '"(MARKETING_VERSION|CURRENT_PROJECT_VERSION)": ' "$project" | grep -vE ': "1(\.0)?",?$' || true)
+[[ -z $overrides ]] || fail "project.xcproj sets a version that overrides Config.xcconfig:
 $overrides"
 
 current_marketing=$(sed -nE 's/^MARKETING_VERSION = ([0-9.]+)$/\1/p' "$config")
