@@ -1,7 +1,7 @@
 # RFC 015: Continuous integration and release
 
-Status: Accepted · Updated: 2026-12-26 · Code: `.github/workflows/main.yml`,
-`.github/workflows/release.yml`, `.github/actions/setup-xcode/action.yml`, `.github/actions/check-format/action.yml`, `.github/actions/check-boundaries`, `.github/dependabot.yml`, `Config.xcconfig`, `scripts/bump-version.sh`,
+Status: Accepted · Updated: 2026-12-31 · Code: `.github/workflows/main.yml`,
+`.github/workflows/release.yml`, `.github/actions/setup-xcode/action.yml`, `.github/scripts/linux-checks.sh`, `.github/scripts/check-format.sh`, `.github/scripts/check-boundaries.sh`, `.github/scripts/check-strings.sh`, `.github/dependabot.yml`, `Config.xcconfig`, `scripts/bump-version.sh`,
 `.github/workflows/retry.yml`, `.github/scripts/check-result-bundle.sh`, `SiteApp.xcodeproj` (scheme `SiteApp`, build settings), `Sources/App/SiteApp.entitlements`,
 `SiteWidgets/SiteWidgetsExtension.entitlements`, `Clip/Clip.entitlements`
 
@@ -17,7 +17,7 @@ how a release is made by hand today, not what a release process should be.
 | | `push-and-prs-on-main` (`main.yml`) | `release-builds` (`release.yml`) |
 |---|---|---|
 | Trigger | a push to `main`, or a pull request into `main` | a GitHub release is `published` |
-| Runner | `xcode-27` for `build`, `ubuntu-latest` for `format` and `boundaries` | the same |
+| Runner | `xcode-27` for `build`, `ubuntu-latest` for `checks` | the same |
 | Steps | identical | identical |
 
 The steps are identical, so a release gets the same checks a pull request does, on the release's
@@ -27,21 +27,25 @@ documented effect, and a release is built from the tag it was published on.
 
 ### Jobs
 
-Each workflow has three jobs. `build` is the steps below, on one macOS runner. `format` and
-`boundaries` need no Xcode, so they run on `ubuntu-latest`. `format` runs in the `swift:6.4.4`
-container and is one step, the local action `.github/actions/check-format`, so both workflows
-share it. It prints the `swift format` version, marks the checkout as a safe directory for git,
-then runs
+Each workflow has two jobs. `build` is the steps below, on one macOS runner. `checks` needs no
+Xcode, so it runs on `ubuntu-latest`, in the `swift:6.4.4` container. It is one step,
+`.github/scripts/linux-checks.sh`, which marks the checkout as a safe directory for git, starts
+the format, boundaries and strings checks at once, waits for all three, and prints each one's
+output in its own group with whether it passed. It fails if any of them failed, and names it.
+Each check is a script in `.github/scripts` that takes a repository root, so it can be run by hand,
+as can `linux-checks.sh`.
+
+`check-format.sh` prints the `swift format` version, then runs
 `swift format format --in-place --recursive Sources SiteKit/Sources SiteKit/Tests SiteKit/Package.swift Tests SiteWidgets Clip`, and
-fails if that changes any file (`git diff --exit-code`), printing the change and the command that
-fixes it. It then runs `swift format lint --strict --recursive` over the same directories,
-which fails on any warning. The directories are its `paths` input. `boundaries` is one step too, the local action
-`.github/actions/check-boundaries`, which runs `check.sh` with bash, grep and awk (it takes a
-repository root, so it can be run by hand). It fails if a file of `SiteKit/Sources/SiteCore` imports `SwiftUI`, `UIKit`, `AppKit`,
+fails if that changes any of those files (`git diff --exit-code`), printing the change and the
+command that fixes it. It then runs `swift format lint --strict --recursive` over the same
+directories, which fails on any warning. `check-boundaries.sh` uses bash, grep and awk. It fails if a file of `SiteKit/Sources/SiteCore` imports `SwiftUI`, `UIKit`, `AppKit`,
 `WidgetKit` or `AppIntents`; if it uses `.shared`, `UserDefaults`, `.standard`, `Bundle.main` or
 `ProcessInfo.processInfo`, except `Bundle.main` in `Logger+Category.swift`, which names the log
 subsystem; or if it uses `FileManager.default` or `NotificationCenter.default` anywhere but as
-the default value of a parameter.
+the default value of a parameter. `check-strings.sh` uses bash, git and awk, and reads the
+catalogs as Xcode writes them, with each key at four spaces. It fails on any key of a tracked `.xcstrings` whose `extractionState` is
+`stale`, naming the catalog and the key.
 
 ### Build
 
@@ -74,7 +78,7 @@ The floor is the `default` of `minimum-version` in `.github/actions/setup-xcode/
 the workflows don't pass it.
 
 - **A newer point release (27.4):** the build needs nothing. The newest installed `Xcode_27.*.app` is used.
-- **A new Swift version in Xcode:** change the `format` job's `container` in both workflows to the
+- **A new Swift version in Xcode:** change the `checks` job's `container` in both workflows to the
   `swift` image of that version, such as `swift:6.4.5` (rule 8).
 - **A higher floor in the same major version:** raise the default, such as to `'27.4'`. A higher deployment target needs an
   Xcode with that SDK, so the floor is at least the deployment target.
@@ -90,7 +94,8 @@ job that has waited 15 minutes for one, a time that can't be changed, and the ru
 (`retry.yml`) runs after each run of the two workflows above. If every job that did not pass is a
 macOS job that was cancelled before its first step, it runs those jobs again, up to 3 times, and
 keeps the results of the others. It leaves alone a run with any other failure, and a run that
-somebody cancels.
+somebody cancels. Each of its runs is named for the run's title and branch, and its summary links
+the pull request, the commit and the attempt it looked at, and says whether it ran the jobs again.
 
 GitHub uses the `retry.yml` on `main`, whatever branch the run was for, and finds the two workflows
 by `name`, so renaming one is a change to `retry.yml` too. Its token can run jobs again and
@@ -166,8 +171,8 @@ build with that file signs with the developer's team.
 3. The `build` jobs MUST build with Xcode 27.3 or newer on a runner labeled `xcode-27`, and fail
    when the newest installed Xcode of that major version is older than 27.3, whose SDK has the Siri tool API. The minimum is the
    `minimum-version` input of `.github/actions/setup-xcode`, in one place. A change to the runner
-   label is a change to both workflow files, and they MUST stay the same. The `format` and
-   `boundaries` jobs MUST NOT need Xcode, so they run on Linux.
+   label is a change to both workflow files, and they MUST stay the same. The `checks`
+   job MUST NOT need Xcode, so it runs on Linux.
 4. `main.yml` and `release.yml` MUST keep running the same steps, so a release is never built
    with different checks than the commit it was merged with.
 5. The app, the widget, the App Clip and the app group id MUST match across `project.pbxproj` and the
@@ -178,11 +183,11 @@ build with that file signs with the developer's team.
    and every bump adds one to the build number.
 7. A change MUST NOT put a team id, certificate or token in a tracked file. The team id belongs in
    the git-ignored `DevelopmentTeam.xcconfig`.
-8. Code MUST be `swift-format` clean (default configuration): the `format` job fails a change
+8. Code MUST be `swift-format` clean (default configuration): the format check fails a change
    that `swift-format format` would alter or that `swift-format lint --strict` reports, and a
    release is checked the same way. A finding that is deliberate is marked with
    `// swift-format-ignore: <Rule>` above the statement or declaration; `EndOfLineComment` can't
-   be marked, so such a comment goes on the line above. The `format` job's `swift` container MUST
+   be marked, so such a comment goes on the line above. The `checks` job's `swift` container MUST
    be the Swift version of the newest Xcode in use (`xcrun swift --version`), in both workflows,
    so CI formats as `xcrun swift-format` does at the desk. `CLAUDE.md`
    still says to format before pushing, so the job doesn't fail a change that could have been
@@ -192,13 +197,16 @@ build with that file signs with the developer's team.
 10. Dependabot MAY open pull requests for `github-actions`, weekly and grouped into one. They are
     held to rules 1 and 2 like any other change.
 11. `SiteCore` MUST NOT import a UI or App Intents framework or reach global state. What it needs
-    from the system comes in through a parameter, and the app supplies its own; the `boundaries`
-    job enforces it ([RFC 016](016-testing.md)).
+    from the system comes in through a parameter, and the app supplies its own; the boundaries
+    check enforces it ([RFC 016](016-testing.md)).
 12. A build MUST NOT have a warning. `SWIFT_TREAT_WARNINGS_AS_ERRORS` and
     `GCC_TREAT_WARNINGS_AS_ERRORS` make the app's compiler warnings errors, and `SiteKit`'s targets
     set `.treatAllWarnings(as: .error)`. The result bundle check covers what no setting reaches,
     such as the asset compiler and the build system. A warning is fixed at its cause, not
     filtered out of the check.
+13. A string catalog MUST NOT keep a key that Xcode marked stale. Xcode reports one only in its
+    editor, not in a build, so the strings check reads the catalogs themselves. A stale key is
+    removed, or used again.
 
 ## Rationale
 
@@ -227,9 +235,15 @@ build with that file signs with the developer's team.
   (such as `ReplaceForEachWithForLoop` and `AlwaysUseLowerCamelCase`). Those that were already in
   the code base are marked as ignored, so that lint can run in CI and a new finding fails at once,
   and each mark is a finding still to be judged.
-- **Format and boundaries on Linux.** macOS runners are scarce, and neither check builds
+- **Checks on Linux, in one job.** macOS runners are scarce, and none of the checks builds
   anything. swift-format is part of the Swift toolchain, so the official `swift` image has the
-  same version the Xcode toolchain does, and the boundary check is a shell script.
+  same version the Xcode toolchain does, and the boundary and strings checks are shell scripts that
+  need nothing the image lacks. Each check takes seconds, so one runner starting all three at
+  once costs less than a runner for each, and a failure in one still shows the others' results.
+- **Stale keys from the file.** Xcode marks a key stale when a build no longer finds it in the
+  code, and warns about it only in the Issue Navigator, so neither the build nor the result bundle
+  check sees it. The mark is saved in the catalog, which is committed, so reading the catalog
+  finds it without Xcode.
 - **Boundaries by search.** The model is in a package so it can be tested without the app, which
   only holds while it takes the system's services as parameters. A search of its sources is
   enough to notice a framework import or a singleton, and it runs in seconds, without a build.
