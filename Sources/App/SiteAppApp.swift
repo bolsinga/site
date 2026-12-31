@@ -20,6 +20,7 @@ extension Logger {
   fileprivate static let tips = Logger(category: "tips")
 }
 
+@main
 struct SiteAppApp: App {
   #if os(iOS)
     @UIApplicationDelegateAdaptor private var appDelegate: SiteAppDelegate

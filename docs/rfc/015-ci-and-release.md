@@ -142,7 +142,7 @@ The shared scheme `Builder` builds `Builder.app` and runs it in Debug, and runs 
 testable in Debug with `SITE_QUIET_HOST=1`, as `SiteApp`'s does.
 `Builder` syncs two folders, `Sources` and `Builder`; `SiteApp` syncs only `Sources`, so code only
 Builder uses goes in `Builder` and needs no membership exception.
-`Builder` leaves out `Sources/Intents`, SiteApp's `App` and `main.swift`, its delegates,
+`Builder` leaves out `Sources/Intents`, SiteApp's `App`, its delegates,
 `AppShortcuts.xcstrings`, `AppIntents.stringsdict`, SiteApp's `Localizable.xcstrings` and `Info.plist`, and
 has its own `Builder/App/Localizable.xcstrings`, filled from the code it builds. It has no
 entitlements file, so it has no App Intents, Handoff activity types, app group or associated

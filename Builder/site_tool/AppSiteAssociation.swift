@@ -39,10 +39,17 @@ struct AppSiteAssociation: Codable, Equatable {
     ArchivePath.artist("*"), .show("*"), .venue("*"),
   ].map { .init(path: $0.formatted(ArchivePath.FormatStyle(.urlPath))) }
 
+  /// SiteApp's bundle identifier, which the website's links open.
+  static let bundleID = "gdb.SiteApp"
+
   /// `appID` is the app's `<team>.<bundleID>`; its App Clip is `<appID>.Clip`.
   init(appID: String) {
     self.applinks = AppLinks(details: [.init(appIDs: [appID], components: Self.components)])
     self.appclips = AppClips(apps: ["\(appID).Clip"])
+  }
+
+  init(teamID: String) {
+    self.init(appID: "\(teamID).\(Self.bundleID)")
   }
 
   func json() throws -> String {

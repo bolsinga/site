@@ -19,7 +19,7 @@ files are made deterministic, and what has no tests.
 | `SiteKit/Tests/SiteUITests` | `SiteUI`, `SiteCore`, `SiteTestSupport` | navigation state, the missing path rules, tab state, paging, map fit, the sample archive, persisted state versions, `Annum` neighbours |
 | `SiteKit/Tests/SiteCoreTests` | `SiteCore`, `SiteTestSupport` | `ArchivePath`, `ArchiveCategory`, `Annum` formats, `PartialDate`, `Decade`, ranking, calendar and day of the leap year, library sorting, token and ID comparison, `Vault` statistics, first and most recent sets, `Bracket` loading and cache, Shows Today snapshot, stats and timeline, `VaultModel` and its location source, location filter and city, `SiteModel` loading, `VaultLoader`, atlas cache, category sort activities, search matching, months, weekdays, rank distribution, library sections, digest comparison, the widget snapshot publish, the saved form of a `Placemark` |
 | `Tests/SiteTests` | `SiteApp`, `SiteCore` | entity identifiers and catalog, concert search, user activities of entities, the launch mode |
-| `BuilderTests` | `Builder`, `SiteCore` | venue places, `venuemap.txt`, place suggestions, website checks, the cache age of places, the launch mode |
+| `BuilderTests` | `Builder`, `SiteCore` | venue places, `venuemap.txt`, place suggestions, website checks, the cache age of places, the apple-app-site-association file, the launch mode |
 
 `SiteCoreTests` and `SiteUITests` are test targets of the `SiteKit` package, run with
 `swift test --package-path SiteKit`. They have no host, so they start nothing from the app. The
@@ -138,7 +138,7 @@ preview of a view in the package finds it, and it is in a release build too, at 
 - `LocationManager` itself, the CoreLocation calls under `LocationSource`.
 - `ClusterMap`, and the MapKit and geocoding calls themselves (the atlas cache and the batch
   logic are tested through stand-ins).
-- `site_tool`.
+- `site_tool`'s commands; `AppSiteAssociation` has tests.
 - Tips: their rules depend on TipKit's datastore. Previews don't configure TipKit, so they show no
   tips. To see them, run the app with the launch argument
   `-com.apple.TipKit.ShowTips DaySwipeTip,LocationFilterTip`.
