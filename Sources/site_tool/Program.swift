@@ -7,11 +7,13 @@
 
 import ArgumentParser
 import Foundation
+import SiteCore
 
 struct Program: AsyncParsableCommand {
   public static let configuration = CommandConfiguration(
     commandName: "site_tool",
     abstract: "A tool for working with site data.",
+    version: Bundle.main.version,
     subcommands: [
       DumpVaultCommand.self, DumpDiaryCommand.self, DumpBracketCommand.self, NextIDCommand.self,
       AssociatedDomainsCommand.self, DumpLookupCommand.self,

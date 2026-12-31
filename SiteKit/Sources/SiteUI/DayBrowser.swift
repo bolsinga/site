@@ -7,6 +7,7 @@
 
 import SiteCore
 import SwiftUI
+import TipKit
 
 struct DayBrowser: View {
   @Environment(VaultModel.self) var model
@@ -32,6 +33,14 @@ struct DayBrowser: View {
   @State private var mapDayOfLeapYear: Int?
 
   private var displayedDayOfLeapYear: Int { mapDayOfLeapYear ?? dayOfLeapYear }
+
+  private let swipeTip = DaySwipeTip()
+
+  private var swipeTipView: some View {
+    TipView(swipeTip, arrowEdge: .bottom)
+      .padding(.horizontal)
+      .padding(.bottom, Self.pageDotsClearance)
+  }
 
   @ViewBuilder private func dayList(_ dayOfLeapYear: Int) -> some View {
     DayList(
@@ -106,14 +115,20 @@ struct DayBrowser: View {
       }
       pages
     }
+    #if !os(macOS)
+      .overlay(alignment: .bottom) { swipeTipView }
+      .onAppear { DaySwipeTip.todayAppeared.sendDonation() }
+    #endif
     .onChange(of: selection) {
       switch selection {
       case .yesterday:
         mapDayOfLeapYear = dayOfLeapYear.previousDayOfLeapYear
+        swipeTip.invalidate(reason: .actionPerformed)
       case .today:
         mapDayOfLeapYear = dayOfLeapYear
       case .tomorrow:
         mapDayOfLeapYear = dayOfLeapYear.nextDayOfLeapYear
+        swipeTip.invalidate(reason: .actionPerformed)
       }
     }
     .onChange(of: dayOfLeapYear) {

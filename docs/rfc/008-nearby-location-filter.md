@@ -1,8 +1,8 @@
 # RFC 008: The location filter: Nearby and City
 
-Status: Accepted · Updated: 2026-11-23 · Code: `SiteKit/Sources/SiteCore` (`NearbyModel`, `LocationFilter`,
+Status: Accepted · Updated: 2026-12-26 · Code: `SiteKit/Sources/SiteCore` (`NearbyModel`, `LocationFilter`,
 `CityResolver`, `VaultModel`, `NearbyDefaults`), `SiteKit/Sources/SiteCore/LocationManager.swift`,
-`SiteKit/Sources/SiteUI` (`Nearby*`, `CityFilterView`, `CityNameField`, `LocationFilterToolbarContent`)
+`SiteKit/Sources/SiteUI` (`Nearby*`, `CityFilterView`, `CityNameField`, `LocationFilterToolbarContent`, `ArchiveCategoryStack`, `Tips/LocationFilterTip`)
 
 ## Summary
 
@@ -95,6 +95,13 @@ reverse geocoding ([RFC 002](002-mapkit-geocoding.md)), so `ReverseGeocodePolicy
 
 Over a map, the message is on a card, and the progress is a capsule floated at the top, so
 neither pushes the map down.
+
+### The filter tip
+
+9. A filterable screen shows `LocationFilterTip`, an inline TipKit tip above its content, once the
+   filter control has appeared three times. A popover tip from the navigation bar isn't presented
+   on iOS, so the tip has no arrow and names the location button. Turning the filter on or off, or changing its mode, invalidates it for
+   good. TipKit's daily display frequency and datastore are [RFC 011](011-persisted-state.md)'s.
 
 ## Rationale
 

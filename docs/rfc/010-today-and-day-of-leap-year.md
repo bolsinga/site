@@ -1,9 +1,9 @@
 # RFC 010: Today and the day of the leap year
 
-Status: Accepted · Updated: 2026-11-23 · Code: `SiteKit/Sources/SiteCore/Utilities/Date+DayOfLeapYear.swift`,
+Status: Accepted · Updated: 2026-12-26 · Code: `SiteKit/Sources/SiteCore/Utilities/Date+DayOfLeapYear.swift`,
 `SiteKit/Sources/SiteCore/DayOfLeapYear+Title.swift`, `SiteKit/Sources/SiteCore/NoShowsMessage.swift`,
 `SiteKit/Sources/SiteCore/VaultModel.swift`, `SiteKit/Sources/SiteUI` (`ArchiveTabView`, `ArchiveTabState`,
-`TabSelection`, `ArchiveStateView`, `DayBrowser`, `DayList`, `DaySummary`)
+`TabSelection`, `ArchiveStateView`, `DayBrowser`, `DayList`, `DaySummary`, `Tips/DaySwipeTip`)
 
 ## Summary
 
@@ -93,6 +93,12 @@ set to the model's day when the screen appears.
     already selected changes nothing ([RFC 003](003-navigation-entry-points.md)).
 18. A category shown from elsewhere keeps the day Today was paged to. Only the request above, a
     new day, the tab tap, and the screen appearing reset it.
+
+### The swipe tip
+
+19. `DayBrowser` shows `DaySwipeTip`, a TipKit tip over the page dots, once the screen has
+    appeared twice. Paging to either neighbor invalidates it for good. TipKit's daily display
+    frequency and datastore are [RFC 011](011-persisted-state.md)'s.
 
 ## Rationale
 

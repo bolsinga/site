@@ -9,25 +9,6 @@ import CoreLocation
 import SiteCore
 import SwiftUI
 
-extension Bundle {
-  fileprivate var buildNumber: String {
-    guard let value = object(forInfoDictionaryKey: "CFBundleVersion"), let vers = value as? String
-    else { return "Unknown" }
-    return vers
-  }
-
-  fileprivate var shortVersion: String {
-    guard let value = object(forInfoDictionaryKey: "CFBundleShortVersionString"),
-      let vers = value as? String
-    else { return "Unknown" }
-    return vers
-  }
-
-  fileprivate var version: String {
-    "\(shortVersion) (\(buildNumber))"
-  }
-}
-
 public struct SettingsView: View {
   public init() {}
 

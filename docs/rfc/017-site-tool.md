@@ -1,6 +1,6 @@
 # RFC 017: The command-line tool and the diary data
 
-Status: Accepted · Updated: 2026-12-25 · Code: `Sources/site_tool` (`Program`, `*Command`,
+Status: Accepted · Updated: 2026-12-26 · Code: `Sources/site_tool` (`Program`, `*Command`,
 `RootURLArguments*`, `AppSiteAssociation`), `Sources/App/main.swift`, `Sources/DiaryData` (`Diary`, `Entry`, `Diary+URL`)
 
 ## Summary
@@ -27,7 +27,9 @@ The root URL is one argument, parsed with `URL(string:)`; a string it rejects th
 
 ## Commands
 
-`Program` is `site_tool`; `dumpVault` is the default subcommand.
+`Program` is `site_tool`; `dumpVault` is the default subcommand. `--version` prints the app's
+version and build number, `2.0.1 (23)`, from the bundle (`Bundle.version` in `SiteCore`, which
+Settings shows too).
 
 | Command | Reads | Prints |
 |---|---|---|

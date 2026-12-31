@@ -27,7 +27,10 @@ extension NSUserActivity {
       self.webpageURL = url
     }
 
-    item.updateActivity(self, url: url)
+    self.isEligibleForHandoff = true
+    self.isEligibleForSearch = true
+    self.title = item.title
+    self.addSearchableContent(description: item.searchDescription)
 
     self.requiredUserInfoKeys = [NSUserActivity.archivePathKey]
     self.addUserInfoEntries(from: [NSUserActivity.archivePathKey: identifier])

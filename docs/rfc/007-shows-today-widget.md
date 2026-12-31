@@ -1,6 +1,6 @@
 # RFC 007: The Shows Today widget and its snapshot
 
-Status: Accepted · Updated: 2026-11-22 · Code: `SiteWidgets`, `SiteKit/Sources/SiteCore/Widget`,
+Status: Accepted · Updated: 2026-12-26 · Code: `SiteWidgets`, `SiteKit/Sources/SiteCore/Widget`,
 `SiteKit/Sources/SiteCore/SiteModel+Widget.swift`, `SiteKit/Sources/SiteCore/SiteModel.swift`
 
 ## Summary
@@ -24,8 +24,8 @@ counts and shows a day is in [RFC 010](010-today-and-day-of-leap-year.md).
 
 It is built from `Vault.concerts(on:)`, the lookup the app's Today screen uses, so the widget and
 the app agree on what a day holds. The file is `Library/Application Support/shows-today.json` in
-the container of the app group `group.gdb.SiteApp`, which the app and the widget extension both
-declare in their entitlements.
+the container of the app group `group.gdb.SiteApp`, which the app, the App Clip and the widget
+extension declare in their entitlements.
 
 ### Rules
 
@@ -36,7 +36,7 @@ declare in their entitlements.
 2. `currentVersion` MUST be bumped when what is stored changes meaning or shape, which includes a
    change to `ShowDigest`. A snapshot with another version reads as no snapshot, so the widget
    waits for the app to write a new one, instead of misreading an old one.
-3. The snapshot is the app's to write and the widget's to read. Only the snapshot crosses the
+3. The snapshot is the app's and the App Clip's to write and the widget's to read. Only the snapshot crosses the
    process boundary; nothing else is shared but the app group's name.
 4. `generated` MUST be the archive's modified date and not the time of the write, so the same
    archive always gives the same bytes (rule 7).

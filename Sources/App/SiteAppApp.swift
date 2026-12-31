@@ -9,10 +9,16 @@ import AppIntents
 import SiteCore
 import SiteUI
 import SwiftUI
+import TipKit
+import os
 
 #if !os(tvOS)
   import WidgetKit
 #endif
+
+extension Logger {
+  fileprivate static let tips = Logger(category: "tips")
+}
 
 struct SiteAppApp: App {
   #if os(iOS)
@@ -22,8 +28,7 @@ struct SiteAppApp: App {
   private let launchMode = LaunchMode()
 
   init() {
-    let urlString =
-      URL.archiveRoot?.appendingPathComponent("json/shows.json").absoluteString ?? ""
+    let urlString = URL.archiveShows
     // Intents can run before there is a scene to load the archive, so they get it from this.
     let model = SiteModel(urlString: urlString)
     _model = State(initialValue: model)
@@ -42,6 +47,12 @@ struct SiteAppApp: App {
     #endif
 
     SiteShortcuts.updateAppShortcutParameters()
+
+    do {
+      try Tips.configure([.displayFrequency(.daily)])
+    } catch {
+      Logger.tips.error("configure: \(error, privacy: .public)")
+    }
   }
 
   var body: some Scene {

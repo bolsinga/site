@@ -1,9 +1,9 @@
 # RFC 015: Continuous integration and release
 
-Status: Accepted · Updated: 2026-12-25 · Code: `.github/workflows/main.yml`,
-`.github/workflows/release.yml`, `.github/actions/setup-xcode/action.yml`, `.github/actions/check-format/action.yml`, `.github/actions/check-boundaries`, `.github/dependabot.yml`, `Config.xcconfig`,
+Status: Accepted · Updated: 2026-12-26 · Code: `.github/workflows/main.yml`,
+`.github/workflows/release.yml`, `.github/actions/setup-xcode/action.yml`, `.github/actions/check-format/action.yml`, `.github/actions/check-boundaries`, `.github/dependabot.yml`, `Config.xcconfig`, `scripts/bump-version.sh`,
 `.github/workflows/retry.yml`, `.github/scripts/check-result-bundle.sh`, `SiteApp.xcodeproj` (scheme `SiteApp`, build settings), `Sources/App/SiteApp.entitlements`,
-`SiteWidgets/SiteWidgetsExtension.entitlements`
+`SiteWidgets/SiteWidgetsExtension.entitlements`, `Clip/Clip.entitlements`
 
 ## Summary
 
@@ -32,7 +32,7 @@ Each workflow has three jobs. `build` is the steps below, on one macOS runner. `
 container and is one step, the local action `.github/actions/check-format`, so both workflows
 share it. It prints the `swift format` version, marks the checkout as a safe directory for git,
 then runs
-`swift format format --in-place --recursive Sources SiteKit/Sources SiteKit/Tests SiteKit/Package.swift Tests SiteWidgets`, and
+`swift format format --in-place --recursive Sources SiteKit/Sources SiteKit/Tests SiteKit/Package.swift Tests SiteWidgets Clip`, and
 fails if that changes any file (`git diff --exit-code`), printing the change and the command that
 fixes it. It then runs `swift format lint --strict --recursive` over the same directories,
 which fails on any warning. The directories are its `paths` input. `boundaries` is one step too, the local action
@@ -100,8 +100,8 @@ writes nothing else, and it doesn't check out the code of the run.
 
 A release is made at the desk. Nothing about it is automated:
 
-1. The versions are bumped at the desk: `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION`, by
-   hand ([#1785](https://github.com/bolsinga/site/issues/1785) would automate it).
+1. The versions are bumped at the desk with `scripts/bump-version.sh` (see Versions and signing),
+   and the change is committed.
 2. The signed app is built at the desk, with the team id in the git-ignored
    `DevelopmentTeam.xcconfig`, and distributed from there ([#1786](https://github.com/bolsinga/site/issues/1786)
    would build and sign it in CI).
@@ -123,6 +123,7 @@ upload. No step reads a repository secret or an input; the only credential-shape
 |---|---|---|
 | `SiteApp` | application | macOS, iOS, tvOS (`appletvos`, `iphoneos`, simulators, `macosx`) |
 | `SiteWidgetsExtension` | app extension | iOS and macOS only, no tvOS |
+| `Clip` | App Clip, embedded in `SiteApp` on iOS only | iOS |
 | `Tests` | unit-test bundle | the same as `SiteApp`, its host; run by the scheme's `Tests.xctest` testable |
 
 The shared scheme `SiteApp` builds `SiteApp.app` for testing and runs the `Tests` testable in
@@ -135,18 +136,22 @@ of its own work ([RFC 016](016-testing.md)).
 
 | Setting | Value | Where |
 |---|---|---|
-| `MARKETING_VERSION` | `2.0.1` | `SiteApp` and `SiteWidgetsExtension`, Debug and Release |
-| `CURRENT_PROJECT_VERSION` | `23` | the same four configurations |
+| `MARKETING_VERSION` | `2.0.1` | `Config.xcconfig`, for `SiteApp`, `SiteWidgetsExtension` and `Clip`, Debug and Release |
+| `CURRENT_PROJECT_VERSION` | `23` | `Config.xcconfig`, for the same six configurations |
 | `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | `1.0`, `1` | `Tests` |
 | Deployment targets | `27.3` for macOS, iOS and tvOS, and in `SiteKit/Package.swift` | project level |
-| Bundle ids | `gdb.SiteApp`, `gdb.SiteApp.SiteWidgets`, `gdb.Tests` | per target |
-| App group | `group.gdb.SiteApp` | app and widget entitlements |
-| Associated domains | `applinks:www.bolsinga.com`, `appclips:www.bolsinga.com` | app entitlements only |
+| Bundle ids | `gdb.SiteApp`, `gdb.SiteApp.SiteWidgets`, `gdb.SiteApp.Clip`, `gdb.Tests` | per target |
+| App group | `group.gdb.SiteApp` | app, widget and App Clip entitlements |
+| Associated domains | `applinks:www.bolsinga.com`, `appclips:www.bolsinga.com` | app entitlements; the App Clip has `appclips:www.bolsinga.com` |
 | `DEVELOPMENT_TEAM` | `$(inherited)`, from `Config.xcconfig` | project |
 
-Versions are literal numbers in `project.pbxproj`, edited by hand in a commit. No workflow, script
-or build phase sets or increments them. `Tests` keeps `1.0` and `1`, as its bundle isn't
-distributed. `Config.xcconfig` includes `DevelopmentTeam.xcconfig` with
+`Config.xcconfig` is the base configuration of every target, and holds the versions once. `SiteApp`,
+`SiteWidgetsExtension` and `Clip` don't set them in `project.pbxproj`, so they take the file's.
+`Tests` keeps `1.0` and `1` in the project, which override the file, as its bundle isn't
+distributed. `scripts/bump-version.sh <marketing-version>` sets `MARKETING_VERSION` and adds one to
+`CURRENT_PROJECT_VERSION`. It refuses a marketing version lower than the current one, and refuses
+to run while `project.pbxproj` sets another version, which would override the file. No workflow or
+build phase sets the versions. `Config.xcconfig` includes `DevelopmentTeam.xcconfig` with
 `#include?`, so the file is optional. It is git-ignored, so CI builds without a team, and a local
 build with that file signs with the developer's team.
 
@@ -165,10 +170,12 @@ build with that file signs with the developer's team.
    `boundaries` jobs MUST NOT need Xcode, so they run on Linux.
 4. `main.yml` and `release.yml` MUST keep running the same steps, so a release is never built
    with different checks than the commit it was merged with.
-5. The app, the widget and the app group id MUST match across `project.pbxproj` and both
-   entitlements files. The widget reads the app's snapshot through that group ([RFC 007](007-shows-today-widget.md)).
-6. `SiteApp` and `SiteWidgetsExtension` MUST share `MARKETING_VERSION` and
-   `CURRENT_PROJECT_VERSION` in every configuration. A version change edits all four.
+5. The app, the widget, the App Clip and the app group id MUST match across `project.pbxproj` and the
+   three entitlements files. The widget reads the app's snapshot through that group ([RFC 007](007-shows-today-widget.md)).
+6. `SiteApp`, `SiteWidgetsExtension` and `Clip` MUST share `MARKETING_VERSION` and
+   `CURRENT_PROJECT_VERSION` in every configuration, by taking them from `Config.xcconfig`. They
+   MUST NOT set them in `project.pbxproj`. A version change is made with `scripts/bump-version.sh`,
+   and every bump adds one to the build number.
 7. A change MUST NOT put a team id, certificate or token in a tracked file. The team id belongs in
    the git-ignored `DevelopmentTeam.xcconfig`.
 8. Code MUST be `swift-format` clean (default configuration): the `format` job fails a change
@@ -226,12 +233,12 @@ build with that file signs with the developer's team.
 - **Boundaries by search.** The model is in a package so it can be tested without the app, which
   only holds while it takes the system's services as parameters. A search of its sources is
   enough to notice a framework import or a singleton, and it runs in seconds, without a build.
-- **Hand-edited versions.** The numbers are in one file per target and change in a commit, made at
-  the desk where the release is built.
+- **Versions in one file, bumped at the desk.** One place for the numbers means the targets can't
+  drift apart. The release is built at the desk, so the bump is a local script whose change is
+  committed like any other, and the build number always moves with it.
 
 ## Open questions
 
-- **Automated version bump.** The versions are bumped by hand. See [#1785](https://github.com/bolsinga/site/issues/1785).
 - **Signed builds from CI.** Signed builds are made locally, and CI has no secrets. See [#1786](https://github.com/bolsinga/site/issues/1786).
 - **Test coverage.** The tests don't run on iOS or tvOS in CI, and no test plan is used, as one test target in one environment gains nothing from it.
 - **Lint.** The findings that are marked `swift-format-ignore` are each to be fixed or kept with a

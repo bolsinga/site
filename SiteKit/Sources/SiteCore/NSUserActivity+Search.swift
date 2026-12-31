@@ -9,7 +9,7 @@ import CoreSpotlight
 import Foundation
 
 extension NSUserActivity {
-  public func addSearchableContent(description: String) {
+  package func addSearchableContent(description: String) {
     #if !os(tvOS)
       let attributes = CSSearchableItemAttributeSet(contentType: .content)
       attributes.contentDescription = description

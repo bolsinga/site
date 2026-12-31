@@ -7,6 +7,7 @@
 
 import SiteCore
 import SwiftUI
+import TipKit
 
 extension LocationAuthorization {
   fileprivate func menuSystemImage(_ filter: LocationFilter, mode: LocationFilter) -> String {
@@ -29,6 +30,7 @@ struct LocationFilterToolbarContent: ToolbarContent {
   let placement: ToolbarItemPlacement
   @Environment(NearbyModel.self) var nearbyModel
   let editSettingsAction: @MainActor () -> Void
+  private let tip = LocationFilterTip()
 
   internal init(
     locationAuthorization: LocationAuthorization,
@@ -81,6 +83,9 @@ struct LocationFilterToolbarContent: ToolbarContent {
       }
       // macOS keeps the menu it first built, so a new mode rebuilds it to move the checkmark.
       .id(nearbyModel.mode)
+      .onAppear { LocationFilterTip.filterableAppeared.sendDonation() }
+      .onChange(of: nearbyModel.isOn) { tip.invalidate(reason: .actionPerformed) }
+      .onChange(of: nearbyModel.mode) { tip.invalidate(reason: .actionPerformed) }
       .accessibilityValue(
         nearbyModel.isOn
           ? String(localized: "On", bundle: #bundle) : String(localized: "Off", bundle: #bundle))
