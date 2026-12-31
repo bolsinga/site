@@ -94,7 +94,8 @@ job that has waited 15 minutes for one, a time that can't be changed, and the ru
 (`retry.yml`) runs after each run of the two workflows above. If every job that did not pass is a
 macOS job that was cancelled before its first step, it runs those jobs again, up to 3 times, and
 keeps the results of the others. It leaves alone a run with any other failure, and a run that
-somebody cancels.
+somebody cancels. Each of its runs is named for the run's title and branch, and its summary links
+the pull request, the commit and the attempt it looked at, and says whether it ran the jobs again.
 
 GitHub uses the `retry.yml` on `main`, whatever branch the run was for, and finds the two workflows
 by `name`, so renaming one is a change to `retry.yml` too. Its token can run jobs again and
