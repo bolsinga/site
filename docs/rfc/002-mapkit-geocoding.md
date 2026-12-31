@@ -1,7 +1,7 @@
 # RFC 002: MapKit geocoding, identifiers and caching
 
 Status: Accepted · Updated: 2026-11-22 · Code: `SiteKit/Sources/SiteCore` (`Atlas`, `AtlasCache`,
-`Throttle`, `MapItemLookup`, `Placemark`), `Sources/Site/VenuePlaces`
+`Throttle`, `MapItemLookup`, `Placemark`), `Builder/VenuePlaces`
 
 ## Summary
 

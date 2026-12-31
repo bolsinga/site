@@ -5,7 +5,7 @@
 //  Created by Greg Bolsinga on 9/25/23.
 //
 
-// SiteApp, SiteWidgetsExtension and Clip take their versions from here; set them with scripts/bump-version.sh.
+// SiteApp, SiteWidgetsExtension, Clip and Builder take their versions from here; set them with scripts/bump-version.sh.
 MARKETING_VERSION = 2.0.1
 CURRENT_PROJECT_VERSION = 23
 

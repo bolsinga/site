@@ -4,16 +4,6 @@
     "%@" : {
 
     },
-    "%@ of %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ of %2$lld"
-          }
-        }
-      }
-    },
     "%@, %@" : {
       "comment" : "headlinerAndVenue.no.venue",
       "localizations" : {
@@ -24,28 +14,6 @@
           }
         }
       }
-    },
-    "%lld of %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld of %2$lld"
-          }
-        }
-      }
-    },
-    "%lld Venues" : {
-
-    },
-    "Accepted" : {
-
-    },
-    "Address Differs from Maps" : {
-
-    },
-    "Archive" : {
-
     },
     "artist" : {
 
@@ -65,31 +33,10 @@
     "Bands" : {
 
     },
-    "Cancel" : {
-
-    },
     "Category" : {
 
     },
-    "Check Again" : {
-
-    },
-    "Checking Websites" : {
-
-    },
-    "Checks are still running, so more may match soon." : {
-
-    },
-    "Choose a Venue" : {
-
-    },
-    "Choose the filter again in the filter menu to turn it off." : {
-
-    },
     "City" : {
-
-    },
-    "Clear" : {
 
     },
     "club" : {
@@ -119,12 +66,6 @@
     "Concerts Today" : {
 
     },
-    "Count" : {
-
-    },
-    "Criteria" : {
-
-    },
     "Date" : {
 
     },
@@ -132,27 +73,6 @@
 
     },
     "Discover" : {
-
-    },
-    "Dismiss" : {
-
-    },
-    "Doesn't load: %@" : {
-
-    },
-    "Don't Save" : {
-
-    },
-    "Done" : {
-
-    },
-    "Filter" : {
-
-    },
-    "Find Places" : {
-
-    },
-    "First" : {
 
     },
     "Found %lld concerts." : {
@@ -181,61 +101,10 @@
     "Found 1 concert." : {
 
     },
-    "Geocoded" : {
-
-    },
-    "Geocoding Venues" : {
-
-    },
-    "Goes to another site: %@" : {
-
-    },
-    "Headliners" : {
-
-    },
-    "Identifier Changed" : {
-
-    },
-    "Last" : {
-
-    },
-    "Likely match" : {
-
-    },
     "Lists the concerts in the archive of shows attended that were on today's month and day, in any year." : {
 
     },
     "Lists the concerts in the archive of shows attended, by an artist, at a venue, in a city or on a date. A parameter left out doesn't narrow the list." : {
-
-    },
-    "Loads" : {
-
-    },
-    "Maps" : {
-
-    },
-    "Maps can't find this place; it may have closed." : {
-
-    },
-    "Maps couldn't find this place." : {
-
-    },
-    "Maps has a different website: %@" : {
-
-    },
-    "Maps has a website: %@" : {
-
-    },
-    "Maps has the same website" : {
-
-    },
-    "Maps now knows this place by another identifier." : {
-
-    },
-    "Matches Maps" : {
-
-    },
-    "Modified" : {
 
     },
     "Month" : {
@@ -247,56 +116,10 @@
     "Name Or Related Names" : {
 
     },
-    "New Pin" : {
-
-    },
     "Next" : {
 
     },
     "No concerts found." : {
-
-    },
-    "No MapKit Identifier" : {
-
-    },
-    "No Place" : {
-
-    },
-    "No places found." : {
-
-    },
-    "No street" : {
-
-    },
-    "No Street (City Center)" : {
-
-    },
-    "No street, so the city center" : {
-
-    },
-    "No Venues" : {
-
-    },
-    "No venues match “%@” and “%@”." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "No venues match “%1$@” and “%2$@”."
-          }
-        }
-      }
-    },
-    "No venues match “%@”." : {
-
-    },
-    "No website" : {
-
-    },
-    "No Website" : {
-
-    },
-    "Not compared with Maps yet" : {
 
     },
     "Open ${target}" : {
@@ -309,9 +132,6 @@
 
     },
     "Open Concert" : {
-
-    },
-    "Open in Safari" : {
 
     },
     "Open Venue" : {
@@ -329,9 +149,6 @@
     "Opens an artist's page in the app, with their concerts." : {
 
     },
-    "Other Website" : {
-
-    },
     "Page" : {
 
     },
@@ -345,74 +162,13 @@
         }
       }
     },
-    "Page Title" : {
-
-    },
     "performer" : {
 
     },
     "Performers" : {
 
     },
-    "Pick" : {
-
-    },
-    "Picked" : {
-
-    },
-    "Pin: %lf, %lf" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Pin: %1$lf, %2$lf"
-          }
-        }
-      }
-    },
-    "Place a Pin" : {
-
-    },
-    "Place Card" : {
-
-    },
-    "Place Changed or Gone" : {
-
-    },
-    "Place Gone" : {
-
-    },
-    "Place Not Found" : {
-
-    },
-    "Places in Maps" : {
-
-    },
-    "Preview" : {
-
-    },
     "Previous" : {
-
-    },
-    "Redirects to %@" : {
-
-    },
-    "Run Checks Again" : {
-
-    },
-    "Same address" : {
-
-    },
-    "Save" : {
-
-    },
-    "Save As…" : {
-
-    },
-    "Save Changes?" : {
-
-    },
-    "Search Again" : {
 
     },
     "Search for Artists from Concerts based on complex criteria." : {
@@ -422,9 +178,6 @@
 
     },
     "Search for Venues from Concerts based on complex criteria." : {
-
-    },
-    "Shares a Location" : {
 
     },
     "show" : {
@@ -463,22 +216,7 @@
     "State" : {
 
     },
-    "Status" : {
-
-    },
-    "Strong match" : {
-
-    },
     "Suggested" : {
-
-    },
-    "Suggested Place" : {
-
-    },
-    "Suggesting Places" : {
-
-    },
-    "Switch to Current Identifier" : {
 
     },
     "The artist to open." : {
@@ -487,28 +225,13 @@
     "The artist who played the concerts." : {
 
     },
-    "The batch stopped: %@" : {
-
-    },
     "The city and state where the concerts were." : {
 
     },
     "The concert to open." : {
 
     },
-    "The domain is parked or for sale: %@" : {
-
-    },
     "The exact day of the concerts, with its year." : {
-
-    },
-    "The page doesn't mention “%@”" : {
-
-    },
-    "The picked place can't be found: %@" : {
-
-    },
-    "The saved picks can't be read, so changes aren't saved: %@" : {
 
     },
     "The section to open." : {
@@ -520,58 +243,13 @@
     "The venue where the concerts were." : {
 
     },
-    "There are changes that haven't been saved to venuemap.txt." : {
-
-    },
-    "There are changes that haven't been saved to venuemap.txt. Cancel, then choose File > Save." : {
-
-    },
     "Today" : {
-
-    },
-    "Undo Accepted Address" : {
 
     },
     "Unknown Date" : {
 
     },
-    "Unnamed Place" : {
-
-    },
-    "Unpicked" : {
-
-    },
-    "Unpicked, so the archive's" : {
-
-    },
-    "Unpicked, so the archive's: %@" : {
-
-    },
     "URL" : {
-
-    },
-    "Use" : {
-
-    },
-    "Use Maps' Address" : {
-
-    },
-    "Use Pin" : {
-
-    },
-    "Use Suggestion" : {
-
-    },
-    "Use This Place" : {
-
-    },
-    "Use This Website" : {
-
-    },
-    "Uses http, so its https version was checked" : {
-
-    },
-    "Vague address" : {
 
     },
     "venue" : {
@@ -583,54 +261,8 @@
     "Venue Count" : {
 
     },
-    "Venue Places" : {
-
-    },
-    "Venue Places Unavailable" : {
-
-    },
-    "venuemap.txt" : {
-
-    },
-    "venuemap.txt can't be written: %@" : {
-
-    },
     "Venues" : {
 
-    },
-    "Verified" : {
-
-    },
-    "Verified in Maps" : {
-
-    },
-    "Verifying Picks" : {
-
-    },
-    "Weak match" : {
-
-    },
-    "Website" : {
-
-    },
-    "Website Needs a Look" : {
-
-    },
-    "Websites" : {
-
-    },
-    "Where it ends up" : {
-
-    },
-    "Wrote %lld venues to %@." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Wrote %1$lld venues to %2$@."
-          }
-        }
-      }
     },
     "Year" : {
 

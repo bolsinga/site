@@ -1,0 +1,377 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld Venues" : {
+
+    },
+    "Accepted" : {
+
+    },
+    "Address Differs from Maps" : {
+
+    },
+    "Archive" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Check Again" : {
+
+    },
+    "Checking Websites" : {
+
+    },
+    "Checks are still running, so more may match soon." : {
+
+    },
+    "Choose a Venue" : {
+
+    },
+    "Choose the filter again in the filter menu to turn it off." : {
+
+    },
+    "Clear" : {
+
+    },
+    "Count" : {
+
+    },
+    "Criteria" : {
+
+    },
+    "Dismiss" : {
+
+    },
+    "Doesn't load: %@" : {
+
+    },
+    "Don't Save" : {
+
+    },
+    "Done" : {
+
+    },
+    "Filter" : {
+
+    },
+    "Find Places" : {
+
+    },
+    "First" : {
+
+    },
+    "Geocoded" : {
+
+    },
+    "Geocoding Venues" : {
+
+    },
+    "Goes to another site: %@" : {
+
+    },
+    "Headliners" : {
+
+    },
+    "Identifier Changed" : {
+
+    },
+    "Last" : {
+
+    },
+    "Likely match" : {
+
+    },
+    "Loads" : {
+
+    },
+    "Maps" : {
+
+    },
+    "Maps can't find this place; it may have closed." : {
+
+    },
+    "Maps couldn't find this place." : {
+
+    },
+    "Maps has a different website: %@" : {
+
+    },
+    "Maps has a website: %@" : {
+
+    },
+    "Maps has the same website" : {
+
+    },
+    "Maps now knows this place by another identifier." : {
+
+    },
+    "Matches Maps" : {
+
+    },
+    "Modified" : {
+
+    },
+    "New Pin" : {
+
+    },
+    "No MapKit Identifier" : {
+
+    },
+    "No Place" : {
+
+    },
+    "No places found." : {
+
+    },
+    "No street" : {
+
+    },
+    "No Street (City Center)" : {
+
+    },
+    "No street, so the city center" : {
+
+    },
+    "No Venues" : {
+
+    },
+    "No venues match “%@” and “%@”." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "No venues match “%1$@” and “%2$@”."
+          }
+        }
+      }
+    },
+    "No venues match “%@”." : {
+
+    },
+    "No website" : {
+
+    },
+    "No Website" : {
+
+    },
+    "Not compared with Maps yet" : {
+
+    },
+    "Open in Safari" : {
+
+    },
+    "Other Website" : {
+
+    },
+    "Page Title" : {
+
+    },
+    "Pick" : {
+
+    },
+    "Picked" : {
+
+    },
+    "Pin: %lf, %lf" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Pin: %1$lf, %2$lf"
+          }
+        }
+      }
+    },
+    "Place a Pin" : {
+
+    },
+    "Place Card" : {
+
+    },
+    "Place Changed or Gone" : {
+
+    },
+    "Place Gone" : {
+
+    },
+    "Place Not Found" : {
+
+    },
+    "Places in Maps" : {
+
+    },
+    "Preview" : {
+
+    },
+    "Redirects to %@" : {
+
+    },
+    "Run Checks Again" : {
+
+    },
+    "Same address" : {
+
+    },
+    "Save" : {
+
+    },
+    "Save As…" : {
+
+    },
+    "Save Changes?" : {
+
+    },
+    "Search Again" : {
+
+    },
+    "Shares a Location" : {
+
+    },
+    "Shows" : {
+
+    },
+    "Status" : {
+
+    },
+    "Strong match" : {
+
+    },
+    "Suggested" : {
+
+    },
+    "Suggested Place" : {
+
+    },
+    "Suggesting Places" : {
+
+    },
+    "Switch to Current Identifier" : {
+
+    },
+    "The batch stopped: %@" : {
+
+    },
+    "The domain is parked or for sale: %@" : {
+
+    },
+    "The page doesn't mention “%@”" : {
+
+    },
+    "The picked place can't be found: %@" : {
+
+    },
+    "The saved picks can't be read, so changes aren't saved: %@" : {
+
+    },
+    "There are changes that haven't been saved to venuemap.txt." : {
+
+    },
+    "There are changes that haven't been saved to venuemap.txt. Cancel, then choose File > Save." : {
+
+    },
+    "Undo Accepted Address" : {
+
+    },
+    "Unnamed Place" : {
+
+    },
+    "Unpicked" : {
+
+    },
+    "Unpicked, so the archive's" : {
+
+    },
+    "Unpicked, so the archive's: %@" : {
+
+    },
+    "Use" : {
+
+    },
+    "Use Maps' Address" : {
+
+    },
+    "Use Pin" : {
+
+    },
+    "Use Suggestion" : {
+
+    },
+    "Use This Place" : {
+
+    },
+    "Use This Website" : {
+
+    },
+    "Uses http, so its https version was checked" : {
+
+    },
+    "Vague address" : {
+
+    },
+    "Venue Places" : {
+
+    },
+    "venuemap.txt" : {
+
+    },
+    "venuemap.txt can't be written: %@" : {
+
+    },
+    "Verified" : {
+
+    },
+    "Verified in Maps" : {
+
+    },
+    "Verifying Picks" : {
+
+    },
+    "Weak match" : {
+
+    },
+    "Website" : {
+
+    },
+    "Website Needs a Look" : {
+
+    },
+    "Websites" : {
+
+    },
+    "Where it ends up" : {
+
+    },
+    "Wrote %lld venues to %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Wrote %1$lld venues to %2$@."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

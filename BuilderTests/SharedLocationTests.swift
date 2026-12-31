@@ -8,7 +8,7 @@
 import CoreLocation
 import Testing
 
-@testable import SiteApp
+@testable import Builder
 @testable import SiteCore
 
 struct SharedLocationTests {

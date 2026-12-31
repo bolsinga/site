@@ -1,6 +1,6 @@
 # RFC 011: Persisted state
 
-Status: Accepted · Updated: 2026-12-26 · Code: `SiteKit/Sources/SiteUI/ArchiveStateView.swift`,
+Status: Accepted · Updated: 2026-12-31 · Code: `SiteKit/Sources/SiteUI/ArchiveStateView.swift`,
 `SiteKit/Sources/SiteUI/SiteView.swift`, `SiteKit/Sources/SiteCore/Utilities/FileManager+CacheCodable.swift`,
 `SiteKit/Sources/SiteCore/MusicData/Bracket.swift`, `SiteKit/Sources/SiteCore/Widget`,
 `SiteKit/Sources/SiteCore/AtlasCache.swift`, `Sources/Intents/Vault+Spotlight.swift`,
@@ -39,7 +39,7 @@ archive or the network can't give back, apart from the person's own choices.
 |---|---|---|---|---|
 | `bracket-<n>.json` (`bracket.json` for 1), which holds the archive's date | Caches | `Bracket.save`, after a download | `bracketCacheVersion`, 5 | cache failure: download ([RFC 005](005-music-loading.md), [006](006-precomputed-music-data.md)) |
 | `atlas-<n>.json` (`atlas.json` for 1) | Caches | `AtlasCache`, on each geocode | `atlasCacheVersion`, 1, with a save deleting the older files; six-month expiry per entry ([RFC 002](002-mapkit-geocoding.md)) | logged, starts empty; the next geocode saves a new file |
-| `venue-checks.json`, `venue-suggestions.json`, `venue-web-checks.json` | Caches | Venue Places `PickStore` (Debug, macOS) | `CacheAge.maximum` ([RFC 001](001-venue-places.md)) | left alone, not overwritten; Venue Places shows an error |
+| `venue-checks.json`, `venue-suggestions.json`, `venue-web-checks.json` | Caches | Venue Places `PickStore` (Builder) | `CacheAge.maximum` ([RFC 001](001-venue-places.md)) | left alone, not overwritten; Venue Places shows an error |
 | `shows-today.json` | app group `group.gdb.SiteApp`, `Library/Application Support` | `ShowsTodaySnapshot.write` | `currentVersion`, 2 | no snapshot ([RFC 007](007-shows-today-widget.md)) |
 
 ### Elsewhere
@@ -95,7 +95,7 @@ archive or the network can't give back, apart from the person's own choices.
 ## Not yet
 
 - **No version on the Venue Places caches.** `venue-checks.json`, `venue-suggestions.json` and
-  `venue-web-checks.json` are written by a Debug, macOS tool that is short-term, and age out by
+  `venue-web-checks.json` are written by a Builder tool that is short-term, and age out by
   `CacheAge.maximum`. A change to what they hold is handled by removing them
   (`PickStore.removeAll()`), not by a version.
 

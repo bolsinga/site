@@ -1,13 +1,13 @@
 # RFC 016: Testing
 
-Status: Accepted · Updated: 2026-12-31 · Code: `Tests/SiteTests`, `Sources/App/LaunchMode.swift`, `SiteKit/Tests/SiteCoreTests`, `SiteKit/Sources/SiteUI` (`VaultPreviewModifier`, `NearbyPreviewModifer`), `SiteKit/Sources/SiteUI/sample-shows.json`,
+Status: Accepted · Updated: 2026-12-31 · Code: `Tests/SiteTests`, `BuilderTests`, `Sources/App/LaunchMode.swift`, `SiteKit/Tests/SiteCoreTests`, `SiteKit/Sources/SiteUI` (`VaultPreviewModifier`, `NearbyPreviewModifer`), `SiteKit/Sources/SiteUI/sample-shows.json`,
 `.github/workflows/main.yml`
 
 ## Summary
 
 The tests are unit tests of the data model, the navigation state and the pure policies, written
-with the Testing framework. They run in three places: the app-hosted `Tests` target, through the
-`SiteApp` scheme, and the `SiteCoreTests` and `SiteUITests` of the `SiteKit` package, which need no host. There
+with the Testing framework. They run in four places: the app-hosted `Tests` target, through the
+`SiteApp` scheme, the Builder-hosted `BuilderTests` target, through the `Builder` scheme, and the `SiteCoreTests` and `SiteUITests` of the `SiteKit` package, which need no host. There
 are no UI tests. SwiftUI previews are the way views are checked, and they have their own fixtures.
 This RFC says how the tests are laid out, how a `Vault` is made for them, how time, location and
 files are made deterministic, and what has no tests.
@@ -18,13 +18,15 @@ files are made deterministic, and what has no tests.
 |---|---|---|
 | `SiteKit/Tests/SiteUITests` | `SiteUI`, `SiteCore`, `SiteTestSupport` | navigation state, the missing path rules, tab state, paging, map fit, the sample archive, persisted state versions, `Annum` neighbours |
 | `SiteKit/Tests/SiteCoreTests` | `SiteCore`, `SiteTestSupport` | `ArchivePath`, `ArchiveCategory`, `Annum` formats, `PartialDate`, `Decade`, ranking, calendar and day of the leap year, library sorting, token and ID comparison, `Vault` statistics, first and most recent sets, `Bracket` loading and cache, Shows Today snapshot, stats and timeline, `VaultModel` and its location source, location filter and city, `SiteModel` loading, `VaultLoader`, atlas cache, category sort activities, search matching, months, weekdays, rank distribution, library sections, digest comparison, the widget snapshot publish, the saved form of a `Placemark` |
-| `Tests/SiteTests` | `SiteApp`, `SiteCore` | entity identifiers and catalog, concert search, user activities of entities, venue places, the cache age of places |
+| `Tests/SiteTests` | `SiteApp`, `SiteCore` | entity identifiers and catalog, concert search, user activities of entities, the launch mode |
+| `BuilderTests` | `Builder`, `SiteCore` | venue places, `venuemap.txt`, place suggestions, website checks, the cache age of places, the launch mode |
 
 `SiteCoreTests` and `SiteUITests` are test targets of the `SiteKit` package, run with
 `swift test --package-path SiteKit`. They have no host, so they start nothing from the app. The
-rest run as the one `Tests` target of `SiteApp.xcodeproj`, hosted by the app (`TEST_HOST`). A test
-that imports nothing from `SiteApp` belongs in a package target. `SiteTestSupport` is a target of
-`SiteKit` that holds `InMemoryCache`, for the package tests. `Tests` compiles that one file itself,
+rest run as the `Tests` target of `SiteApp.xcodeproj`, hosted by the app (`TEST_HOST`), or, for
+code only Builder builds, the `BuilderTests` target, hosted by Builder. A test
+that imports nothing from `SiteApp` or `Builder` belongs in a package target. `SiteTestSupport` is a target of
+`SiteKit` that holds `InMemoryCache`, for the package tests. `BuilderTests` compiles that one file itself,
 and doesn't link the target, so there is no second copy of `SiteCore` in the test bundle. `Tests`
 and the packages turn on `MemberImportVisibility`, as the app does, so a test file imports a module
 only when it uses something that module declares; an
@@ -36,7 +38,8 @@ import it doesn't need is how a test that could run without the app is spotted.
    No file uses XCTest.
 2. A suite is a `struct` named for what it covers, in `<Subject>Tests.swift`. `@Suite` is not
    used. A suite that touches main-actor types is marked `@MainActor`.
-3. Tests import their subjects with `@testable import SiteCore` or `@testable import SiteApp`.
+3. Tests import their subjects with `@testable import SiteCore`, `@testable import SiteApp` or
+   `@testable import Builder`.
 4. A test that runs one case over many inputs SHOULD use `@Test(arguments:)`, with
    `ArchiveCategory.allCases` for each category. A display name is optional; the
    navigation tests give one, most tests don't.
@@ -105,12 +108,13 @@ preview of a view in the package finds it, and it is in a release build too, at 
 
 ## Running
 
-- `xcodebuild test` runs the `SiteApp` scheme on `platform=macOS`, and `swift test --package-path
+- `xcodebuild test` runs the `SiteApp` and `Builder` schemes on `platform=macOS`, and `swift test --package-path
   SiteKit` runs the package tests. The iOS and tvOS simulator
   destinations only build; no test runs there, as a simulator costs minutes in CI for seconds of
   tests ([RFC 015](015-ci-and-release.md)). This matches CLAUDE.md.
 - Nothing runs on a physical device. Locally, tests run on My Mac or a simulator.
-- `Tests` supports every platform its host `SiteApp` does. A test bundle that left one out would
+- `Tests` supports every platform its host `SiteApp` does, and `BuilderTests` every platform
+  `Builder` does. A test bundle that left one out would
   be built for another platform when testing on it, and its asset catalogs thinned for the wrong
   device. A test of something a platform lacks, such as Spotlight attributes on tvOS, expects its
   absence there.
@@ -121,6 +125,9 @@ preview of a view in the package finds it, and it is in a release build too, at 
   the day-change monitoring and the batch geocode. No test depends on any of them. The mode is a setting
   the scheme gives, and the app doesn't look for a test run; `LaunchModeTests` fails if the scheme
   loses the setting.
+- `BuilderTests` is hosted by Builder in the same quiet mode: scheme `Builder`'s test action sets
+  `SITE_QUIET_HOST=1`, and `SiteBuilder` then shows an empty scene and skips TipKit and so the
+  archive load. `BuilderLaunchModeTests` fails if that scheme loses the setting.
 
 ## Not yet covered
 

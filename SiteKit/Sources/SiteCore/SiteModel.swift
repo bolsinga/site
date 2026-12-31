@@ -57,6 +57,8 @@ extension Logger {
       @Sendable (ShowsTodaySnapshot) throws -> Bool = {
         try $0.write()
       }
+    /// Off in an app without the app group, which has no widget to publish to.
+    @ObservationIgnored public var publishesWidgetSnapshot = true
     @ObservationIgnored public var reloadWidgetTimelines: @MainActor @Sendable () -> Void = {}
     @ObservationIgnored public var indexSpotlight: @Sendable (Vault) async -> Void = { _ in }
   #endif
@@ -108,7 +110,7 @@ extension Logger {
       vaultModel = makeVaultModel(vault, reason.executeAsynchronousTasks)
 
       #if !os(tvOS)
-        if reason.executeAsynchronousTasks {
+        if reason.executeAsynchronousTasks, publishesWidgetSnapshot {
           publishWidgetSnapshot(vault)
         }
       #endif
