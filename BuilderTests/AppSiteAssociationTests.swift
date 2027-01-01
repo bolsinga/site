@@ -9,7 +9,7 @@
   import Foundation
   import Testing
 
-  @testable import SiteApp
+  @testable import Builder
 
   struct AppSiteAssociationTests {
     private let association = AppSiteAssociation(appID: "TEAM.gdb.SiteApp")
@@ -34,6 +34,10 @@
     @Test func appClipsAreTheAppIDWithClip() throws {
       let appclips = try #require(try object(association)["appclips"] as? [String: Any])
       #expect(appclips["apps"] as? [String] == ["TEAM.gdb.SiteApp.Clip"])
+    }
+
+    @Test func theTeamIDNamesSiteApp() {
+      #expect(AppSiteAssociation(teamID: "TEAM") == association)
     }
 
     @Test func slashesAreNotEscaped() throws {

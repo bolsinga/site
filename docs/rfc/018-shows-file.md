@@ -1,7 +1,7 @@
 # RFC 018: The shows file
 
 Status: Accepted · Updated: 2026-12-31 · Code: not written yet. Planned: `SiteKit/Sources/SiteCore/MusicData`
-(`ShowsFile`, `ArchiveCheck`, `Music+NextID`), `Sources/site_tool` (`NextIDCommand`), used by Builder
+(`ShowsFile`, `ArchiveCheck`, `Music+NextID`), `Builder/site_tool` (`NextIDCommand`), used by Builder
 
 ## Summary
 
@@ -84,8 +84,8 @@ The facts that shape this design:
    the kind's prefix (`sh`, `v`, `ar`). An ID MUST NOT be reused, even if its show, venue or
    artist was deleted: a reused ID makes old links, Spotlight items and saved navigation open
    something else.
-9. `site_tool nextID` MUST change to the same rule, through the same `Music+NextID` code, in both
-   apps, which share the command-line tool ([RFC 017](017-site-tool.md)). This
+9. `site_tool nextID` MUST change to the same rule, through the same `Music+NextID` code, in
+   Builder, which has the command-line tool ([RFC 017](017-site-tool.md)). This
    replaces RFC 017's "gaps first" rule, and RFC 017 is updated in the same PR.
 
 ### Checks

@@ -52,24 +52,6 @@
           "exclusions": [
             "App/Info.plist",
           ],
-          "platforms": {
-            "site_tool/AppSiteAssociation.swift": [ "macos" ],
-            "site_tool/AssociatedDomainsCommand.swift": [ "macos" ],
-            "site_tool/CommandLine+Tool.swift": [ "macos" ],
-            "site_tool/DumpBracketCommand.swift": [ "macos" ],
-            "site_tool/DumpDiaryCommand.swift": [ "macos" ],
-            "site_tool/DumpLookupCommand.swift": [ "macos" ],
-            "site_tool/DumpVaultCommand.swift": [ "macos" ],
-            "site_tool/NextIDCommand.swift": [ "macos" ],
-            "site_tool/OutputEncodingError.swift": [ "macos" ],
-            "site_tool/Program.swift": [ "macos" ],
-            "site_tool/RootURLArguments+Bracket.swift": [ "macos" ],
-            "site_tool/RootURLArguments+Diary.swift": [ "macos" ],
-            "site_tool/RootURLArguments+Lookup.swift": [ "macos" ],
-            "site_tool/RootURLArguments+Music.swift": [ "macos" ],
-            "site_tool/RootURLArguments+Vault.swift": [ "macos" ],
-            "site_tool/RootURLArguments.swift": [ "macos" ],
-          },
         }, {
           "target": "Clip",
           "inclusions": [
@@ -85,7 +67,6 @@
             "App/SiteAppApp.swift",
             "App/SiteAppDelegate.swift",
             "App/SiteSceneDelegate.swift",
-            "App/main.swift",
             "Intents/AppHooks+Entities.swift",
             "Intents/ArtistEntity.swift",
             "Intents/ArtistEntityQuery.swift",
@@ -113,6 +94,19 @@
             "Intents/VenueEntity.swift",
             "Intents/VenueEntityQuery.swift",
           ],
+        },
+      ],
+    },
+    { "kind": "folder", "path": "Tests", "target-membership": [ "Tests" ] },
+    {
+      "kind": "folder",
+      "path": "Builder",
+      "target-membership": [
+        "Builder",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "Builder",
           "platforms": {
             "site_tool/AppSiteAssociation.swift": [ "macos" ],
             "site_tool/AssociatedDomainsCommand.swift": [ "macos" ],
@@ -134,8 +128,6 @@
         },
       ],
     },
-    { "kind": "folder", "path": "Tests", "target-membership": [ "Tests" ] },
-    { "kind": "folder", "path": "Builder", "target-membership": [ "Builder" ] },
     { "kind": "folder", "path": "BuilderTests", "target-membership": [ "BuilderTests" ] },
     { "path": "<PROJECT>/SiteKit/Sources/SiteTestSupport/InMemoryCache.swift", "target-membership": [ "BuilderTests/compile-sources" ] },
     {
@@ -255,14 +247,6 @@
         }, {
           "package": "swift-algorithms",
           "product-name": "Algorithms",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "swift-argument-parser",
-          "product-name": "ArgumentParser",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "swift-argument-parser",
-          "product-name": "ArgumentParser",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "swift-collections",
@@ -604,8 +588,9 @@
         },
       ],
       "build-settings": {
-        "ASSETCATALOG_COMPILER_APPICON_NAME": "SiteApp",
-        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "Builder",
+        "ASSETCATALOG_COMPILER_APPICON_NAME[sdk=appletv*]": "SiteApp",
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "BuilderAccentColor",
         "CODE_SIGN_STYLE": "Automatic",
         "DEAD_CODE_STRIPPING": "YES",
         "DEVELOPMENT_ASSET_PATHS": "\"Sources/App/Preview Content\"",
