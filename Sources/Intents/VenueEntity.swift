@@ -27,30 +27,31 @@ struct VenueEntity: AppEntity {
   let sharedText: String
   var address: String
 
-  @Property(title: "URL")
+  @Property(title: "URL", description: "The venue's page on the website of the archive.")
   var url: URL
 
-  @Property(title: "Name")
+  @Property(title: "Name", description: "The venue's name.")
   var name: String
 
-  @Property(title: "City")
+  @Property(title: "City", description: "The city the venue is in.")
   var city: String
 
-  @Property(title: "State")
+  @Property(title: "State", description: "The state or region the venue is in.")
   var state: String
 
-  @Property(title: "Show Count")
+  @Property(title: "Show Count", description: "How many concerts in the archive were at the venue.")
   var showCount: Int
 
-  @Property(title: "Artist Count")
+  @Property(title: "Artist Count", description: "How many different artists played the venue.")
   var artistCount: Int
 
   @Property(
-    title: "Name Or Related Names")
+    title: "Name Or Related Names",
+    description: "The names of venues related to this one in the archive.")
   var related: [String]
 
   // The concerts are linked entities, made only when asked for.
-  @DeferredProperty(title: "Concerts")
+  @DeferredProperty(title: "Concerts", description: "The concerts in the archive at the venue.")
   var concerts: [ConcertEntity] {
     get async { await EntityVault.vault()?.concertEntities(venueID: id.path) ?? [] }
   }

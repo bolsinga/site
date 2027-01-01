@@ -12,17 +12,18 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: ./.github/actions/setup-xcode
-    - name: Build / Test macOS
+    # The runners' macOS is older than the deployment target, so the tests are built, not run.
+    - name: Build Tests macOS
       run: |
-        xcodebuild test -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -resultBundlePath "$RUNNER_TEMP/test-macos.xcresult"
+        xcodebuild build-for-testing -verbose -skipPackagePluginValidation -scheme SiteApp -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -resultBundlePath "$RUNNER_TEMP/test-macos.xcresult"
         .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/test-macos.xcresult"
-    - name: Test SiteKit
+    - name: Build Tests SiteKit
       if: ${{ !cancelled() }}
-      run: swift test --package-path SiteKit
-    - name: Test Builder macOS
+      run: swift build --build-tests --package-path SiteKit
+    - name: Build Tests Builder macOS
       if: ${{ !cancelled() }}
       run: |
-        xcodebuild test -verbose -skipPackagePluginValidation -scheme Builder -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -resultBundlePath "$RUNNER_TEMP/test-builder-macos.xcresult"
+        xcodebuild build-for-testing -verbose -skipPackagePluginValidation -scheme Builder -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -resultBundlePath "$RUNNER_TEMP/test-builder-macos.xcresult"
         .github/scripts/check-result-bundle.sh "$RUNNER_TEMP/test-builder-macos.xcresult"
     - name: Build macOS, iOS and tvOS
       if: ${{ !cancelled() }}
