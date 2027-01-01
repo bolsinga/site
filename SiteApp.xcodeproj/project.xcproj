@@ -30,6 +30,12 @@
         "version": "1.7.1",
       },
     }, {
+      "kind": "remote",
+      "repository": "https://github.com/bolsinga/itunes_json",
+      "version": {
+        "version": "5.0.0",
+      },
+    }, {
       "kind": "local",
       "path": "SiteKit",
     },
@@ -585,6 +591,10 @@
           "package": "swift-collections",
           "product-name": "Collections",
           "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "itunes_json",
+          "product-name": "iTunes",
+          "build-phase": { "build-phase": "frameworks" },
         },
       ],
       "build-settings": {
@@ -594,16 +604,14 @@
         "CODE_SIGN_STYLE": "Automatic",
         "DEAD_CODE_STRIPPING": "YES",
         "DEVELOPMENT_ASSET_PATHS": "\"Sources/App/Preview Content\"",
-        "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
-        "ENABLE_OUTGOING_NETWORK_CONNECTIONS": "YES",
         "ENABLE_PREVIEWS": "YES",
         "ENABLE_RESOURCE_ACCESS_LOCATION": "YES",
-        "ENABLE_USER_SELECTED_FILES": "readwrite",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_KEY_CFBundleDisplayName": "Builder",
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.music",
+        "INFOPLIST_KEY_NSAppleMusicUsageDescription": "$(PRODUCT_NAME) uses Apple Music to track listening data.",
         "INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription": "Builder uses your location to display nearby Shows and Venues.",
         "INFOPLIST_KEY_NSLocationUsageDescription": "Builder uses your location to display nearby Shows and Venues.",
         "INFOPLIST_KEY_NSLocationWhenInUseUsageDescription": "Builder uses your location to display nearby Shows and Venues.",

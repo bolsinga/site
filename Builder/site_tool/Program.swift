@@ -8,6 +8,7 @@
 import ArgumentParser
 import Foundation
 import SiteCore
+import iTunes
 
 struct Program: AsyncParsableCommand {
   public static let configuration = CommandConfiguration(
@@ -16,7 +17,7 @@ struct Program: AsyncParsableCommand {
     version: Bundle.main.version,
     subcommands: [
       DumpVaultCommand.self, DumpDiaryCommand.self, DumpBracketCommand.self, NextIDCommand.self,
-      AssociatedDomainsCommand.self, DumpLookupCommand.self,
+      AssociatedDomainsCommand.self, DumpLookupCommand.self, iTunes.Program.self,
     ],
     defaultSubcommand: DumpVaultCommand.self
   )

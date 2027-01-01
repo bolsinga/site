@@ -146,7 +146,9 @@ Builder uses goes in `Builder` and needs no membership exception.
 `AppShortcuts.xcstrings`, `AppIntents.stringsdict`, SiteApp's `Localizable.xcstrings` and `Info.plist`, and
 has its own `Builder/App/Localizable.xcstrings`, filled from the code it builds. It has no
 entitlements file, so it has no App Intents, Handoff activity types, app group or associated
-domains. It embeds no widget or App Clip.
+domains. It embeds no widget or App Clip. It isn't sandboxed, as it never ships, and it links
+itunes_json's `iTunes` product, with `NSAppleMusicUsageDescription` for the library
+([RFC 017](017-site-tool.md)).
 
 ## Versions and signing
 

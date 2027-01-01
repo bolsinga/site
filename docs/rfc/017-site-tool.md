@@ -1,7 +1,8 @@
 # RFC 017: The command-line tool and the diary data
 
 Status: Accepted · Updated: 2026-12-31 · Code: `Builder/site_tool` (`Program`, `*Command`,
-`RootURLArguments*`, `AppSiteAssociation`), `Builder/App/main.swift`, `Sources/DiaryData` (`Diary`, `Entry`, `Diary+URL`)
+`RootURLArguments*`, `AppSiteAssociation`), `Builder/App/main.swift`, `Sources/DiaryData` (`Diary`, `Entry`, `Diary+URL`),
+itunes_json's `iTunes` product (`iTunes.Program`)
 
 ## Summary
 
@@ -39,6 +40,7 @@ Settings shows too).
 | `dumpBracket <url>` | `music.json` | The `Bracket` as JSON |
 | `nextID <url>` | `music.json` | `Next Show: n`, `Next Venue: n`, `Next Artist: n` |
 | `dumpDiary <url>` | `diary.json` | `<title> has <n> entries.` |
+| `tunes [subcommand]` | the Music library, or an archive | itunes_json's `tunes` commands; `tunes backup`, its default, writes the library's tracks as JSON |
 | `associatedDomains` | Builder's signing team | The apple-app-site-association JSON: `applinks` for the app ID, `appclips` for `<appID>.Clip` |
 
 The JSON dumps use sorted keys, pretty printing and ISO 8601 dates, and are printed once.
@@ -49,6 +51,13 @@ printing and unescaped slashes. Its `applinks` components are the URL paths of a
 show and a venue `ArchivePath` with `*` as the ID ([RFC 004](004-archive-path-category-navigation.md)):
 `/bands/*.html`, `/dates/*.html`, `/venues/*.html`. Its `appclips` name the App Clip,
 `<appID>.Clip`.
+
+`tunes` is `iTunes.Program` from itunes_json's `iTunes` product, which only Builder links: the
+command iTunesJson.app runs, with its own subcommands and options. `tunes backup` reads the library
+with `ITLibrary` and writes `itunes.json` to standard output, to `--output-directory`, or into a
+git repository with `--json-git`, as iTunesJson.app does. Builder isn't sandboxed, so it can write
+there and run git, and its Info.plist has `NSAppleMusicUsageDescription`, without which the
+system ends it when it opens the library.
 
 ## How the tool loads
 
@@ -103,7 +112,7 @@ smallest one left. If nothing is left, it prints the number of keys, which for a
 
 - **Straight to the URL.** `Bracket(url:)` shows what the generator produced now, with no
   dependence on what an earlier run saved, and no change to it. The tool runs in Builder's
-  executable and so shares its container, which is why it is kept away from Builder's cache.
+  executable and so shares its caches, which is why it is kept away from Builder's cache.
 - **Gaps first.** A new id fills a gap before extending the sequence, so ids stay dense.
 - **In Builder.** The tool shares Builder's code without a target of its own, and SiteApp, which
   ships, starts only its windows.
