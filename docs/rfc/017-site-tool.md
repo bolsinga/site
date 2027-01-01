@@ -1,25 +1,26 @@
 # RFC 017: The command-line tool and the diary data
 
-Status: Accepted · Updated: 2026-12-26 · Code: `Sources/site_tool` (`Program`, `*Command`,
-`RootURLArguments*`, `AppSiteAssociation`), `Sources/App/main.swift`, `Sources/DiaryData` (`Diary`, `Entry`, `Diary+URL`)
+Status: Accepted · Updated: 2026-12-31 · Code: `Builder/site_tool` (`Program`, `*Command`,
+`RootURLArguments*`, `AppSiteAssociation`), `Builder/App/main.swift`, `Sources/DiaryData` (`Diary`, `Entry`, `Diary+URL`)
 
 ## Summary
 
 `site_tool` prints the website's data and a few generated files from a terminal, for checking the
-generator's output and to choose new ids. It is not a separate binary: the macOS app
-executable runs it when it is given arguments. The app's loading ([RFC 005](005-music-loading.md), [RFC 006](006-precomputed-music-data.md)) is cached and
+generator's output and to choose new ids. It is not a separate binary: Builder's macOS
+executable runs it when it is given arguments. SiteApp has no command line. The app's loading ([RFC 005](005-music-loading.md), [RFC 006](006-precomputed-music-data.md)) is cached and
 conditional; the tool's `Bracket`, `Music` and diary reads go straight to a URL.
 
 ## Invocation
 
-`main.swift` calls `Program.asyncMain()` on macOS when `CommandLine.arguments.count > 1` and
+Builder's `main.swift` calls `Program.asyncMain()` on macOS when `CommandLine.arguments.count > 1` and
 `arguments[1]` does not contain `NSTreatUnknownArgumentsAsOpen`. Otherwise it starts
-`SiteAppApp`. Every other platform always starts the app. The `site_tool` sources are filtered to
-macOS in the Xcode project and are built into the `SiteApp` target with swift-argument-parser.
-CI builds and tests the `SiteApp` scheme; it never runs the tool.
+`SiteBuilder`. Every other platform always starts the app. The `site_tool` sources are filtered to
+macOS in the Xcode project and are built into the `Builder` target with swift-argument-parser.
+`SiteApp` starts `SiteAppApp` with `@main` and does not link swift-argument-parser.
+CI builds and tests the `Builder` scheme; it never runs the tool.
 
 ```
-<SiteApp executable> [subcommand] <root-url> [options]
+<Builder executable> [subcommand] <root-url> [options]
 ```
 
 The root URL is one argument, parsed with `URL(string:)`; a string it rejects throws
@@ -38,12 +39,12 @@ Settings shows too).
 | `dumpBracket <url>` | `music.json` | The `Bracket` as JSON |
 | `nextID <url>` | `music.json` | `Next Show: n`, `Next Venue: n`, `Next Artist: n` |
 | `dumpDiary <url>` | `diary.json` | `<title> has <n> entries.` |
-| `associatedDomains` | the app's signature | The apple-app-site-association JSON: `applinks` for the app ID, `appclips` for `<appID>.Clip` |
+| `associatedDomains` | Builder's signing team | The apple-app-site-association JSON: `applinks` for the app ID, `appclips` for `<appID>.Clip` |
 
 The JSON dumps use sorted keys, pretty printing and ISO 8601 dates, and are printed once.
-`associatedDomains` reads the app ID (`<team>.<bundleID>`) from the
-`com.apple.application-identifier` entitlement of the app it runs in, so it fails in an app built
-without a team. It builds the file from `AppSiteAssociation`, printed with sorted keys, pretty
+`associatedDomains` reads the team ID from the code signature of the app it runs in and joins it
+to SiteApp's bundle ID, `gdb.SiteApp`, for the app ID (`<team>.<bundleID>`), so it fails in a
+Builder built without a team. It builds the file from `AppSiteAssociation`, printed with sorted keys, pretty
 printing and unescaped slashes. Its `applinks` components are the URL paths of an artist, a
 show and a venue `ArchivePath` with `*` as the ID ([RFC 004](004-archive-path-category-navigation.md)):
 `/bands/*.html`, `/dates/*.html`, `/venues/*.html`. Its `appclips` name the App Clip,
@@ -69,7 +70,7 @@ show and a venue `ArchivePath` with `*` as the ID ([RFC 004](004-archive-path-ca
 (`timestamp`, optional `title`, `id`, `comment`) decode `diary.json` at the archive root with the
 shared `fromJSON` (ISO 8601 dates), next to `shows.json` and `music.json`. Only `dumpDiary` reads it
 today; the app, widgets and intents do not yet. The app is meant to use the diary in the future,
-which is why `DiaryData` is compiled into every platform and not limited to the tool.
+which is why `DiaryData` is in `Sources`, compiled into SiteApp on every platform, and not limited to the tool.
 `Diary.load` does a plain `URLSession.shared` request with no cache policy and no status check.
 
 ## Next IDs
@@ -84,8 +85,9 @@ smallest one left. If nothing is left, it prints the number of keys, which for a
 
 ## Rules
 
-1. The tool MUST run only on macOS, and only when `main.swift` finds arguments; with none (or
-   with `NSTreatUnknownArgumentsAsOpen` first) the app starts.
+1. The tool MUST run only in Builder on macOS, and only when Builder's `main.swift` finds
+   arguments; with none (or with `NSTreatUnknownArgumentsAsOpen` first) the app starts. SiteApp
+   MUST NOT have a command line.
 2. A command that fails MUST throw, and swift-argument-parser prints the error and exits
    non-zero. The commands catch no errors. A JSON dump that can't be made into text throws
    `OutputEncodingError` ("cannot encode bracket" or "cannot encode lookup"), so the command exits
@@ -100,10 +102,11 @@ smallest one left. If nothing is left, it prints the number of keys, which for a
 ## Rationale
 
 - **Straight to the URL.** `Bracket(url:)` shows what the generator produced now, with no
-  dependence on what an earlier run saved, and no change to it. The tool runs in the app's
-  executable and so shares its container, which is why it is kept away from the app's cache.
+  dependence on what an earlier run saved, and no change to it. The tool runs in Builder's
+  executable and so shares its container, which is why it is kept away from Builder's cache.
 - **Gaps first.** A new id fills a gap before extending the sequence, so ids stay dense.
-- **One executable.** The tool shares the app's model code without a second target.
+- **In Builder.** The tool shares Builder's code without a target of its own, and SiteApp, which
+  ships, starts only its windows.
 - **The diary on every platform.** The app will use it, so it is built for the app's platforms
   now, and the tool is its only reader until then.
 
